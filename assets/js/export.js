@@ -1,12 +1,18 @@
 /**
- * @file assets/js/export.js
- * @description Generadores de exportación: vCard RFC 6350, JSON Resume v1.0, Markdown ATS y enlaces de contacto.
+ * @file export.js
+ * @path assets/js/export.js
+ * @project DBC - Resume
+ * @category Document Export / Share
+ * @author barjad
+ * @version v.1.0.1.0
+ * @date 2026-12-07
+ * @description Exportación a vCard RFC 6350, JSON Resume v1.0, Markdown ATS, Web Share API y sincronización de enlaces PDF.
  */
 
 (function initExportModule(globalScope) {
   'use strict';
 
-  const ResumeApp = globalScope.ResumeApp = globalScope.ResumeApp || {};
+  const ResumeApp = (globalScope.ResumeApp = globalScope.ResumeApp || {});
   const i18nData = globalScope.RESUME_I18N || {};
   const { CONFIG_CONTACTO } = i18nData;
 
@@ -17,7 +23,12 @@
     const telefonoWa = telefonoE164.replace(/[^\d]/g, '');
     const email = config.emailPartes.join('@');
     const waMsg = encodeURIComponent(t('contact.whatsappMsg', idioma));
-    const mailSubj = encodeURIComponent(t('contact.emailSubject', idioma));
+    const variante = ResumeApp.state.estado.variante || i18nData.DEFAULT_VARIANT || 'implantacion';
+    const vMeta = (i18nData.VARIANTS_META || {})[variante];
+    const subjTxt =
+      (vMeta && (idioma === 'es' ? vMeta.contactSubjectEs : vMeta.contactSubjectEn)) ||
+      t('contact.emailSubject', idioma);
+    const mailSubj = encodeURIComponent(subjTxt);
 
     const urls = {
       telefonoDisplay,
@@ -47,9 +58,19 @@
     return urls;
   }
 
-  function f_obtener_info_pdf(fechaActualizacion, idioma = ResumeApp.state.estado.idioma) {
+  function f_obtener_info_pdf(
+    fechaActualizacion,
+    idioma = ResumeApp.state.estado.idioma,
+    variante = ResumeApp.state.estado.variante,
+  ) {
     const sufijo = (fechaActualizacion || '2026-11').replace('-', '_');
-    const baseName = idioma === 'es' ? 'Daniel_Barja_Centeno_CV_ES' : 'Daniel_Barja_Centeno_Resume_EN';
+    const defaultVar = i18nData.DEFAULT_VARIANT || 'implantacion';
+    const isDefaultVar = !variante || variante === defaultVar;
+    const baseName = isDefaultVar
+      ? idioma === 'es'
+        ? 'Daniel_Barja_Centeno_CV_ES'
+        : 'Daniel_Barja_Centeno_Resume_EN'
+      : `Daniel_Barja_Centeno_${variante}_${idioma.toUpperCase()}`;
     return {
       href: `./assets/pdf/${baseName}.pdf`,
       download: `${baseName}_v${sufijo}.pdf`,
@@ -61,14 +82,45 @@
     const partes = (fechaActualizacion || '2026-11').split('-');
     const anio = partes[0] || '';
     const mesIdx = Math.max(0, Math.min(11, parseInt(partes[1], 10) - 1));
-    const mesesEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const mesesEs = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    const mesesEn = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    const mesesEs = [
+      'Ene',
+      'Feb',
+      'Mar',
+      'Abr',
+      'May',
+      'Jun',
+      'Jul',
+      'Ago',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dic',
+    ];
     const mes = (idioma === 'es' ? mesesEs : mesesEn)[mesIdx] || '';
     return idioma === 'es' ? `Actualizado ${mes} ${anio}` : `Updated ${mes} ${anio}`;
   }
 
-  function f_sincronizar_enlaces_pdf_y_version(fechaActualizacion, appVersion, idioma = ResumeApp.state.estado.idioma) {
-    const pdfInfo = f_obtener_info_pdf(fechaActualizacion, idioma);
+  function f_sincronizar_enlaces_pdf_y_version(
+    fechaActualizacion,
+    appVersion,
+    idioma = ResumeApp.state.estado.idioma,
+    variante = ResumeApp.state.estado.variante,
+  ) {
+    const pdfInfo = f_obtener_info_pdf(fechaActualizacion, idioma, variante);
     ['btn-download-pdf', 'btn-preview-download-pdf'].forEach(id => {
       const link = document.getElementById(id);
       if (link) {
@@ -77,29 +129,49 @@
       }
     });
     const updatedEl = document.getElementById('drawer-updated-label');
-    if (updatedEl) updatedEl.textContent = f_formatear_fecha_actualizacion(fechaActualizacion, idioma);
+    if (updatedEl)
+      updatedEl.textContent = f_formatear_fecha_actualizacion(fechaActualizacion, idioma);
     const versionEl = document.getElementById('drawer-version-label');
     if (versionEl) versionEl.textContent = appVersion;
   }
 
   function f_construir_url_compartible(sectionId) {
-    const base = CONFIG_CONTACTO.webUrl.endsWith('/') ? CONFIG_CONTACTO.webUrl : `${CONFIG_CONTACTO.webUrl}/`;
-    const url = ResumeApp.state.estado.idioma === 'es' ? `${base}?lang=es` : base;
+    const base = CONFIG_CONTACTO.webUrl.endsWith('/')
+      ? CONFIG_CONTACTO.webUrl
+      : `${CONFIG_CONTACTO.webUrl}/`;
+    const urlObj = new URL(base);
+    const lang = ResumeApp.state.estado.idioma;
+    const varId = ResumeApp.state.estado.variante;
+    const defLang = i18nData.DEFAULT_LANG || 'es';
+    const defVar = i18nData.DEFAULT_VARIANT || 'implantacion';
+    if (lang && lang !== defLang) urlObj.searchParams.set('lang', lang);
+    if (varId && varId !== defVar) urlObj.searchParams.set('profile', varId);
+    const url = urlObj.toString();
     return sectionId ? `${url}#${sectionId}` : url;
   }
 
   function f_descargar_vcard(config, idioma, visualize_github_home = false) {
     const telefonoFormateado = config.telefonoPartes.join(' ');
     const email = config.emailPartes.join('@');
-    const titulo = idioma === 'es' ? config.tituloEs : config.tituloEn;
+    const variante = ResumeApp.state.estado.variante || i18nData.DEFAULT_VARIANT || 'implantacion';
+    const vMeta = (i18nData.VARIANTS_META || {})[variante];
+    const titulo = vMeta
+      ? idioma === 'es'
+        ? vMeta.tituloEs
+        : vMeta.tituloEn
+      : idioma === 'es'
+        ? config.tituloEs
+        : config.tituloEn;
     const pais = idioma === 'es' ? 'España' : 'Spain';
     const etiquetaWeb = idioma === 'es' ? 'CV Web' : 'Web Resume';
-    const nota = idioma === 'es'
-      ? 'Disponibilidad en remoto (Nacional e Internacional). 2 cartas formales de recomendación disponibles.'
-      : 'Remote availability (National & International). 2 formal recommendation letters available.';
+    const nota =
+      idioma === 'es'
+        ? 'Disponibilidad en remoto (Nacional e Internacional). 2 cartas formales de recomendación disponibles.'
+        : 'Remote availability (National & International). 2 formal recommendation letters available.';
 
     const vcardLines = [
-      'BEGIN:VCARD', 'VERSION:3.0',
+      'BEGIN:VCARD',
+      'VERSION:3.0',
       `N;CHARSET=UTF-8:${config.nombreVcard}`,
       `FN;CHARSET=UTF-8:${config.nombreCompleto}`,
       `TITLE;CHARSET=UTF-8:${titulo}`,
@@ -115,7 +187,9 @@
       'END:VCARD',
     ];
 
-    const blob = new Blob(['\uFEFF', vcardLines.join('\r\n') + '\r\n'], { type: 'text/vcard;charset=utf-8' });
+    const blob = new Blob(['\uFEFF', vcardLines.join('\r\n') + '\r\n'], {
+      type: 'text/vcard;charset=utf-8',
+    });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -146,84 +220,87 @@
     if (ok && triggerBtn) ResumeApp.state.f_feedback_boton(triggerBtn, 'drawer.linkCopiedShort');
   }
 
-  function f_generar_json_resume(idioma = ResumeApp.state.estado.idioma, visualize_github_home = false) {
-    const isEs = idioma === 'es';
-    const profiles = [{ network: 'LinkedIn', username: 'daniel-b-351320157', url: CONFIG_CONTACTO.linkedinUrl }];
-    if (visualize_github_home) profiles.push({ network: 'GitHub', username: 'barjad-cloud', url: CONFIG_CONTACTO.githubUrl });
+  function f_generar_json_resume(
+    idioma = ResumeApp.state.estado.idioma,
+    visualize_github_home = false,
+  ) {
+    const variante = ResumeApp.state.estado.variante || i18nData.DEFAULT_VARIANT || 'implantacion';
+    const cvSsot = i18nData.CV_SSOT;
+    const engine = ResumeApp.engine;
+    const proj = engine.f_proyectar_cv_por_perfil(cvSsot, variante, idioma);
+    const stripMd = engine.f_strip_markdown_inline;
+
+    const profiles = [
+      { network: 'LinkedIn', username: 'daniel-b-351320157', url: CONFIG_CONTACTO.linkedinUrl },
+    ];
+    if (visualize_github_home) {
+      profiles.push({
+        network: 'GitHub',
+        username: 'barjad-cloud',
+        url: CONFIG_CONTACTO.githubUrl,
+      });
+    }
+
+    const summaryText = proj.profileParagraphs.map(p => stripMd(p.text)).join(' ');
+    const workEntries = proj.experience.map(e => ({
+      name: e.company,
+      position: e.role,
+      startDate: e.startDate || '',
+      endDate: e.endDate || '',
+      summary: e.bullets[0] ? stripMd(e.bullets[0].text) : '',
+      highlights: e.bullets.map(b => stripMd(b.text)),
+    }));
+    const eduEntries = proj.education.degrees.map(d => ({
+      institution: d.institution || '',
+      area: d.area,
+      studyType: d.studyType,
+      ...(d.startDate ? { startDate: d.startDate } : {}),
+      ...(d.endDate ? { endDate: d.endDate } : {}),
+      ...(d.score ? { score: d.score } : {}),
+    }));
+    const skillEntries = proj.stack.domains.map(s => ({
+      name: s.name,
+      keywords:
+        s.badges && s.badges.length
+          ? s.badges.map(b => b.name)
+          : (s.plainBadge || '')
+              .split('·')
+              .map(x => x.trim())
+              .filter(Boolean),
+    }));
+    const langEntries = proj.languages.map(l => ({
+      language: l.name,
+      fluency: l.level,
+    }));
 
     const resumeData = {
       $schema: 'https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json',
       basics: {
         name: CONFIG_CONTACTO.nombreCompleto,
-        label: isEs ? CONFIG_CONTACTO.tituloEs : CONFIG_CONTACTO.tituloEn,
-        image: 'https://barjad-cloud.github.io/resume/assets/img/daniel_barja_photo.png',
+        label: proj.profile.roleTitle,
+        image: CONFIG_CONTACTO.ogImage || '',
         email: CONFIG_CONTACTO.emailPartes.join('@'),
         phone: CONFIG_CONTACTO.telefonoPartes.join(' '),
         url: CONFIG_CONTACTO.webUrl,
-        summary: isEs
-          ? 'Desarrollador Web Full-Stack y Analista de Aplicaciones (DAI - UDC). 15+ años de liderazgo operativo en entornos 24/7/365 liderando equipos de 65+ personas y creando sistemas analíticos y de gestión.'
-          : 'Results-driven Full-Stack Web Developer and Application Analyst holding a Higher Technician degree in Computer Applications Development (GPA: 8.0 / 10). Uniquely combines software engineering with 15+ years of operational leadership managing 65+ person teams.',
-        location: { city: 'A Coruña', countryCode: 'ES', region: 'Galicia' },
+        summary: summaryText,
+        location: {
+          city: CONFIG_CONTACTO.ciudad || 'A Coruña',
+          countryCode: CONFIG_CONTACTO.paisCodigo || 'ES',
+          region: CONFIG_CONTACTO.region || 'Galicia',
+        },
         profiles,
       },
-      work: [
-        {
-          name: isEs ? 'Talkk (Escuela de Debate y Oratoria)' : 'Talkk (School of Debate & Oratory)',
-          position: isEs ? 'Desarrollador Web Full-Stack y Aplicaciones de Escritorio / Analista' : 'Full-Stack Web & Desktop Developer / Analyst',
-          startDate: '2020-09-01',
-          endDate: '2022-07-31',
-          summary: isEs ? 'Creación, diseño y desarrollo de aplicaciones web y de escritorio.' : 'End-to-end design and development of web and desktop applications.',
-          highlights: [
-            isEs ? 'Desarrollo web full-stack y escritorio (Angular, TypeScript, Node.js, PHP, SQL)' : 'Full-stack web & desktop development (Angular, TypeScript, Node.js, PHP, SQL)',
-            isEs ? 'Resolución de incidentes y hotfixes SLA en cuestión de horas' : 'Rapid SLA hotfix delivery within hours',
-          ],
-        },
-        {
-          name: isEs ? "McDonald's (Najoka, S.L.)" : "McDonald's (Najoka, S.L.)",
-          position: isEs ? 'Director de Restaurante y Supervisor de Sistemas' : 'Restaurant General Manager & Systems Supervisor',
-          startDate: '2008-05-01',
-          endDate: '2020-03-31',
-          summary: isEs ? 'Dirección general, arquitectura de sistemas y optimización operativa de equipos de 65+ personas.' : 'General management, systems architecture, and operational optimization leading 65+ staff.',
-          highlights: [
-            isEs ? '+11.4% de incremento anual en transacciones (+€229k facturación)' : '+11.4% annual guest count growth (+€229k net sales)',
-            isEs ? 'Puesto #1 en Galicia en auditorías de operaciones' : '#1 ranked restaurant in Galicia in operations audits',
-          ],
-        },
-      ],
-      education: [
-        {
-          institution: 'IES Fernando Wirtz Suárez',
-          area: isEs ? 'Desarrollo de Aplicaciones Informáticas (DAI)' : 'Computer Applications Development',
-          studyType: isEs ? 'Técnico Superior (Nota media: 8.0 / 10)' : 'Higher Technician Degree (GPA: 8.0 / 10)',
-          startDate: '2001-09-01',
-          endDate: '2003-06-30',
-        },
-        {
-          institution: 'Universidade da Coruña (UDC)',
-          area: isEs ? 'Ingeniería Técnica en Informática de Gestión' : 'Technical Engineering in Management Informatics',
-          studyType: isEs ? 'Estudios Universitarios' : 'University Coursework',
-          startDate: '2003-09-01',
-          endDate: '2008-06-30',
-        },
-      ],
-      skills: [
-        { name: 'Frontend', level: 'Master', keywords: ['Angular', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3'] },
-        { name: 'Backend', level: 'Advanced', keywords: ['Node.js', 'PHP', 'SQL', 'MySQL', 'MongoDB', '.NET'] },
-        { name: 'Tools', level: 'Advanced', keywords: ['Git', 'GitHub', 'REST APIs', 'Vite'] },
-        { name: 'Leadership', level: 'Master', keywords: ['Team Leadership (65+ Staff)', 'P&L Optimization', 'WFM Scheduling'] },
-      ],
-      languages: [
-        { language: isEs ? 'Español' : 'Spanish', fluency: isEs ? 'Nativo' : 'Native speaker' },
-        { language: isEs ? 'Gallego' : 'Galician', fluency: isEs ? 'Nativo' : 'Native speaker' },
-        { language: isEs ? 'Inglés' : 'English', fluency: isEs ? 'B1-B2 Competencia Profesional' : 'B1-B2 Working Proficiency' },
-      ],
+      work: workEntries,
+      education: eduEntries,
+      skills: skillEntries,
+      languages: langEntries,
     };
 
     const blob = new Blob([JSON.stringify(resumeData, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Daniel_Barja_Centeno_Resume_${idioma.toUpperCase()}.json`;
+    a.download = `Daniel_Barja_Centeno_Resume_${variante}_${idioma.toUpperCase()}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -231,57 +308,118 @@
     ResumeApp.state.f_mostrar_toast(ResumeApp.state.t('toast.jsonDownloaded'));
   }
 
-  async function f_generar_markdown_cv(idioma = ResumeApp.state.estado.idioma, visualize_github_home = false) {
-    const isEs = idioma === 'es';
+  async function f_generar_markdown_cv(
+    idioma = ResumeApp.state.estado.idioma,
+    visualize_github_home = false,
+  ) {
+    const variante = ResumeApp.state.estado.variante || i18nData.DEFAULT_VARIANT || 'implantacion';
+    const cvSsot = i18nData.CV_SSOT;
+    const engine = ResumeApp.engine;
+    const proj = engine.f_proyectar_cv_por_perfil(cvSsot, variante, idioma);
+    const stripMd = engine.f_strip_markdown_inline;
     const githubLine = visualize_github_home ? ` | GitHub: ${CONFIG_CONTACTO.githubUrl}` : '';
+
+    const secMap = {};
+    proj.sections.forEach(s => {
+      secMap[s.id] = s.title;
+    });
+
+    const profileParas = proj.profileParagraphs.map(p => stripMd(p.text));
+    const hlLines = proj.highlights.map(h => `- ${stripMd(h.text)}`);
+    const stackLines = proj.stack.domains.map(s => {
+      const kws = s.badges && s.badges.length ? s.badges.map(b => b.name).join(', ') : s.plainBadge;
+      return `- **${s.name}:** ${kws}`;
+    });
+    const expBlocks = proj.experience.flatMap(e => [
+      `### ${e.role} — ${e.company}`,
+      `${e.date}`,
+      ...e.bullets.map(b => `- ${stripMd(b.text)}`),
+      '',
+    ]);
+    const eduLines = [
+      ...proj.education.degrees.map(d => `- ${stripMd(d.text)}`),
+      ...proj.education.certifications.items.map(c => `- ${stripMd(c.text)}`),
+    ];
+    const langLines = proj.languages.map(l => `- ${l.name}: ${l.level}`);
 
     const md = [
       `# ${CONFIG_CONTACTO.nombreCompleto}`,
-      `**${isEs ? CONFIG_CONTACTO.tituloEs : CONFIG_CONTACTO.tituloEn}**`,
-      `${isEs ? CONFIG_CONTACTO.ubicacionEs : CONFIG_CONTACTO.ubicacionEn} | ${isEs ? 'Disponibilidad: Remoto (Nacional e Internacional)' : 'Availability: Remote (National & International)'}`,
+      `**${proj.profile.roleTitle}**`,
+      `${idioma === 'es' ? CONFIG_CONTACTO.ubicacionEs : CONFIG_CONTACTO.ubicacionEn} | ${proj.closing.availability}`,
       `Tel: ${CONFIG_CONTACTO.telefonoPartes.join(' ')} | Email: ${CONFIG_CONTACTO.emailPartes.join('@')} | LinkedIn: ${CONFIG_CONTACTO.linkedinUrl} | Web: ${CONFIG_CONTACTO.webUrl}${githubLine}`,
       '',
-      `## ${isEs ? 'Perfil Ejecutivo' : 'Executive Profile'}`,
-      isEs
-        ? 'Desarrollador Web Full-Stack y Analista de Aplicaciones con titulación de Técnico Superior en Desarrollo de Aplicaciones Informáticas (DAI - Nota media: 8.0 / 10) y formación universitaria en Ingeniería Técnica en Informática de Gestión (UDC). Sólida trayectoria diseñando, desarrollando y desplegando aplicaciones web y de escritorio (Angular moderno, TypeScript, JavaScript, Node.js, PHP, .NET, C++, SQL), modelos analíticos de negocio y cuadros de mando.\n\nCombina desarrollo de software con más de 15 años de liderazgo operativo en entornos 24/7/365 gestionando equipos de 65+ personas y participando en grupos nacionales de trabajo de software de planificación (WFM) en Madrid.'
-        : 'Results-driven Full-Stack Web Developer and Application Analyst holding a Higher Technician degree in Computer Applications Development (GPA: 8.0 / 10) with university coursework in Technical Engineering in Management Informatics (University of A Coruña). Proven track record architecting, developing, and deploying end-to-end web and desktop applications (Modern Angular, TypeScript, JavaScript, Node.js, PHP, .NET, C++, SQL).\n\nUniquely combines software engineering with 15+ years of operational leadership managing 65+ person teams, serving on a national WFM scheduling software working group in Madrid, and engineering digital management systems.',
+      `## ${secMap.profile || 'Resumen'}`,
+      profileParas.join('\n\n'),
       '',
-      `## ${isEs ? 'Logros Clave' : 'Key Highlights'}`,
-      isEs
-        ? '- Arquitectura y Desarrollo de Aplicaciones de Producción: Desarrollo de aplicaciones de gestión interna y plataformas web en Angular, TypeScript, Node.js, PHP y SQL.\n- Liderazgo de Alto Impacto: Dirección de más de 65 personas en turnos 24/7/365, con +11.4% de incremento anual de transacciones (+€229k facturación).\n- Digitalización e Innovación Operativa: Automatización de procesos mediante hojas de cálculo relacionales, consultas SQL y herramientas de previsión de demanda.\n- Excelencia Operativa y Auditorías: Puesto #1 en Galicia en auditorías de operaciones y 100% en inspecciones higiénico-sanitarias.'
-        : '- Full-Stack Software Engineering: Delivered production web & desktop platforms utilizing Angular, TypeScript, Node.js, PHP, and SQL with relational schemas.\n- Operational Leadership & Scale: Managed 65+ person teams, delivering +11.4% annual transaction growth (+€229k net sales).\n- Digital Transformation & Process Engineering: Engineered automated scheduling models, SQL reporting pipelines, and Demand Forecasting algorithms.\n- Audit & Quality Excellence: Ranked #1 across Galicia in operations audits and maintained 100% in regulatory sanitary compliance.',
+      `## ${secMap.highlights || 'Logros'}`,
+      ...hlLines,
       '',
-      `## ${isEs ? 'Stack Técnico' : 'Technical Stack'}`,
-      '- Frontend: Angular, TypeScript, JavaScript, HTML5, CSS3, jQuery',
-      '- Backend: Node.js, PHP, SQL, MySQL, MongoDB, .NET, C++, Java',
-      '- Tools: Git, GitHub, REST APIs, JSON, Postman, Vite',
-      '- Leadership: Team Management (65+ Staff), P&L Optimization, WFM Scheduling, SLA Hotfix Resolution',
+      `## ${secMap.stack || 'Stack'}`,
+      ...stackLines,
       '',
-      `## ${isEs ? 'Experiencia Laboral' : 'Experience'}`,
-      `### ${isEs ? 'Desarrollador Web y Escritorio / Analista' : 'Full-Stack Web & Desktop Developer / Analyst'} — Talkk`,
-      `${isEs ? 'Sep 2020 – Jul 2022 | A Coruña, España' : 'Sep 2020 – Jul 2022 | A Coruña, Spain'}`,
-      isEs
-        ? '- Creación, diseño, desarrollo e implantación de aplicaciones web y de escritorio.\n- Resolución rápida de incidencias y despliegue de hotfixes en cuestión de horas bajo SLA.'
-        : '- End-to-end architecture and implementation of web and desktop software applications.\n- Rapid root-cause debugging and hotfix resolution within hours under high SLAs.',
+      `## ${secMap.experience || 'Experiencia'}`,
+      ...expBlocks,
+      `## ${secMap.education || 'Formación'}`,
+      ...eduLines,
       '',
-      `### ${isEs ? 'Director de Restaurante y Supervisor de Sistemas' : 'Restaurant General Manager & Systems Supervisor'} — McDonald\'s (Najoka, S.L.)`,
-      `${isEs ? 'May 2008 – Mar 2020 | A Coruña, España' : 'May 2008 – Mar 2020 | A Coruña, Spain'}`,
-      isEs
-        ? '- Dirección ejecutiva de restaurante liderando equipos de más de 65 personas.\n- Miembro del grupo de trabajo nacional de software de planificación horaria (WFM) en Madrid.\n- Creación de sistemas digitales de gestión de turnos, nóminas y Product Mix (PM).\n- +11.4% de incremento anual en volumen de clientes (+€229k de facturación).'
-        : '- Executive operational management leading teams of 65+ professionals in high-volume environments.\n- Selected for the national workforce management (WFM) scheduling software working group in Madrid.\n- Engineered automated scheduling and Product Mix (PM) statistical analytics tools.\n- Delivered +11.4% annual guest count growth (+€229k net revenue increase).',
-      '',
-      `## ${isEs ? 'Formación y Certificaciones' : 'Education & Certifications'}`,
-      `- ${isEs ? 'Técnico Superior en Desarrollo de Aplicaciones Informáticas (DAI) (Nota media: 8.0 / 10)' : 'Higher Technician degree in Computer Applications Development (GPA: 8.0 / 10)'} — IES Fernando Wirtz Suárez`,
-      `- ${isEs ? 'Ingeniería Técnica en Informática de Gestión (Estudios universitarios)' : 'Technical Engineering in Management Informatics (University coursework)'} — Universidad de A Coruña (UDC)`,
-      `- Máster en PHP, SQL y POO | Angular: De cero a experto | Node.js | jQuery`,
-      '',
-      `## ${isEs ? 'Idiomas' : 'Languages'}`,
-      `- ${isEs ? 'Español: Nativo' : 'Spanish: Native'}`,
-      `- ${isEs ? 'Gallego: Nativo' : 'Galician: Native'}`,
-      `- ${isEs ? 'Inglés: B1-B2 Competencia Profesional' : 'English: B1-B2 Working Proficiency'}`,
+      `## ${secMap.languages || 'Idiomas'}`,
+      ...langLines,
     ].join('\n');
 
     await ResumeApp.state.f_copiar_al_portapapeles(md, 'toast.markdownCopied');
+  }
+
+  let deferredPrompt = null;
+  globalScope.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  async function f_instalar_app() {
+    const btnInstall = document.getElementById('btn-install-app');
+    if (btnInstall && typeof btnInstall.blur === 'function') btnInstall.blur();
+
+    const isStandalone =
+      globalScope.navigator.standalone === true ||
+      globalScope.matchMedia('(display-mode: standalone)').matches;
+    if (isStandalone) {
+      ResumeApp.state.f_mostrar_toast(ResumeApp.state.t('toast.appInstalled'));
+      return;
+    }
+
+    if (globalScope.location.protocol === 'file:') {
+      ResumeApp.state.f_mostrar_toast(ResumeApp.state.t('toast.installFileProtocol'));
+      return;
+    }
+
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        ResumeApp.state.f_mostrar_toast(ResumeApp.state.t('toast.appInstalled'));
+      }
+      deferredPrompt = null;
+      return;
+    }
+
+    const isIos =
+      /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isIos) {
+      ResumeApp.state.f_mostrar_toast(ResumeApp.state.t('toast.installIos'));
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: ResumeApp.state.t('meta.title'),
+            url: globalScope.location.href,
+          });
+        } catch (_) {}
+      }
+      return;
+    }
+
+    // Desktop Chrome / Edge / Opera on HTTP/HTTPS
+    ResumeApp.state.f_mostrar_toast(ResumeApp.state.t('toast.installDesktopChrome'));
   }
 
   ResumeApp.export = {
@@ -294,5 +432,6 @@
     f_compartir_cv,
     f_generar_json_resume,
     f_generar_markdown_cv,
+    f_instalar_app,
   };
 })(window);

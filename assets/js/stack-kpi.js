@@ -1,14 +1,30 @@
 /**
- * @file assets/js/stack-kpi.js
- * @description Filtrado y contadores del stack tecnológico y resaltador visual de KPIs y métricas clave.
+ * @file stack-kpi.js
+ * @path assets/js/stack-kpi.js
+ * @project DBC - Resume
+ * @category Skills / KPI Filtering
+ * @author barjad
+ * @version v.1.0.1.0
+ * @date 2026-12-07
+ * @description Filtrado dinámico de tecnologías, contadores de coincidencias en tiempo real y conmutación de métricas cuantitativas (KPIs).
  */
 
 (function initStackKpiModule(globalScope) {
   'use strict';
 
-  const ResumeApp = globalScope.ResumeApp = globalScope.ResumeApp || {};
+  const ResumeApp = (globalScope.ResumeApp = globalScope.ResumeApp || {});
 
-  const VALID_STACKS = ['all', 'angular', 'typescript', 'javascript', 'node', 'php', 'sql', 'git', 'leadership'];
+  const VALID_STACKS = [
+    'all',
+    'angular',
+    'typescript',
+    'javascript',
+    'node',
+    'php',
+    'sql',
+    'git',
+    'leadership',
+  ];
   const STACK_LABELS = {
     angular: 'Angular',
     typescript: 'TypeScript',
@@ -36,17 +52,26 @@
       { tag: 'php', text: 'PHP', count: true },
       { tag: 'sql', text: 'SQL', count: true },
       { tag: 'git', text: 'Git', count: true },
-      { tag: 'leadership', labelKey: 'drawer.stackLeadership', defaultText: 'Leadership', count: true },
+      {
+        tag: 'leadership',
+        labelKey: 'drawer.stackLeadership',
+        defaultText: 'Leadership',
+        count: true,
+      },
     ];
 
-    container.innerHTML = chips.map(c => {
-      const isAll = c.tag === 'all';
-      const label = c.labelKey
-        ? `<span data-i18n="${c.labelKey}">${t(c.labelKey, ResumeApp.state.estado.idioma) || c.defaultText}</span>`
-        : `<span>${c.text}</span>`;
-      const count = c.count ? ` <span class="chip-count" data-stack-count="${c.tag}"></span>` : '';
-      return `<button type="button" class="stack-chip" data-stack-chip="${c.tag}" aria-pressed="${isAll ? 'true' : 'false'}">${label}${count}</button>`;
-    }).join('');
+    container.innerHTML = chips
+      .map(c => {
+        const isAll = c.tag === 'all';
+        const label = c.labelKey
+          ? `<span data-i18n="${c.labelKey}">${t(c.labelKey, ResumeApp.state.estado.idioma) || c.defaultText}</span>`
+          : `<span>${c.text}</span>`;
+        const count = c.count
+          ? ` <span class="chip-count" data-stack-count="${c.tag}"></span>`
+          : '';
+        return `<button type="button" class="stack-chip" data-stack-chip="${c.tag}" aria-pressed="${isAll ? 'true' : 'false'}">${label}${count}</button>`;
+      })
+      .join('');
   }
 
   function f_actualizar_badges_stack() {
@@ -63,7 +88,8 @@
         bannerValue.textContent = '';
       } else {
         banner.hidden = false;
-        bannerValue.textContent = activo === 'leadership' ? t('drawer.stackLeadership') : (STACK_LABELS[activo] || activo);
+        bannerValue.textContent =
+          activo === 'leadership' ? t('drawer.stackLeadership') : STACK_LABELS[activo] || activo;
       }
     }
 
@@ -102,7 +128,10 @@
         item.classList.remove('is-stack-match', 'is-stack-dim');
         return;
       }
-      const tags = (item.getAttribute('data-tags') || '').toLowerCase().split(/\s+/).filter(Boolean);
+      const tags = (item.getAttribute('data-tags') || '')
+        .toLowerCase()
+        .split(/\s+/)
+        .filter(Boolean);
       const isMatch = tags.includes(activo);
       item.classList.toggle('is-stack-match', isMatch);
       item.classList.toggle('is-stack-dim', !isMatch);
@@ -115,7 +144,9 @@
     if (!contenedor) return;
     const items = contenedor.querySelectorAll('[data-tags]');
     const conteos = {};
-    VALID_STACKS.filter(s => s !== 'all').forEach(s => { conteos[s] = 0; });
+    VALID_STACKS.filter(s => s !== 'all').forEach(s => {
+      conteos[s] = 0;
+    });
 
     items.forEach(el => {
       const tags = (el.getAttribute('data-tags') || '').toLowerCase().split(/\s+/);
@@ -151,7 +182,8 @@
     if (!scrollBody) return;
     f_limpiar_resaltado_kpis();
 
-    const kpiRegex = /(?:\+\d+(?:\.\d+)?%|\d+(?:\.\d+)?%|\+?€\d+(?:[.,]\d+)?k?|\+?\$?\d+k?|#\d+|100%|\b\d+\+?\s*(?:personas|empleados|staff|tiendas|restaurantes)\b|\b\d+[.,]\d+\s*\/\s*10\b|\b\d+\+?\s*años\b|\bSLA\b|\bKPIs\b|\bWFM\b|\bPM\b)/gi;
+    const kpiRegex =
+      /(?:\+\d+(?:\.\d+)?%|\d+(?:\.\d+)?%|\+?€\d+(?:[.,]\d+)?k?|\+?\$?\d+k?|#\d+|100%|\b\d+\+?\s*(?:personas|empleados|staff|tiendas|restaurantes)\b|\b\d+[.,]\d+\s*\/\s*10\b|\b\d+\+?\s*años\b|\bSLA\b|\bKPIs\b|\bWFM\b|\bPM\b)/gi;
 
     function procesarNodoTexto(nodo) {
       if (nodo.nodeType === Node.TEXT_NODE) {
@@ -186,16 +218,23 @@
       } else if (nodo.nodeType === Node.ELEMENT_NODE) {
         const el = /** @type {HTMLElement} */ (nodo);
         if (
-          el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.tagName === 'BUTTON' ||
-          el.tagName === 'MARK' || el.classList.contains('no-print') ||
-          el.classList.contains('avatar-speech-bubble') || el.classList.contains('avatar-contact-sign')
-        ) return;
+          el.tagName === 'SCRIPT' ||
+          el.tagName === 'STYLE' ||
+          el.tagName === 'BUTTON' ||
+          el.tagName === 'MARK' ||
+          el.classList.contains('no-print') ||
+          el.classList.contains('avatar-speech-bubble') ||
+          el.classList.contains('avatar-contact-sign')
+        )
+          return;
         Array.from(el.childNodes).forEach(procesarNodoTexto);
       }
     }
 
     kpisResaltados = [];
-    scrollBody.querySelectorAll('.section-shell-body, .profile-description').forEach(procesarNodoTexto);
+    scrollBody
+      .querySelectorAll('.section-shell-body, .profile-description')
+      .forEach(procesarNodoTexto);
 
     if (badge) {
       badge.textContent = String(kpisResaltados.length);

@@ -1,0 +1,741 @@
+# ==============================================================================
+# @file cv.toml
+# @path data/cv.toml
+# @project DBC - Resume
+# @category Curriculum Vitae / SSOT
+# @author barjad
+# @version v1.3.0
+# @date 2026-11-25
+# @description Única fuente de verdad curricular (M_MetaCV, M_ContactoCV, M_VarianteCV, M_DatosExportacion).
+# ==============================================================================
+#
+# ------------------------------------------------------------------------------
+# SCHEMA SPECIFICATION (SSOT CONTRACT v1.3.0)
+# ------------------------------------------------------------------------------
+# /**
+#  * type RichToken = string | ["strong" | "em" | "code", string];
+#  *
+#  * interface M_MetaCV {
+#  *   project: string;
+#  *   version: string;
+#  *   date: string;
+#  *   author: string;
+#  *   default_lang: "es" | "en";
+#  *   default_variant: "implantacion" | "fullstack";
+#  *   canonical_url: string;
+#  *   og_image: string;
+#  *   meta_description_en: string;
+#  *   meta_description_es: string;
+#  *   seo_knows_about: string[];
+#  * }
+#  *
+#  * interface M_ContactoCV {
+#  *   nombreCompleto: string;
+#  *   nombreVcard: string;
+#  *   tituloEn: string;
+#  *   tituloEs: string;
+#  *   disponibilidad_en: string;
+#  *   disponibilidad_es: string;
+#  *   recomendaciones_en: string;
+#  *   recomendaciones_es: string;
+#  *   telefonoPartes: string[];
+#  *   emailPartes: string[];
+#  *   linkedinUrl: string;
+#  *   githubUrl: string;
+#  *   webUrl: string;
+#  *   ubicacionEn: string;
+#  *   ubicacionEs: string;
+#  *   ciudad: string;
+#  *   region: string;
+#  *   pais_codigo: string;
+#  * }
+#  *
+#  * interface M_VarianteCV {
+#  *   id: string;
+#  *   label_en: string;
+#  *   label_es: string;
+#  *   titulo_en: string;
+#  *   titulo_es: string;
+#  *   meta_title_en: string;
+#  *   meta_title_es: string;
+#  *   headline_en: string;
+#  *   headline_es: string;
+#  *   pdf_target_pages: number;
+#  * }
+#  *
+#  * interface M_DatosExportacion {
+#  *   start_date?: string; // ISO YYYY-MM o YYYY-MM-DD
+#  *   end_date?: string;   // ISO YYYY-MM o "" si actual
+#  *   institution?: string;
+#  *   study_type?: string;
+#  *   cefr?: string;
+#  * }
+#  */
+# ==============================================================================
+
+[meta]
+project = "DBC - Resume"
+version = "v1.3.0"
+date = "2026-11-25"
+author = "barjad"
+default_lang = "es"
+default_variant = "implantacion"
+canonical_url = "https://barjad-cloud.github.io/resume/"
+og_image = "https://barjad-cloud.github.io/resume/assets/img/daniel_barja_photo.png"
+meta_title_en = "Daniel Barja Centeno - Functional Analyst & Software Implementation Consultant | Full-Stack Developer"
+meta_title_es = "Daniel Barja Centeno - Analista Funcional y Consultor de Implantación de Software | Desarrollador Full-Stack"
+meta_description_en = "Web & Print-Ready Bilingual Resume (ES/EN) of Daniel Barja Centeno — Functional Analyst, WFM Implementation & Full-Stack Developer (Angular, TypeScript, Node.js, PHP, SQL)."
+meta_description_es = "Currículum Web e Impresión A4 (ES/EN) de Daniel Barja Centeno — Analista Funcional, Implantación WFM y Desarrollador Full-Stack (Angular, TypeScript, Node.js, PHP, SQL)."
+seo_knows_about = ["Application Analysis", "WFM Implementation", "SQL", "Angular", "TypeScript", "JavaScript", "Node.js", "PHP", "MySQL", "UAT", "Operational Leadership"]
+
+[contact]
+nombreCompleto = "Daniel Barja Centeno"
+nombreVcard = "Barja Centeno;Daniel;;;"
+tituloEn = "Functional Analyst & Implementation Consultant | Full-Stack Developer"
+tituloEs = "Analista Funcional y Consultor de Implantación de Software | Desarrollador Full-Stack"
+disponibilidad_en = "Availability: Remote (Spain & International)"
+disponibilidad_es = "Disponibilidad: Remoto (España e Internacional)"
+recomendaciones_en = "2 Formal Recommendation Letters Available (Software Engineering & Management)"
+recomendaciones_es = "2 Cartas Formales de Recomendación Disponibles (Desarrollo de Software y Gestión)"
+telefonoPartes = ["+34", "601", "732", "537"]
+emailPartes = ["barjad", "gmail.com"]
+linkedinUrl = "https://www.linkedin.com/in/daniel-b-351320157/"
+githubUrl = "https://github.com/barjad-cloud"
+webUrl = "https://barjad-cloud.github.io/resume/"
+ubicacionEn = "A Coruña, Galicia, Spain"
+ubicacionEs = "A Coruña, Galicia, España"
+ciudad = "A Coruña"
+region = "Galicia"
+pais_codigo = "ES"
+
+# ==============================================================================
+# VARIANTES DE PERFIL (ARRAY EXTENSIBLE: TODO / IMPLANTACIÓN / FULL-STACK / ...)
+# ==============================================================================
+[[variants]]
+id = "all"
+show_all = true
+label_en = "All"
+label_es = "Todo"
+titulo_en = "Functional Analyst & Implementation Consultant | Full-Stack Developer"
+titulo_es = "Analista Funcional y Consultor de Implantación de Software | Desarrollador Full-Stack"
+meta_title_en = "Daniel Barja Centeno - Functional Analyst, Implementation & Full-Stack Developer"
+meta_title_es = "Daniel Barja Centeno - Analista Funcional, Implantación y Desarrollador Full-Stack"
+headline_en = "Complete technical, functional analysis, and operational leadership profile."
+headline_es = "Perfil completo técnico, de análisis funcional e implantación y liderazgo operativo."
+pdf_target_pages = 4
+
+[[variants]]
+id = "implantacion"
+show_all = false
+label_en = "Analyst / Implementation"
+label_es = "Analista / Implantación"
+titulo_en = "Functional Analyst & Software Implementation Consultant"
+titulo_es = "Analista Funcional y Consultor de Implantación de Software"
+meta_title_en = "Daniel Barja Centeno - Functional Analyst & Implementation Consultant"
+meta_title_es = "Daniel Barja Centeno - Analista Funcional y Consultor de Implantación"
+headline_en = "Custom software with real users: debate tournament platform (~1,000 participants/year) and multi-restaurant WFM & payroll systems."
+headline_es = "Software a medida con usuarios reales: aplicación para torneos escolares (~1.000 participantes/año) y herramientas de turnos y nóminas para una red de restaurantes."
+pdf_target_pages = 2
+
+[[variants]]
+id = "fullstack"
+show_all = false
+label_en = "Full-Stack Developer"
+label_es = "Desarrollador Full-Stack"
+titulo_en = "Full-Stack Web Developer & Application Analyst"
+titulo_es = "Desarrollador Web Full-Stack y Analista de Aplicaciones"
+meta_title_en = "Daniel Barja Centeno - Full-Stack Web Developer & Application Analyst"
+meta_title_es = "Daniel Barja Centeno - Desarrollador Web Full-Stack y Analista de Aplicaciones"
+headline_en = "End-to-end web & desktop software engineering (Angular, TypeScript, Node.js, PHP, SQL) backed by 15+ years of operational leadership."
+headline_es = "Ingeniería de software web y de escritorio de extremo a extremo (Angular, TypeScript, Node.js, PHP, SQL) combinada con más de 15 años de liderazgo operativo."
+pdf_target_pages = 2
+
+
+# ==============================================================================
+# SECCIONES CANÓNICAS Y BOCADILLOS DEL AVATAR
+# ==============================================================================
+[[sections]]
+id = "profile"
+order = 1
+label_en = "Summary"
+label_es = "Resumen"
+title_en = "Professional Summary"
+title_es = "Resumen Profesional"
+speech_en = "Hi! Welcome to my\nengineering & analysis journey."
+speech_es = "¡Hola! Bienvenido a mi\ntrayectoria técnica y funcional."
+layout = "single"
+custom_class = ""
+container_class = ""
+collapsible = true
+has_filter_badge = false
+page_break_before = false
+
+[[sections]]
+id = "highlights"
+order = 2
+label_en = "Key Highlights"
+label_es = "Logros Clave"
+title_en = "Key Technical & Functional Highlights"
+title_es = "Logros Técnicos y Funcionales Clave"
+speech_en = "Real software in production\nand national WFM workflows."
+speech_es = "Software real en producción\ny flujos nacionales WFM."
+layout = "single"
+custom_class = ""
+container_class = ""
+collapsible = true
+has_filter_badge = false
+page_break_before = false
+
+[[sections]]
+id = "experience"
+order = 3
+label_en = "Experience"
+label_es = "Experiencia"
+title_en = "Software, Analysis & Operations Experience"
+title_es = "Experiencia en Software, Análisis y Operaciones"
+speech_en = "Building software and leading\nhigh-demand operations."
+speech_es = "Construyendo software y\nliderando operativa real."
+layout = "single"
+custom_class = ""
+container_class = ""
+collapsible = true
+has_filter_badge = true
+page_break_before = false
+
+[[sections]]
+id = "stack"
+order = 4
+label_en = "Technologies"
+label_es = "Tecnologías"
+title_en = "Technical Stack & Functional Competencies"
+title_es = "Tecnologías y Competencias Funcionales"
+speech_en = "Full-stack web, SQL\nand functional analysis."
+speech_es = "Stack web, SQL y\nanálisis funcional."
+layout = "single"
+custom_class = ""
+container_class = ""
+collapsible = true
+has_filter_badge = true
+page_break_before = false
+
+[[sections]]
+id = "projects"
+order = 5
+label_en = "Projects"
+label_es = "Proyectos"
+title_en = "Featured Software, Data & Automation"
+title_es = "Proyectos Destacados de Software, Datos y Automatización"
+speech_en = "Transforming business rules\ninto reliable software."
+speech_es = "Transformando reglas de negocio\nen software fiable."
+layout = "single"
+custom_class = ""
+container_class = ""
+collapsible = true
+has_filter_badge = true
+page_break_before = false
+
+[[sections]]
+id = "education"
+order = 6
+label_en = "Education"
+label_es = "Formación"
+title_en = "Education & Technical Certifications"
+title_es = "Formación Académica y Certificaciones"
+speech_en = "DAI 8.0/10, UDC & 100%\nin specialized certifications."
+speech_es = "DAI 8,0/10, UDC y 100%\nen certificaciones técnicas."
+layout = "single"
+custom_class = ""
+container_class = ""
+collapsible = true
+has_filter_badge = true
+page_break_before = false
+
+[[sections]]
+id = "languages"
+order = 7
+label_en = "Languages"
+label_es = "Idiomas"
+title_en = "Languages"
+title_es = "Idiomas"
+speech_en = "Native Spanish & Galician,\nProfessional English."
+speech_es = "Español y gallego nativos,\ninglés profesional."
+layout = "single"
+custom_class = ""
+container_class = ""
+collapsible = true
+has_filter_badge = false
+page_break_before = false
+
+[[sections]]
+id = "closing"
+order = 8
+label_en = "Closing"
+label_es = "Cierre"
+title_en = ""
+title_es = ""
+layout = "single"
+custom_class = ""
+container_class = ""
+collapsible = false
+has_filter_badge = false
+page_break_before = false
+
+# ==============================================================================
+# RESUMEN PROFESIONAL (MULTI-VARIANTE)
+# ==============================================================================
+[profile]
+custom_class = ""
+container_class = ""
+
+[[profile.paragraphs]]
+id = "p1_imp"
+variants = ["implantacion"]
+compact = true
+rich_en = ["Since 2018, I have developed and maintained—as sole developer—the application powering two school tournaments for ", ["strong", "Fundación Barrié"], " organized with ", ["strong", "TALKK (School of Debate & Oratory)"], ": the ", ["strong", "Galicia Academic Debate Tournament (9 editions)"], " and the ", ["strong", "School Oratory Tournament (6 editions)"], ", handling ", ["strong", "~500 participants per edition (~1,000/year)"], " and 10–15 judges with real-time match tracking and automated competency reports."]
+rich_es = ["Desde 2018 desarrollo y mantengo, como único desarrollador, la aplicación con la que se gestionan dos torneos de los programas de éxito escolar de la ", ["strong", "Fundación Barrié"], ", organizados con ", ["strong", "TALKK, Escuela de Oratoria y Debate"], ": el ", ["strong", "Torneo de Debate Académico de Galicia (9 ediciones)"], " y el ", ["strong", "Torneo Escolar de Oratoria (6 ediciones)"], ", con ", ["strong", "~500 participantes por edición (~1.000/año)"], " y entre 10 y 15 miembros de jurado."]
+
+[[profile.paragraphs]]
+id = "p2_imp"
+variants = ["implantacion"]
+compact = true
+rich_en = ["Previously, I spent 13 years at McDonald's—rising to lead Galicia's highest-revenue restaurant—where I engineered the standardized scheduling, payroll, and daily closing tools adopted across the entire organization and joined the ", ["strong", "national WFM scheduling web application working group in Madrid"], ". I understand software from both sides: I build it and I know how operational teams use it live under peak pressure."]
+rich_es = ["Antes pasé 13 años en McDonald's hasta dirigir el restaurante con más ventas de Galicia; allí diseñé las herramientas de cuadrantes, nóminas y cierres diarios adoptadas por toda la organización y formé parte del ", ["strong", "grupo de trabajo nacional que definió los flujos de la aplicación web WFM de planificación de turnos en Madrid"], ". Conozco el software desde los dos lados: lo construyo y sé cómo lo necesita quien lo usa en directo."]
+
+[[profile.paragraphs]]
+id = "p1_fs"
+variants = ["fullstack"]
+compact = true
+rich_en = ["Results-driven ", ["strong", "Full-Stack Web Developer & Application Analyst"], " holding a ", ["strong", "Higher Technician degree in Computer Applications Development (GPA: 8.0 / 10)"], " and university coursework in ", ["strong", "Technical Engineering in Management Informatics"], " (UDC). Proven track record building production web and desktop applications (", ["strong", "Angular, TypeScript, JavaScript, Node.js, PHP, SQL"], "), relational schemas, and automated statistical reporting engines—including TALKK & Fundación Barrié's tournament suite (~1,000 participants/year)."]
+rich_es = ["Desarrollador ", ["strong", "Web Full-Stack y Analista de Aplicaciones"], " titulado en ", ["strong", "Técnico Superior en Desarrollo de Aplicaciones Informáticas (Nota media: 8,0 / 10)"], " con estudios universitarios en ", ["strong", "Ingeniería Técnica Informática de Gestión"], " (UDC). Trayectoria demostrada creando aplicaciones web y de escritorio en producción (", ["strong", "Angular, TypeScript, JavaScript, Node.js, PHP, SQL"], "), bases de datos relacionales y motores estadísticos—incluida la suite de torneos de TALKK y Fundación Barrié (~1.000 participantes/año)."]
+
+[[profile.paragraphs]]
+id = "p2_fs"
+variants = ["fullstack"]
+compact = true
+rich_en = ["Combines full-lifecycle software engineering with ", ["strong", "15+ years of operational leadership"], " (65+ person teams, national WFM working group in Madrid, multi-restaurant scheduling/payroll/PM systems) and AI-assisted quality workflows, delivering critical hotfixes within hours and mentoring non-technical users."]
+rich_es = ["Combina ingeniería de software de ciclo completo con ", ["strong", "más de 15 años de liderazgo operativo"], " (equipos de 65+ personas, grupo nacional WFM en Madrid, sistemas multi-restaurante de turnos/nóminas/PM) y flujos de calidad asistidos por IA, resolviendo incidencias críticas en horas y formando a usuarios no técnicos."]
+
+# ==============================================================================
+# LOGROS CLAVE (HIGHLIGHTS)
+# ==============================================================================
+[highlights]
+custom_class = ""
+container_class = ""
+
+[[highlights.items]]
+id = "1"
+compact = true
+rich_en = [["strong", "Production Software & Live Support (2018 – Present):"], " Sole architect and developer of ", ["strong", "TALKK & Fundación Barrié's"], " tournament and competency analytics suite (9 Debate + 6 Oratory editions, ~1,000 participants/year), endorsed by formal recommendation for proactive tech advisory and critical hotfixes within hours."]
+rich_es = [["strong", "Software en Producción y Soporte en Vivo (2018 – Actualidad):"], " Único desarrollador de la suite de torneos y analítica de ", ["strong", "TALKK y Fundación Barrié"], " (9 ediciones de Debate + 6 de Oratoria, ~1.000 participantes/año), avalado por carta de recomendación por asesoría tecnológica y hotfixes en pocas horas."]
+
+[[highlights.items]]
+id = "2"
+compact = true
+rich_en = [["strong", "WFM Functional Analysis & Multi-Restaurant Rollout:"], " Selected for the ", ["strong", "national WFM scheduling web app working group in Madrid"], " and built a standardized roster, payroll, and Product Mix (PM) system adopted across 100% of the franchise organization's restaurants."]
+rich_es = [["strong", "Análisis Funcional WFM y Despliegue Multi-Restaurante:"], " Miembro del ", ["strong", "grupo de trabajo nacional de la aplicación web WFM en Madrid"], " y creador del sistema estándar de cuadrantes, nóminas y Product Mix (PM) adoptado por todos los restaurantes de la organización."]
+
+[[highlights.items]]
+id = "3"
+compact = true
+rich_en = [["strong", "Technical & Academic Rigor:"], " 8.0 / 10 GPA in Computer Applications Development (DAI) and ", ["strong", "100% final exam scores"], " in Angular, Node.js, PHP, SQL, and jQuery certifications."]
+rich_es = [["strong", "Rigor Técnico y Académico:"], " Nota media de 8,0 / 10 en Desarrollo de Aplicaciones Informáticas (DAI) y ", ["strong", "100% en exámenes finales"], " en certificaciones de Angular, Node.js, PHP, SQL y jQuery."]
+
+[[highlights.items]]
+id = "4"
+compact = false
+rich_en = [["strong", "Operational Leadership & Verified Metrics:"], " Directed Galicia's #1 highest-revenue 24/7/365 restaurant (~65+ staff), driving +11.4% YoY sales (+€229k), ranked #1 in Spain out of 488 restaurants in Mystery Shopper (26s service), and 94.8%–100% in external quality audits."]
+rich_es = [["strong", "Liderazgo Operativo y Métricas Verificadas:"], " Dirección del restaurante 24/7/365 líder en ventas de Galicia (~65+ personas, +11,4% ventas / +229.000 €), n.º 1 de España entre 488 restaurantes en Mystery Shopper (26 s) y 94,8%–100% en auditorías externas."]
+
+# ==============================================================================
+# EXPERIENCIA (BLOQUE 1: DESARROLLO Y ANÁLISIS | BLOQUE 2: OPERACIONES)
+# ==============================================================================
+[experience_config]
+custom_class = ""
+container_class = ""
+
+[[experience]]
+id = "talkk"
+category = "tech"
+compact = true
+start_date = "2018-01"
+end_date = ""
+role_en = "Full-Stack Web & Desktop Application Developer / Application Analyst"
+role_es = "Desarrollador Full-Stack Web y de Escritorio / Analista de Aplicaciones"
+company_en = "TALKK (School of Debate & Oratory) — A Coruña, Spain"
+company_es = "TALKK (Escuela de Oratoria y Debate) — A Coruña, España"
+date_en = "2018 – Present"
+date_es = "2018 – Actualidad"
+tags = ["angular", "typescript", "javascript", "node", "php", "sql", "git"]
+stack = ["Angular", "TypeScript", "Node.js", "PHP", "MySQL", "Electron", "REST APIs", "Git"]
+custom_class = ""
+
+[[experience.bullets]]
+id = "b1"
+compact = true
+rich_en = [["strong", "Problem & Scope (Fundación Barrié):"], " Digitized live management for the ", ["strong", "Galicia Academic Debate Tournament (9 editions)"], " and ", ["strong", "School Oratory Tournament (6 editions)"], " (~500 participants each, ~1,000/year, 10–15 judges), tracking matchups and computing multi-variable competency reports."]
+rich_es = [["strong", "Problema y Alcance (Fundación Barrié):"], " Gestión integral en directo del ", ["strong", "Torneo de Debate Académico de Galicia (9 ediciones)"], " y el ", ["strong", "Torneo Escolar de Oratoria (6 ediciones)"], " (~500 participantes cada uno, ~1.000/año, 10–15 jueces), registrando enfrentamientos y generando informes de competencias."]
+
+[[experience.bullets]]
+id = "b2"
+compact = true
+rich_en = [["strong", "Architecture & Implementation:"], " Gathered requirements with leadership, selected the stack, designed the relational database, and built both desktop and web applications—delivering annual improvements before each edition."]
+rich_es = [["strong", "Arquitectura e Implementación:"], " Toma de requisitos con dirección, selección tecnológica, diseño de base de datos relacional y desarrollo de versiones de escritorio y web, evolucionando la plataforma antes de cada edición."]
+
+[[experience.bullets]]
+id = "b3"
+compact = true
+rich_en = [["strong", "User Onboarding & Live SLA Support:"], " Trained non-technical staff, provided on-site support during live tournaments, and delivered urgent hotfixes and features within hours—endorsed by Director Alba Formoso's recommendation letter."]
+rich_es = [["strong", "Formación y Soporte Crítico en Vivo:"], " Formación a usuarios no técnicos, acompañamiento presencial en sede y entrega de correcciones o mejoras urgentes en pocas horas (avalado en carta de recomendación por la directora Alba Formoso)."]
+
+[experience.quote]
+compact = false
+text_en = "\"He has created, designed, developed, and implemented different computer applications for our company, both desktop and web... always demonstrating proactivity, recommending the technologies best suited to our circumstances, and responding to last-minute needs within just a few hours.\""
+text_es = "\"Ha creado, diseñado, desarrollado e implementado diferentes aplicaciones informáticas para nuestra empresa, tanto de escritorio como web... demostrando siempre proactividad, recomendando las tecnologías más adecuadas a nuestras circunstancias y respondiendo a necesidades de última hora en cuestión de pocas horas.\""
+cite_en = "— Alba Formoso, Director at TALKK"
+cite_es = "— Alba Formoso, Directora en TALKK"
+
+[[experience]]
+id = "najoka_tech"
+category = "tech"
+compact = true
+start_date = "2010-01"
+end_date = "2017-08"
+role_en = "Internal Systems & Functional Analyst (parallel to Management)"
+role_es = "Herramientas Internas y Análisis Funcional (en paralelo a Gerencia)"
+company_en = "McDonald's (Najoka, S.L.) — A Coruña & Perillo-Oleiros, Spain"
+company_es = "McDonald's (Najoka, S.L.) — A Coruña y Perillo-Oleiros, España"
+date_en = "Until Aug 2017"
+date_es = "Hasta Ago 2017"
+tags = ["sql", "leadership"]
+stack = ["WFM", "Análisis Funcional", "UAT", "Cuadrantes", "Nóminas", "Product Mix"]
+custom_class = ""
+
+[[experience.bullets]]
+id = "b1"
+compact = true
+rich_en = [["strong", "Organization-Wide Scheduling, Payroll & Closing System:"], " Designed a standardized file and workforce planning architecture adopted across all restaurants in the organization, automating crew/management rosters, complementary hours, holidays, payroll inputs, daily labor/Product Mix (PM) closings, and stock/yield analysis."]
+rich_es = [["strong", "Sistema de Cuadrantes, Nóminas y Cierres:"], " Diseño de una arquitectura estándar de archivos y planificación adoptada por todos los restaurantes de la organización para automatizar turnos de plantilla y gerencia, horas complementarias, vacaciones, datos de nóminas, cierres diarios (mano de obra/PM) y análisis de stock y promociones."]
+
+[[experience.bullets]]
+id = "b2"
+compact = true
+rich_en = [["strong", "National WFM Working Group (Madrid):"], " Selected to define functional workflows, requirements, and rollout readiness for the nationwide ", ["strong", "WFM (Workforce Management)"], " shift-scheduling web application."]
+rich_es = [["strong", "Grupo de Trabajo Nacional de WFM (Madrid):"], " Seleccionado para definir flujos funcionales y preparar el despliegue estatal de la aplicación web de planificación de horarios y turnos (", ["strong", "WFM"], ")."]
+
+[[experience.bullets]]
+id = "b3"
+compact = true
+rich_en = [["strong", "Digital Management Evaluation:"], " Deployed tablet-based performance reviews with weighted scoring models, weekly KPI tracking, and an employee incentive points system."]
+rich_es = [["strong", "Evaluación Digital en Tableta:"], " Implantación de evaluaciones de gerencia con criterios ponderados, seguimiento semanal de KPIs y programa de incentivos por puntos."]
+
+[[experience]]
+id = "desktop"
+category = "tech"
+compact = true
+start_date = "2005-06"
+end_date = "2006-05"
+role_en = "IT Support Technician"
+role_es = "Técnico de Soporte Informático"
+company_en = "Desktop Servicios Informáticos — A Coruña, Spain"
+company_es = "Desktop Servicios Informáticos — A Coruña, España"
+date_en = "Jun 2005 – May 2006"
+date_es = "Jun 2005 – May 2006"
+tags = ["support"]
+stack = ["Hardware", "Redes LAN/TCP-IP", "Windows / Linux", "Soporte Directo"]
+custom_class = ""
+
+[[experience.bullets]]
+id = "b1"
+compact = true
+rich_en = ["Diagnosed and resolved hardware, OS, software, and LAN incidents; handled custom PC assembly and direct end-user technical support."]
+rich_es = ["Diagnóstico y resolución de incidencias de hardware, software y red local; montaje de equipos, instalación de sistemas y atención directa a usuarios."]
+
+[[experience]]
+id = "mcdSantiago"
+category = "operations"
+compact = true
+start_date = "2021-10"
+end_date = ""
+role_en = "Restaurant Manager & Operations Lead"
+role_es = "Gerente de Restaurante y Responsable de Operaciones"
+company_en = "McDonald's — Santiago de Compostela, Spain"
+company_es = "McDonald's — Santiago de Compostela, España"
+date_en = "Oct 2021 – Present"
+date_es = "Oct 2021 – Actualidad"
+tags = ["leadership", "operations"]
+stack = ["WFM", "ERP", "P&L", "Auditorías de Calidad"]
+custom_class = ""
+
+[[experience.bullets]]
+id = "b1"
+compact = true
+rich_en = ["Directing daily operations under peak demand; overseeing P&L, inventory, invoicing, labor cost optimization, and external quality/food safety audits."]
+rich_es = ["Dirección de la operativa diaria en picos de demanda; control de cuenta de resultados (P&L), inventario, facturas, costes de mano de obra y auditorías externas de calidad y seguridad alimentaria."]
+
+[[experience]]
+id = "advisor"
+category = "operations"
+compact = false
+start_date = "2017-11"
+end_date = "2018-07"
+role_en = "Operational & Business Process Advisor"
+role_es = "Asesor de Procesos de Negocio y Operaciones"
+company_en = "Ágora SL (Dec 2017 – Jul 2018) & Il Mercato Pizzería (Nov 2017 – Jul 2018) — A Coruña"
+company_es = "Ágora SL (Dic 2017 – Jul 2018) e Il Mercato Pizzería (Nov 2017 – Jul 2018) — A Coruña"
+date_en = "Nov 2017 – Jul 2018"
+date_es = "Nov 2017 – Jul 2018"
+tags = ["operations"]
+stack = ["Reingeniería de Procesos", "Auditoría de Costes", "Control de Stock"]
+custom_class = ""
+
+[[experience.bullets]]
+id = "b1"
+compact = false
+rich_en = ["Participated in annual business planning, audited workflows, and implemented systematic invoice verification, procedure compliance, and stock controls."]
+rich_es = ["Participación en el plan de negocio anual, revisión de procesos operativos e implantación de controles sistemáticos de facturas, procedimientos y stock."]
+
+[[experience]]
+id = "najoka_ops"
+category = "operations"
+compact = true
+start_date = "2004-08"
+end_date = "2017-08"
+role_en = "Restaurant General Manager (Operations & Team Leadership)"
+role_es = "Gerente General de Restaurante (Operaciones y Dirección de Equipos)"
+company_en = "McDonald's (Najoka, S.L.) — A Coruña & Perillo-Oleiros, Spain"
+company_es = "McDonald's (Najoka, S.L.) — A Coruña y Perillo-Oleiros, España"
+date_en = "Aug 2004 – Aug 2017"
+date_es = "Ago 2004 – Ago 2017"
+tags = ["leadership"]
+stack = ["Equipos 65+", "Formación de Gerentes", "P&L", "APPCC"]
+custom_class = ""
+
+[[experience.bullets]]
+id = "b1"
+compact = true
+rich_en = ["Progressed from part-time crew while studying IT (2 years Certified Trainer, 4 years Shift Manager) to ", ["strong", "General Manager (Jul 2013)"], " of Galicia's highest-selling 24/7 restaurant (~65 staff: ~20 managers, ~45 crew), serving as the organization's primary management training hub."]
+rich_es = ["Inicio a tiempo parcial compaginado con Informática (2 años Entrenador Certificado, 4 años Encargado de Turno) hasta ", ["strong", "Gerente General (Jul 2013)"], " del restaurante 24 h líder en ventas de Galicia (~65 personas: ~20 gerentes y ~45 empleados), siendo el centro principal de formación de nuevos gerentes."]
+
+[[experience.bullets]]
+id = "b2"
+compact = true
+rich_en = ["Ranked ", ["strong", "#1 in Spain out of 488 restaurants"], " (Mystery Shopper counter, 26s service); 2017 growth: ", ["strong", "+11.4% sales (+€229k)"], ", +7.3% average ticket, +10,000 guests (+3.8%); external quality/safety audits ", ["strong", "94.8%–100%"], "."]
+rich_es = ["Clasificado ", ["strong", "n.º 1 de España entre 488 restaurantes"], " (Mystery Shopper mostrador, 26 s de servicio); en 2017: ", ["strong", "+11,4% ventas (+229.000 €)"], ", +7,3% ticket medio y +10.000 clientes (+3,8%); auditorías externas de calidad entre ", ["strong", "94,8% y 100%"], "."]
+
+[[experience.bullets]]
+id = "b3"
+compact = false
+rich_en = ["Local brand marketing & multimedia: corporate logos, Alfonso Molina billboards, bus wraps, mupis, event posters, and Riazor concert promotional videos."]
+rich_es = ["Marketing local y multimedia: logotipos corporativos, vallas (Alfonso Molina), rotulación de autobuses, mupis, cartelería y vídeos promocionales (conciertos de Riazor)."]
+
+[experience.quote]
+compact = false
+text_en = "\"From the initial date he performed in all restaurant functions, from crew member up to reaching the category of General Manager... always showing great capacity for teamwork, excellent disposition toward new challenges and opportunities, adaptability to new tasks and responsibilities, good rapport with the public and colleagues, and trustworthy conduct.\""
+text_es = "\"Desde la fecha inicial desempeñó todas las funciones del restaurante, desde empleado hasta alcanzar la categoría de Gerente General... mostrando siempre una gran capacidad de trabajo en equipo, excelente disposición ante nuevos retos y oportunidades, adaptabilidad a nuevas tareas y responsabilidades, buen trato con el público y compañeros y conducta de total confianza.\""
+cite_en = "— Miguel A. Expósito V., Coordinator at Najoka, S.L."
+cite_es = "— Miguel A. Expósito V., Coordinador en Najoka, S.L."
+
+# ==============================================================================
+# STACK TÉCNICO Y COMPETENCIAS
+# ==============================================================================
+[stack]
+custom_class = ""
+container_class = ""
+no_matches_en = "No entries found in this section matching stack: "
+no_matches_es = "Sin coincidencias en esta sección para el stack: "
+reset_filter_en = "Reset filter"
+reset_filter_es = "Restablecer filtro"
+
+[[stack.domains]]
+id = "domAnalysis"
+name_en = "Functional Analysis & WFM"
+name_es = "Análisis Funcional y WFM"
+tags = ["leadership", "sql", "angular"]
+plain_badge_id = "plainAnalysis"
+plain_badge_en = "Requirements Gathering &middot; Functional Spec &amp; UAT &middot; WFM Scheduling &amp; Payroll &middot; User Onboarding &middot; Live SLA Support"
+plain_badge_es = "Toma de Requisitos · Especificación Funcional y UAT · Planificación WFM y Nóminas · Formación a Usuarios · Soporte SLA en Vivo"
+
+[[stack.domains]]
+id = "domFrontend"
+name_en = "Frontend Development"
+name_es = "Desarrollo Frontend"
+tags = ["angular", "typescript", "javascript"]
+badges = [{ name = "Angular (Signals / TypeScript)", target = "angular", title = "Filter by Angular" }, { name = "JavaScript (ES6+)", target = "javascript", title = "Filter by JavaScript" }, { name = "jQuery" }, { name = "HTML5" }, { name = "CSS3" }]
+
+[[stack.domains]]
+id = "domBackend"
+name_en = "Backend & Languages"
+name_es = "Backend y Lenguajes"
+tags = ["node", "php"]
+badges = [{ name = "Node.js", target = "node", title = "Filter by Node.js" }, { name = "PHP (OOP)", target = "php", title = "Filter by PHP" }, { name = ".NET" }, { name = "Visual Basic" }, { name = "C++" }]
+
+[[stack.domains]]
+id = "domData"
+name_en = "Databases & BI Analytics"
+name_es = "Bases de Datos y Analítica"
+tags = ["sql"]
+badges = [{ name = "SQL", target = "sql", title = "Filter by SQL" }, { name = "MySQL", target = "sql", title = "Filter by MySQL" }, { name = "Microsoft Access" }, { name = "MongoDB" }]
+plain_badge_id = "plainData"
+plain_badge_en = "Relational Design &middot; Product Mix (PM) &amp; Statistical Reporting"
+plain_badge_es = "Diseño Relacional · Product Mix (PM) y Reporting Estadístico"
+
+[[stack.domains]]
+id = "domTools"
+name_en = "Tools, Automation & AI"
+name_es = "Herramientas, Automatización e IA"
+tags = ["git", "typescript", "node"]
+badges = [{ name = "Git", target = "git", title = "Filter by Git" }, { name = "GitHub", target = "git", title = "Filter by GitHub" }, { name = "Excel Avanzado" }, { name = "Photoshop / Illustrator" }]
+plain_badge_id = "plainTools"
+plain_badge_en = "AI-Assisted Workflows &amp; Automated Governance (@bss/foundation)"
+plain_badge_es = "Flujos Asistidos por IA y Gobernanza Automatizada (@bss/foundation)"
+
+# ==============================================================================
+# PROYECTOS DESTACADOS
+# ==============================================================================
+[projects_config]
+custom_class = ""
+container_class = ""
+
+[[projects]]
+id = "1"
+compact = true
+tags = ["angular", "typescript", "javascript", "node", "php", "sql", "git"]
+rich_en = [["strong", "Debate & Oratory Tournament Suite (TALKK / Fundación Barrié):"], " Desktop and web platform in production across 9 Debate and 6 Oratory editions (~1,000 participants/year) with relational persistence and automated competency analytics."]
+rich_es = [["strong", "Suite de Torneos de Debate y Oratoria (TALKK / Fundación Barrié):"], " Plataforma de escritorio y web en producción durante 9 ediciones de Debate y 6 de Oratoria (~1.000 participantes/año) con BD relacional e informes automáticos de competencias."]
+
+[[projects]]
+id = "2"
+compact = true
+tags = ["sql", "leadership"]
+rich_en = [["strong", "Multi-Restaurant WFM, Payroll & Product Mix System:"], " Standardized scheduling, complementary hours, payroll preparation, and daily closing analytics adopted across all franchise restaurants."]
+rich_es = [["strong", "Sistema Multi-Restaurante de Turnos, Nóminas y Product Mix:"], " Arquitectura estándar de cuadrantes, horas complementarias, nóminas y cierres diarios adoptada en toda la organización."]
+
+[[projects]]
+id = "3"
+compact = true
+tags = ["git", "javascript", "typescript"]
+rich_en = [["strong", "Zero-Build SSOT Resume Engine & AI Governance:"], " Bilingual static compiler (Python/TOML $\rightarrow$ HTML/JSON-LD/JSON Resume/Vector PDF) integrated with ", ["code", "@bss/foundation"], " deterministic quality gates and AI-assisted workflows."]
+rich_es = [["strong", "Motor SSOT de Currículum y Gobernanza IA:"], " Compilador estático bilingüe (Python/TOML a HTML/JSON-LD/JSON Resume/PDF vectorial) integrado con puertas de calidad deterministas ", ["code", "@bss/foundation"], " y flujos asistidos por IA."]
+
+[[projects]]
+id = "4"
+compact = false
+tags = ["leadership"]
+rich_en = [["strong", "National WFM Web App — Specification & UAT:"], " Cross-functional requirements analysis and workflow validation in Madrid for the nationwide WFM rollout."]
+rich_es = [["strong", "Especificación Funcional y UAT de App Web Nacional WFM:"], " Análisis de requisitos y validación de flujos en Madrid para el despliegue nacional."]
+
+[[projects]]
+id = "5"
+compact = false
+tags = ["leadership"]
+rich_en = [["strong", "Tablet-Based Weighted Management Evaluation:"], " Digital leadership review system with weighted scoring criteria and weekly KPI tracking."]
+rich_es = [["strong", "Evaluación Digital Ponderada en Tableta:"], " Sistema de valoración de gerencia con criterios ponderados y seguimiento semanal de KPIs."]
+
+# ==============================================================================
+# FORMACIÓN ACADÉMICA Y CERTIFICACIONES
+# ==============================================================================
+[education]
+custom_class = ""
+container_class = ""
+
+[[education.degrees]]
+id = "1"
+compact = true
+institution = "Centro de Estudios Superiores Caixa Galicia"
+area_en = "Computer Applications Development (Higher Technician)"
+area_es = "Desarrollo de Aplicaciones Informáticas (CFGS)"
+study_type_en = "Higher Technician Degree"
+study_type_es = "Técnico Superior (CFGS)"
+start_date = "2003-09"
+end_date = "2005-06"
+score = "8.0 / 10"
+rich_en = [["strong", "Higher Technician in Computer Applications Development (CFGS)"], " — ", ["em", "Centro de Estudios Superiores Caixa Galicia (2005)"], " &middot; ", ["strong", "GPA: 8.0 / 10"]]
+rich_es = [["strong", "CFGS en Desarrollo de Aplicaciones Informáticas"], " — ", ["em", "Centro de Estudios Superiores Caixa Galicia (2005)"], " · ", ["strong", "Nota media: 8,0 / 10"]]
+
+[[education.degrees]]
+id = "2"
+compact = true
+institution = "Universidade da Coruña (UDC)"
+area_en = "Technical Engineering in Management Informatics"
+area_es = "Ingeniería Técnica en Informática de Gestión"
+study_type_en = "University Coursework"
+study_type_es = "Estudios universitarios cursados"
+start_date = ""
+end_date = ""
+score = ""
+rich_en = [["strong", "Technical Engineering in Management Informatics"], " — ", ["em", "Universidade da Coruña"], " &middot; ", ["em", "University coursework"]]
+rich_es = [["strong", "Ingeniería Técnica en Informática de Gestión"], " — ", ["em", "Universidade da Coruña"], " · ", ["em", "Estudios universitarios cursados"]]
+
+[education.certifications]
+header_id = "certHeader"
+header_rich_en = [["strong", "Software Engineering Certifications"], " ", ["em", "(100% Final Exam Score)"], ":"]
+header_rich_es = [["strong", "Certificaciones en Ingeniería de Software"], " ", ["em", "(100% en examen final)"], ":"]
+items = [
+  { id = "cert1", compact = true, tags = ["php", "sql"], rich_en = [["strong", "Master in PHP, SQL and OOP"], " — ", ["em", "Feb 2021"]], rich_es = [["strong", "Máster en PHP, SQL y POO"], " — ", ["em", "Feb 2021"]] },
+  { id = "cert2", compact = true, tags = ["javascript", "typescript"], rich_en = [["strong", "jQuery: From Zero to Advanced"], " — ", ["em", "Jan 2021"]], rich_es = [["strong", "jQuery: De cero a avanzado"], " — ", ["em", "Ene 2021"]] },
+  { id = "cert3", compact = true, tags = ["node", "typescript"], rich_en = [["strong", "Node.js: From Zero to Expert"], " — ", ["em", "Oct 2020"]], rich_es = [["strong", "Node.js: De cero a experto"], " — ", ["em", "Oct 2020"]] },
+  { id = "cert4", compact = true, tags = ["angular", "typescript"], rich_en = [["strong", "Angular & Advanced Angular"], " — ", ["em", "Jun – Aug 2020"]], rich_es = [["strong", "Angular y Angular Avanzado"], " — ", ["em", "Jun – Ago 2020"]] }
+]
+
+[education.management]
+header_id = "mgmtHeader"
+header_rich_en = [["strong", "Management & Leadership Training:"]]
+header_rich_es = [["strong", "Gestión y Liderazgo:"]]
+sublist_class = "edu-sublist-grid"
+items = [
+  { id = "mgmt2", compact = true, rich_en = [["strong", "Business Leadership Course (BLP CPLR)"], " — ", ["em", "Hamburger University, London (Apr 2015)"]], rich_es = [["strong", "Business Leadership Course (BLP CPLR)"], " — ", ["em", "Hamburger University, Londres (Abr 2015)"]] },
+  { id = "mgmt1", compact = true, rich_en = [["strong", "Internal Management, Shift Control & Team Leadership Training"], " — ", ["em", "(2010 – 2014)"]], rich_es = [["strong", "Formación interna en dirección de turnos, formación de equipos y prácticas de gestión"], " — ", ["em", "(2010–2014)"]] },
+  { id = "mgmt6", compact = false, rich_en = [["strong", "Occupational Risk Prevention Basic Course (50h)"], " — ", ["em", "Mugatra (Nov 2013)"]], rich_es = [["strong", "Curso Básico de Prevención de Riesgos Laborales (50h)"], " — ", ["em", "Mugatra (Nov 2013)"]] }
+]
+
+[education.tutoring]
+id = "tutoring"
+compact = false
+rich_en = [["strong", "STEM Tutoring:"], " Private and small-group Science tutoring for secondary and high school students."]
+rich_es = [["strong", "Clases Particulares STEM:"], " Clases de Ciencias para secundaria y bachillerato."]
+
+# ==============================================================================
+# IDIOMAS
+# ==============================================================================
+[languages_config]
+custom_class = ""
+container_class = ""
+
+[[languages]]
+id = "es"
+name_en = "Spanish"
+name_es = "Español"
+level_en = "Native"
+level_es = "Nativo"
+cefr = "Nativo"
+
+[[languages]]
+id = "gl"
+name_en = "Galician"
+name_es = "Gallego"
+level_en = "Native"
+level_es = "Nativo"
+cefr = "Nativo"
+
+[[languages]]
+id = "en"
+name_en = "English"
+name_es = "Inglés"
+level_en = "Advanced (Professional Working Proficiency)"
+level_es = "Avanzado (Uso profesional)"
+cefr = "Avanzado"
+
+# ==============================================================================
+# NOTA DE CIERRE
+# ==============================================================================
+[closing]
+custom_class = ""
+container_class = ""
+availability_en = "Remote Availability (Spain & International)"
+availability_es = "Disponibilidad en Remoto (España e Internacional)"
+references_en = "Recommendation Letters Available (TALKK & Najoka, S.L.)"
+references_es = "Cartas de Recomendación Disponibles (TALKK y Najoka, S.L.)"
+web_label_en = "Interactive Web CV:"
+web_label_es = "CV Web Interactivo:"
+web_url = "https://barjad-cloud.github.io/resume/"
+web_display = "barjad-cloud.github.io/resume"

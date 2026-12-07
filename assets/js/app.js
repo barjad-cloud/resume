@@ -1,5 +1,11 @@
 /**
- * @file assets/js/app.js
+ * @file app.js
+ * @path assets/js/app.js
+ * @project DBC - Resume
+ * @category Orchestrator / Bootstrap
+ * @author barjad
+ * @version v.1.0.1.0
+ * @date 2026-12-07
  * @description Orquestador principal y bootstrap del CV Web & Print-Ready.
  * Coordina los dominios modulares (state, export, stackKpi, navigation, journey, palette, print).
  */
@@ -10,10 +16,10 @@
   const i18nData = globalScope.RESUME_I18N;
   if (!i18nData) return;
 
-  const { SECCIONES_INDICE, CONFIG_CONTACTO, DICCIONARIO } = i18nData;
+  const { SECCIONES_INDICE, CONFIG_CONTACTO, DICCIONARIO, APP_META } = i18nData;
 
-  const APP_VERSION = 'v1.1.0';
-  const FECHA_ACTUALIZACION = '2026-11';
+  const APP_VERSION = APP_META.version;
+  const FECHA_ACTUALIZACION = APP_META.fechaActualizacion;
   const visualize_github_home = false;
 
   const ResumeApp = globalScope.ResumeApp;
@@ -29,6 +35,8 @@
     f_capturar_en_desde_dom,
     f_renderizar_nodos_seguros,
     f_resolver_idioma_inicial,
+    f_resolver_variante_inicial,
+    f_aplicar_variante,
     f_guardar_storage,
     f_leer_storage,
     STORAGE_KEYS,
@@ -46,6 +54,7 @@
     f_compartir_cv,
     f_generar_json_resume,
     f_generar_markdown_cv,
+    f_instalar_app,
   } = ResumeApp.export;
 
   const {
@@ -68,16 +77,10 @@
     f_detectar_plataforma_atajo,
   } = ResumeApp.navigation;
 
-  const {
-    f_iniciar_avatar_runner,
-    AVATAR_ESTADOS,
-  } = ResumeApp.journey;
+  const { f_iniciar_avatar_runner, AVATAR_ESTADOS } = ResumeApp.journey;
 
-  const {
-    f_iniciar_modal_qr,
-    f_iniciar_paleta_comandos,
-    f_abrir_modal_contacto,
-  } = ResumeApp.palette;
+  const { f_iniciar_modal_qr, f_iniciar_paleta_comandos, f_abrir_modal_contacto } =
+    ResumeApp.palette;
 
   const {
     f_renderizar_paginas_a4,
@@ -133,7 +136,16 @@
     });
 
     f_construir_enlaces_contacto(CONFIG_CONTACTO, langSeguro);
-    f_sincronizar_enlaces_pdf_y_version(FECHA_ACTUALIZACION, APP_VERSION, langSeguro);
+    f_sincronizar_enlaces_pdf_y_version(
+      FECHA_ACTUALIZACION,
+      APP_VERSION,
+      langSeguro,
+      estado.variante,
+    );
+    f_aplicar_variante(estado.variante, {
+      actualizarUrl: false,
+      omitirRender: Boolean(opciones.omitirRender),
+    });
     f_actualizar_badges_stack();
     f_sincronizar_pista_apariencia(langSeguro);
     f_sincronizar_boton_plegar_todo(langSeguro);
@@ -147,7 +159,8 @@
     if (opciones.actualizarUrl) {
       try {
         const url = new URL(globalScope.location.href);
-        url.searchParams.set('lang', langSeguro);
+        if (langSeguro === (i18nData.DEFAULT_LANG || 'es')) url.searchParams.delete('lang');
+        else url.searchParams.set('lang', langSeguro);
         globalScope.history.replaceState(null, '', url.toString());
       } catch (_err) {}
     }
@@ -178,7 +191,13 @@
       onCambiarIdioma: l => f_aplicar_idioma(l, { actualizarUrl: true }),
     });
 
-    f_aplicar_idioma(f_resolver_idioma_inicial(), { actualizarUrl: false });
+    const initLang = f_resolver_idioma_inicial();
+    const initVariant = f_resolver_variante_inicial();
+    estado.variante = initVariant;
+    const matchesPreRendered =
+      initLang === (i18nData.DEFAULT_LANG || 'es') &&
+      initVariant === (i18nData.DEFAULT_VARIANT || 'implantacion');
+    f_aplicar_idioma(initLang, { actualizarUrl: false, omitirRender: matchesPreRendered });
     f_aplicar_tema(/** @type {any} */ (f_leer_storage(STORAGE_KEYS.theme, 'light')));
     f_aplicar_densidad(/** @type {any} */ (f_leer_storage(STORAGE_KEYS.density, 'full')));
     f_aplicar_escala_tipografica(/** @type {any} */ (f_leer_storage(STORAGE_KEYS.fontScale, 'md')));
@@ -193,14 +212,31 @@
     document.querySelectorAll('[data-lang-btn]').forEach(btn => {
       btn.addEventListener('click', () => {
         const nextLang = btn.getAttribute('data-lang-btn');
-        if (nextLang) f_ejecutar_transicion_vista(() => f_aplicar_idioma(/** @type {any} */ (nextLang), { actualizarUrl: true }));
+        if (nextLang)
+          f_ejecutar_transicion_vista(() =>
+            f_aplicar_idioma(/** @type {any} */ (nextLang), { actualizarUrl: true }),
+          );
+      });
+    });
+
+    document.querySelectorAll('[data-variant-btn]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextVar = btn.getAttribute('data-variant-btn');
+        if (nextVar)
+          f_ejecutar_transicion_vista(() => {
+            f_aplicar_variante(nextVar, { actualizarUrl: true });
+            if (avatarInstancia && typeof avatarInstancia.actualizarIdioma === 'function') {
+              avatarInstancia.actualizarIdioma();
+            }
+          });
       });
     });
 
     document.querySelectorAll('[data-theme-btn]').forEach(btn => {
       btn.addEventListener('click', () => {
         const nextTheme = btn.getAttribute('data-theme-btn');
-        if (nextTheme) f_ejecutar_transicion_vista(() => f_aplicar_tema(/** @type {any} */ (nextTheme)));
+        if (nextTheme)
+          f_ejecutar_transicion_vista(() => f_aplicar_tema(/** @type {any} */ (nextTheme)));
       });
     });
 
@@ -222,7 +258,10 @@
     if (btnMetrics) btnMetrics.addEventListener('click', f_alternar_destacar_metricas);
 
     const btnExpJson = document.getElementById('btn-export-json');
-    if (btnExpJson) btnExpJson.addEventListener('click', () => f_generar_json_resume(estado.idioma, visualize_github_home));
+    if (btnExpJson)
+      btnExpJson.addEventListener('click', () =>
+        f_generar_json_resume(estado.idioma, visualize_github_home),
+      );
 
     const btnExpMd = document.getElementById('btn-export-markdown');
     if (btnExpMd) {
@@ -232,22 +271,37 @@
       });
     }
 
+    const btnInstallApp = document.getElementById('btn-install-app');
+    if (btnInstallApp) {
+      btnInstallApp.addEventListener('click', f_instalar_app);
+    }
+
     f_renderizar_chips_stack();
     document.querySelectorAll('[data-stack-chip]').forEach(btn => {
       btn.addEventListener('click', () => f_resaltar_stack(btn.getAttribute('data-stack-chip')));
     });
 
-    document.querySelectorAll('[data-stack-target]').forEach(badge => {
-      const clickHandler = () => {
+    const sectionsRoot = document.getElementById('cv-sections-root');
+    if (sectionsRoot) {
+      const handleBadgeTarget = e => {
+        const targetEl = /** @type {HTMLElement | null} */ (e.target);
+        const badge = targetEl ? targetEl.closest('[data-stack-target]') : null;
+        if (!badge) return;
         const tag = badge.getAttribute('data-stack-target');
         if (!tag) return;
         f_resaltar_stack(estado.stackActivo === tag ? 'all' : tag);
       };
-      badge.addEventListener('click', clickHandler);
-      badge.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clickHandler(); }
+      sectionsRoot.addEventListener('click', handleBadgeTarget);
+      sectionsRoot.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const targetEl = /** @type {HTMLElement | null} */ (e.target);
+          if (targetEl && targetEl.closest('[data-stack-target]')) {
+            e.preventDefault();
+            handleBadgeTarget(e);
+          }
+        }
       });
-    });
+    }
 
     f_contar_coincidencias_stack();
 
@@ -265,12 +319,16 @@
     if (clearFilterBtn) clearFilterBtn.addEventListener('click', () => f_resaltar_stack('all'));
 
     const clearStackInlineBtn = document.getElementById('btn-clear-stack-inline');
-    if (clearStackInlineBtn) clearStackInlineBtn.addEventListener('click', () => f_resaltar_stack('all'));
+    if (clearStackInlineBtn)
+      clearStackInlineBtn.addEventListener('click', () => f_resaltar_stack('all'));
 
     const copyEmailBtn = document.getElementById('btn-copy-email');
     if (copyEmailBtn) {
       copyEmailBtn.addEventListener('click', async () => {
-        const ok = await f_copiar_al_portapapeles(CONFIG_CONTACTO.emailPartes.join('@'), 'toast.emailCopied');
+        const ok = await f_copiar_al_portapapeles(
+          CONFIG_CONTACTO.emailPartes.join('@'),
+          'toast.emailCopied',
+        );
         if (ok) f_feedback_boton(copyEmailBtn, 'drawer.copiedShort');
       });
     }
@@ -278,13 +336,19 @@
     const copyPhoneBtn = document.getElementById('btn-copy-phone');
     if (copyPhoneBtn) {
       copyPhoneBtn.addEventListener('click', async () => {
-        const ok = await f_copiar_al_portapapeles(CONFIG_CONTACTO.telefonoPartes.join(' '), 'toast.phoneCopied');
+        const ok = await f_copiar_al_portapapeles(
+          CONFIG_CONTACTO.telefonoPartes.join(' '),
+          'toast.phoneCopied',
+        );
         if (ok) f_feedback_boton(copyPhoneBtn, 'drawer.copiedShort');
       });
     }
 
     const vcardBtn = document.getElementById('btn-vcard');
-    if (vcardBtn) vcardBtn.addEventListener('click', () => f_descargar_vcard(CONFIG_CONTACTO, estado.idioma, visualize_github_home));
+    if (vcardBtn)
+      vcardBtn.addEventListener('click', () =>
+        f_descargar_vcard(CONFIG_CONTACTO, estado.idioma, visualize_github_home),
+      );
 
     const printBtn = document.getElementById('btn-print-pdf');
     const previewKeepSectionsBtn = document.getElementById('btn-preview-keep-sections');
@@ -292,11 +356,19 @@
     const previewExitBtn = document.getElementById('btn-preview-exit');
 
     f_aplicar_no_cortar_secciones(f_leer_storage(STORAGE_KEYS.keepSections, 'true') !== 'false');
-    if (previewKeepSectionsBtn) previewKeepSectionsBtn.addEventListener('click', () => f_aplicar_no_cortar_secciones(!estado.noCortarSecciones));
+    if (previewKeepSectionsBtn)
+      previewKeepSectionsBtn.addEventListener('click', () =>
+        f_aplicar_no_cortar_secciones(!estado.noCortarSecciones),
+      );
 
-    globalScope.addEventListener('resize', () => {
-      if (document.documentElement.getAttribute('data-preview') === 'print') f_ajustar_escala_preview();
-    }, { passive: true });
+    globalScope.addEventListener(
+      'resize',
+      () => {
+        if (document.documentElement.getAttribute('data-preview') === 'print')
+          f_ajustar_escala_preview();
+      },
+      { passive: true },
+    );
 
     if (printBtn) printBtn.addEventListener('click', () => f_entrar_vista_previa(drawerCtrl));
     if (previewConfirmBtn) previewConfirmBtn.addEventListener('click', () => globalScope.print());
@@ -331,7 +403,8 @@
       va_verificar_integridad_secciones: () => true,
       va_verificar_integridad_avatar: () => true,
       avatarCtrl: avatarInstancia,
-      f_construir_enlaces_contacto: lang => f_construir_enlaces_contacto(CONFIG_CONTACTO, lang || estado.idioma),
+      f_construir_enlaces_contacto: lang =>
+        f_construir_enlaces_contacto(CONFIG_CONTACTO, lang || estado.idioma),
     };
 
     ResumeApp.app = {

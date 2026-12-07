@@ -1,0 +1,483 @@
+<!--
+  @file drawer.html
+  @path templates/drawer.html
+  @project DBC - Resume
+  @category Navigation / Controls
+  @author barjad
+  @version v.1.0.1.0
+  @date 2026-12-07
+  @description Drawer lateral off-canvas con controles de vista, idioma, atajos y contacto.
+-->
+<!-- Left Fixed Collapsible Drawer -->
+<aside id="resume-drawer" class="resume-drawer no-print" aria-labelledby="drawer-heading">
+  <div id="drawer-inner" class="drawer-inner">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <span class="drawer-avatar-badge" aria-hidden="true">DBC</span>
+        <div>
+          <div id="drawer-heading" class="drawer-title">
+            <span data-i18n="drawer.title">Resume Controls</span>
+            <span
+              id="drawer-achievement-badge"
+              class="drawer-achievement-badge"
+              data-i18n-title="drawer.achievementBadge"
+              title="100% Explored! Ready to Hire"
+              hidden
+              aria-label="100% Explored"
+            ></span>
+          </div>
+          <span class="drawer-subtitle" data-i18n="drawer.subtitle">Web &amp; Print-Ready</span>
+        </div>
+      </div>
+      <button
+        id="drawer-collapse-btn"
+        type="button"
+        class="drawer-icon-btn"
+        aria-controls="resume-drawer"
+        aria-expanded="true"
+        data-i18n-aria="drawer.closeAria"
+        aria-label="Collapse navigation and controls panel"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <use href="#ic-chevron-left"></use>
+        </svg>
+      </button>
+    </div>
+
+    <!-- TOP ZONE: Preferences (Language + View & Appearance) & Document Actions -->
+    <div class="drawer-section">
+      <span class="drawer-label" data-i18n="drawer.langLabel">Idioma</span>
+      <div class="segmented-control" role="tablist" aria-label="Language">
+        <button
+          type="button"
+          class="segmented-btn"
+          role="tab"
+          data-lang-btn="es"
+          aria-selected="true"
+        >
+          Español
+        </button>
+        <button
+          type="button"
+          class="segmented-btn"
+          role="tab"
+          data-lang-btn="en"
+          aria-selected="false"
+        >
+          English
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <span class="drawer-label" data-i18n="drawer.variantLabel">Perfil</span>
+      <div class="stack-chips" role="tablist" aria-label="Profile">{{VARIANT_BUTTONS}}</div>
+    </div>
+
+    <!-- Collapsible View & Appearance Controls (Theme + Density) -->
+    <details id="drawer-appearance" class="drawer-accordion">
+      <summary class="drawer-accordion-summary">
+        <span class="drawer-label" data-i18n="drawer.appearanceLabel">View &amp; Appearance</span>
+        <span class="drawer-accordion-meta">
+          <span id="drawer-appearance-hint" class="drawer-accordion-hint">Light</span>
+          <svg class="drawer-accordion-chevron" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#ic-chevron-down"></use>
+          </svg>
+        </span>
+      </summary>
+      <div class="drawer-accordion-body">
+        <div class="drawer-subblock">
+          <span class="drawer-sublabel" data-i18n="drawer.themeLabel">Theme</span>
+          <div class="segmented-control segmented-grid-2" aria-label="Theme">
+            <button
+              type="button"
+              class="segmented-btn"
+              data-theme-btn="system"
+              aria-pressed="false"
+              data-i18n="drawer.themeSystem"
+            >
+              Auto
+            </button>
+            <button
+              type="button"
+              class="segmented-btn"
+              data-theme-btn="light"
+              aria-pressed="true"
+              data-i18n="drawer.themeLight"
+            >
+              Light
+            </button>
+            <button
+              type="button"
+              class="segmented-btn"
+              data-theme-btn="dark"
+              aria-pressed="false"
+              data-i18n="drawer.themeDark"
+            >
+              Dark
+            </button>
+            <button
+              type="button"
+              class="segmented-btn"
+              data-theme-btn="daniel"
+              aria-pressed="false"
+              data-i18n="drawer.themeDaniel"
+            >
+              Favorito Daniel
+            </button>
+          </div>
+        </div>
+
+        <div class="drawer-subblock">
+          <span class="drawer-sublabel" data-i18n="drawer.densityLabel">View Density</span>
+          <div class="segmented-control" aria-label="View Density">
+            <button
+              type="button"
+              class="segmented-btn"
+              data-density-btn="full"
+              aria-pressed="true"
+              data-i18n="drawer.densityFull"
+            >
+              Full
+            </button>
+            <button
+              type="button"
+              class="segmented-btn"
+              data-density-btn="compact"
+              aria-pressed="false"
+              data-i18n="drawer.densityCompact"
+            >
+              Compact
+            </button>
+          </div>
+        </div>
+
+        <div class="drawer-subblock">
+          <span class="drawer-sublabel" data-i18n="drawer.scaleLabel">Text Size</span>
+          <div class="segmented-control" aria-label="Text Size">
+            <button
+              type="button"
+              class="segmented-btn"
+              data-scale-btn="sm"
+              aria-pressed="false"
+              data-i18n-aria="drawer.scaleSmTitle"
+              aria-label="Compact text (0.94x)"
+            >
+              <span data-i18n="drawer.scaleSm">A-</span>
+            </button>
+            <button
+              type="button"
+              class="segmented-btn"
+              data-scale-btn="md"
+              aria-pressed="true"
+              data-i18n-aria="drawer.scaleMdTitle"
+              aria-label="Default text (1.00x)"
+            >
+              <span data-i18n="drawer.scaleMd">A</span>
+            </button>
+            <button
+              type="button"
+              class="segmented-btn"
+              data-scale-btn="lg"
+              aria-pressed="false"
+              data-i18n-aria="drawer.scaleLgTitle"
+              aria-label="Large text (1.08x)"
+            >
+              <span data-i18n="drawer.scaleLg">A+</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="drawer-subblock">
+          <span class="drawer-sublabel" data-i18n="drawer.adventureLabel">Journey Avatar</span>
+          <div class="segmented-control" aria-label="Journey Avatar">
+            <button
+              type="button"
+              class="segmented-btn"
+              data-avatar-btn="on"
+              aria-pressed="true"
+              data-i18n="drawer.adventureOn"
+            >
+              On
+            </button>
+            <button
+              type="button"
+              class="segmented-btn"
+              data-avatar-btn="off"
+              aria-pressed="false"
+              data-i18n="drawer.adventureOff"
+            >
+              Off
+            </button>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div class="drawer-section drawer-section-document">
+      <span class="drawer-label" data-i18n="drawer.actionsLabel">Document</span>
+      <a
+        id="btn-download-pdf"
+        class="drawer-btn drawer-btn-primary"
+        href="./assets/pdf/Daniel_Barja_Centeno_Resume_EN.pdf"
+        download="Daniel_Barja_Centeno_Resume_EN_v2026_11.pdf"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-download"></use></svg>
+        <span data-i18n="drawer.downloadPdfBtn">Download PDF</span>
+      </a>
+      <div class="drawer-btn-grid">
+        <button id="btn-print-pdf" type="button" class="drawer-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-printer"></use></svg>
+          <span data-i18n="drawer.printBtn">Print</span>
+        </button>
+        <button id="btn-share-cv" type="button" class="drawer-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-share"></use></svg>
+          <span data-i18n="drawer.shareBtn">Share</span>
+        </button>
+      </div>
+      <div class="drawer-btn-grid" style="margin-top: 6px">
+        <button
+          id="btn-export-json"
+          type="button"
+          class="drawer-btn"
+          data-i18n-aria="drawer.jsonResumeAria"
+          aria-label="Download resume in standard JSON Resume v1.0 format"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-code"></use></svg>
+          <span data-i18n="drawer.jsonResumeBtn">JSON Resume</span>
+        </button>
+        <button
+          id="btn-export-markdown"
+          type="button"
+          class="drawer-btn"
+          data-i18n-aria="drawer.markdownAria"
+          aria-label="Copy full resume in clean ATS Markdown format"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-file-text"></use></svg>
+          <span data-i18n="drawer.markdownBtn">Copy Markdown</span>
+        </button>
+      </div>
+      <button
+        id="btn-install-app"
+        type="button"
+        class="drawer-btn"
+        style="margin-top: 6px; width: 100%"
+        data-i18n-aria="drawer.installAppAria"
+        aria-label="Install resume as standalone web application"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-smartphone"></use></svg>
+        <span data-i18n="drawer.installAppBtn">Install App / PWA</span>
+      </button>
+    </div>
+
+    <!-- MIDDLE ZONE: Centered Responsive Slot (Sections + Stack on < 1360px; disappears when moved to right rail on >= 1360px) -->
+    <div id="drawer-nav-slot" class="drawer-nav-slot">
+      <div id="resume-nav-tools" class="resume-nav-tools">
+        <div class="rail-header">
+          <button
+            id="rail-btn-search"
+            type="button"
+            class="rail-search-btn rail-search-btn--prominent"
+            data-i18n-aria="rail.searchCmdAria"
+            aria-label="Open command palette"
+            aria-keyshortcuts="Control+K"
+          >
+            <span class="rail-search-main">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-search"></use></svg>
+              <span data-i18n="rail.searchCmd">Search…</span>
+            </span>
+            <kbd id="rail-search-kbd" class="rail-search-kbd">⌘K</kbd>
+          </button>
+        </div>
+        <div class="drawer-section">
+          <div class="drawer-label-row">
+            <span class="drawer-label" data-i18n="drawer.navLabel">Sections</span>
+            <button
+              id="btn-toggle-all-sections"
+              type="button"
+              class="drawer-inline-action"
+              aria-pressed="false"
+              data-i18n="drawer.collapseAll"
+            >
+              Collapse all
+            </button>
+          </div>
+          <nav data-i18n-aria="drawer.navAria" aria-label="Resume sections index">
+            <ul class="scrollspy-list">
+              <li>
+                <a
+                  href="#profile"
+                  class="scrollspy-link"
+                  data-spy-target="profile"
+                  aria-current="location"
+                  ><span class="scrollspy-dot" aria-hidden="true"></span
+                  ><span data-spy-label="profile" data-i18n="sec.profile"
+                    >Executive Profile</span
+                  ></a
+                >
+              </li>
+              <li>
+                <a href="#highlights" class="scrollspy-link" data-spy-target="highlights"
+                  ><span class="scrollspy-dot" aria-hidden="true"></span
+                  ><span data-spy-label="highlights" data-i18n="sec.highlights"
+                    >Key Highlights</span
+                  ></a
+                >
+              </li>
+              <li>
+                <a href="#stack" class="scrollspy-link" data-spy-target="stack"
+                  ><span class="scrollspy-dot" aria-hidden="true"></span
+                  ><span data-spy-label="stack" data-i18n="sec.stack">Technical Stack</span></a
+                >
+              </li>
+              <li>
+                <a href="#experience" class="scrollspy-link" data-spy-target="experience"
+                  ><span class="scrollspy-dot" aria-hidden="true"></span
+                  ><span data-spy-label="experience" data-i18n="sec.experience">Experience</span></a
+                >
+              </li>
+              <li>
+                <a href="#projects" class="scrollspy-link" data-spy-target="projects"
+                  ><span class="scrollspy-dot" aria-hidden="true"></span
+                  ><span data-spy-label="projects" data-i18n="sec.projects"
+                    >Featured Projects</span
+                  ></a
+                >
+              </li>
+              <li>
+                <a href="#education" class="scrollspy-link" data-spy-target="education"
+                  ><span class="scrollspy-dot" aria-hidden="true"></span
+                  ><span data-spy-label="education" data-i18n="sec.education">Education</span></a
+                >
+              </li>
+              <li>
+                <a href="#languages" class="scrollspy-link" data-spy-target="languages"
+                  ><span class="scrollspy-dot" aria-hidden="true"></span
+                  ><span data-spy-label="languages" data-i18n="sec.languages">Languages</span></a
+                >
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="drawer-section">
+          <div class="drawer-label-row">
+            <span class="drawer-label" data-i18n="drawer.stackLabel">Highlight Stack</span>
+            <button
+              id="btn-clear-stack-inline"
+              type="button"
+              class="drawer-inline-action"
+              data-i18n="drawer.clearStack"
+              hidden
+            >
+              Clear
+            </button>
+          </div>
+          <div id="drawer-stack-chips" class="stack-chips" aria-label="Highlight Stack"></div>
+          <div class="rail-actions-row">
+            <button
+              id="btn-toggle-metrics"
+              type="button"
+              class="rail-metrics-btn"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sparkles"></use></svg>
+              <span data-i18n="rail.highlightMetrics">Highlight KPIs</span>
+              <span id="kpi-count-badge" class="kpi-count-badge" hidden></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM: Dedicated Direct Contact Block -->
+    <div class="drawer-section drawer-section-contact">
+      <span class="drawer-label" data-i18n="drawer.contactLabel">Direct Contact</span>
+      <div id="contact-channels-list" class="contact-channels-group">
+        <div class="drawer-btn-grid">
+          <a
+            id="btn-whatsapp"
+            class="drawer-btn drawer-btn-whatsapp"
+            href="https://wa.me/34601732537"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-whatsapp"></use></svg>
+            <span data-i18n="drawer.whatsappBtn">WhatsApp</span>
+          </a>
+          <a
+            id="drawer-sms-btn"
+            class="drawer-btn drawer-btn-message"
+            href="sms:+34601732537"
+            data-i18n-aria="contact.smsAria"
+            aria-label="Send direct SMS (+34 601 732 537)"
+            title="Send direct SMS (+34 601 732 537)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-message"></use></svg>
+            <span data-i18n="contact.smsBtn">SMS</span>
+          </a>
+        </div>
+        <div class="drawer-btn-grid">
+          <a id="drawer-email-link" class="drawer-btn" href="mailto:barjad@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-mail"></use></svg>
+            <span data-i18n="drawer.emailLink">Email</span>
+          </a>
+          <a
+            id="drawer-call-btn"
+            class="drawer-btn drawer-btn-call"
+            href="tel:+34601732537"
+            data-i18n-aria="contact.callAria"
+            aria-label="Call Daniel Barja (+34 601 732 537)"
+            title="Call +34 601 732 537"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-phone"></use></svg>
+            <span data-i18n="contact.callBtn">Call</span>
+          </a>
+        </div>
+        <div class="drawer-btn-grid">
+          <button id="btn-copy-email" type="button" class="drawer-btn" data-modal-copy-email>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-copy"></use></svg>
+            <span data-i18n="drawer.copyEmailBtn">Copy Email</span>
+          </button>
+          <button id="btn-copy-phone" type="button" class="drawer-btn" data-modal-copy-phone>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-phone"></use></svg>
+            <span data-i18n="drawer.copyPhoneBtn">Copy Phone</span>
+          </button>
+        </div>
+        <button id="btn-vcard" type="button" class="drawer-btn" data-modal-vcard>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-vcard"></use></svg>
+          <span data-i18n="drawer.vcardBtn">Save Contact (.vcf)</span>
+        </button>
+        <div class="drawer-links-row">
+          <a
+            class="drawer-link-pill"
+            href="https://www.linkedin.com/in/daniel-b-351320157/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-i18n="drawer.linkedinLink">LinkedIn</span>
+          </a>
+          <a
+            class="drawer-link-pill"
+            data-github-home
+            hidden
+            href="https://github.com/barjad-cloud"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-i18n="drawer.githubLink">GitHub</span>
+          </a>
+        </div>
+      </div>
+      <button id="btn-show-qr" type="button" class="drawer-btn" style="margin-top: 6px">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-qr"></use></svg>
+        <span data-i18n="drawer.qrBtn">Show QR Code</span>
+      </button>
+    </div>
+
+    <div class="drawer-footer">
+      <span id="drawer-updated-label" data-i18n="drawer.updatedLabel">Updated Nov 2026</span>
+      <span id="drawer-version-label">v1.1.0</span>
+    </div>
+  </div>
+</aside>

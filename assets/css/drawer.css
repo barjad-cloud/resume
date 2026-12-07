@@ -491,10 +491,23 @@
   color: var(--ctx-accent);
 }
 
-.stack-chip[aria-pressed='true'] {
+.stack-chip[aria-pressed='true'],
+.stack-chip[aria-selected='true'] {
   background: var(--ctx-accent);
   border-color: var(--ctx-accent);
   color: var(--ctx-on-accent);
+}
+
+.mobile-profile-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--ctx-accent-soft);
+  color: var(--ctx-accent);
+  vertical-align: middle;
 }
 
 /* Drawer Footer */
@@ -727,29 +740,18 @@
 
 @media (max-width: 1023px) {
   .drawer-reopen-btn {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateX(0);
-    top: 10px;
-    left: 10px;
-    position: fixed;
-    z-index: 50;
-    transition:
-      opacity 180ms ease,
-      transform 180ms ease;
-  }
-
-  :root[data-scrolled='true'] .drawer-reopen-btn,
-  :root[data-drawer-mobile='open'] .drawer-reopen-btn {
-    opacity: 0 !important;
-    pointer-events: none !important;
-    transform: translateX(-10px);
+    display: none !important;
   }
 
   .resume-drawer {
-    width: min(300px, 85vw);
+    width: min(320px, 86vw);
     transform: translateX(-100%);
     visibility: hidden;
+  }
+
+  .resume-drawer .drawer-inner {
+    padding-top: max(16px, env(safe-area-inset-top, 0px));
+    padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
   }
 
   :root[data-drawer-mobile='open'] .resume-drawer {

@@ -1,12 +1,18 @@
 /**
- * @file assets/js/navigation.js
- * @description Navegación por secciones: Drawer lateral, Right Rail, ScrollSpy, shells colapsables y atajos.
+ * @file navigation.js
+ * @path assets/js/navigation.js
+ * @project DBC - Resume
+ * @category Navigation / Layout
+ * @author barjad
+ * @version v.1.0.1.0
+ * @date 2026-12-07
+ * @description Control del Drawer off-canvas, Scrollspy dinámico, sincronización de mini-header móvil y atajos de teclado adaptativos.
  */
 
 (function initNavigationModule(globalScope) {
   'use strict';
 
-  const ResumeApp = globalScope.ResumeApp = globalScope.ResumeApp || {};
+  const ResumeApp = (globalScope.ResumeApp = globalScope.ResumeApp || {});
   const i18nData = globalScope.RESUME_I18N || {};
   const { SECCIONES_INDICE } = i18nData;
 
@@ -15,22 +21,26 @@
   let lastFocusedBeforeModal = null;
 
   function f_iniciar_shells_seccion() {
-    document.querySelectorAll('.section-shell').forEach(section => {
-      const collapseBtn = section.querySelector('.section-collapse-btn');
-      if (collapseBtn) {
-        collapseBtn.addEventListener('click', () => {
-          const isCollapsed = section.classList.toggle('is-collapsed');
-          collapseBtn.setAttribute('aria-expanded', String(!isCollapsed));
-          f_sincronizar_boton_plegar_todo();
-        });
-      }
-    });
+    const sectionsRoot = document.getElementById('cv-sections-root');
+    if (sectionsRoot) {
+      sectionsRoot.addEventListener('click', e => {
+        const target = /** @type {HTMLElement | null} */ (e.target);
+        const collapseBtn = target ? target.closest('.section-collapse-btn') : null;
+        if (!collapseBtn) return;
+        const section = collapseBtn.closest('.section-shell');
+        if (!section) return;
+        const isCollapsed = section.classList.toggle('is-collapsed');
+        collapseBtn.setAttribute('aria-expanded', String(!isCollapsed));
+        f_sincronizar_boton_plegar_todo();
+      });
+    }
 
     const toggleAllBtn = document.getElementById('btn-toggle-all-sections');
     if (toggleAllBtn) {
       toggleAllBtn.addEventListener('click', () => {
         const shells = Array.from(document.querySelectorAll('.section-shell'));
-        const todasPlegadas = shells.length > 0 && shells.every(sec => sec.classList.contains('is-collapsed'));
+        const todasPlegadas =
+          shells.length > 0 && shells.every(sec => sec.classList.contains('is-collapsed'));
         const plegar = !todasPlegadas;
         shells.forEach(sec => {
           sec.classList.toggle('is-collapsed', plegar);
@@ -55,7 +65,8 @@
     const btn = document.getElementById('btn-toggle-all-sections');
     if (!btn) return;
     const shells = Array.from(document.querySelectorAll('.section-shell'));
-    const todasPlegadas = shells.length > 0 && shells.every(sec => sec.classList.contains('is-collapsed'));
+    const todasPlegadas =
+      shells.length > 0 && shells.every(sec => sec.classList.contains('is-collapsed'));
     const key = todasPlegadas ? 'drawer.expandAll' : 'drawer.collapseAll';
     btn.setAttribute('data-i18n', key);
     btn.setAttribute('aria-pressed', String(todasPlegadas));
@@ -71,7 +82,10 @@
       dark: 'drawer.themeDark',
       daniel: 'drawer.themeDaniel',
     };
-    hint.textContent = ResumeApp.state.t(themeKeys[ResumeApp.state.estado.tema] || 'drawer.themeLight', idioma);
+    hint.textContent = ResumeApp.state.t(
+      themeKeys[ResumeApp.state.estado.tema] || 'drawer.themeLight',
+      idioma,
+    );
   }
 
   function f_gestionar_drawer() {
@@ -87,35 +101,84 @@
       return { cerrarMovilSiAplica: () => {} };
     }
 
-    ResumeApp.state.estado.abiertoDesktop = ResumeApp.state.f_leer_storage(ResumeApp.state.STORAGE_KEYS.drawerDesktop, 'open') !== 'collapsed';
+    ResumeApp.state.estado.abiertoDesktop =
+      ResumeApp.state.f_leer_storage(ResumeApp.state.STORAGE_KEYS.drawerDesktop, 'open') !==
+      'collapsed';
     ResumeApp.state.estado.abiertoMovil = false;
+
+    function desalojarFocoDeDrawer(isDesktop, restaurarFoco = true) {
+      if (!drawer.contains(document.activeElement)) return;
+      if (isDesktop) {
+        if (restaurarFoco && reopenBtn && typeof reopenBtn.focus === 'function') {
+          reopenBtn.focus();
+        } else if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+      } else {
+        if (
+          restaurarFoco &&
+          lastFocusedBeforeModal &&
+          typeof lastFocusedBeforeModal.focus === 'function'
+        ) {
+          lastFocusedBeforeModal.focus();
+        } else {
+          const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+          if (mobileMenuBtn && typeof mobileMenuBtn.focus === 'function') {
+            mobileMenuBtn.focus();
+          } else if (document.activeElement && typeof document.activeElement.blur === 'function') {
+            document.activeElement.blur();
+          }
+        }
+      }
+    }
 
     function sincronizarUI() {
       const isDesktop = desktopMedia.matches;
+      const debeOcultar = isDesktop
+        ? !ResumeApp.state.estado.abiertoDesktop
+        : !ResumeApp.state.estado.abiertoMovil;
+      if (debeOcultar) {
+        desalojarFocoDeDrawer(isDesktop, true);
+      }
+
       if (isDesktop) {
         ResumeApp.state.estado.abiertoMovil = false;
-        document.documentElement.setAttribute('data-drawer-desktop', ResumeApp.state.estado.abiertoDesktop ? 'open' : 'collapsed');
+        document.documentElement.setAttribute(
+          'data-drawer-desktop',
+          ResumeApp.state.estado.abiertoDesktop ? 'open' : 'collapsed',
+        );
         document.documentElement.setAttribute('data-drawer-mobile', 'closed');
         drawer.removeAttribute('role');
         drawer.removeAttribute('aria-modal');
         main.removeAttribute('inert');
-        drawer.setAttribute('aria-hidden', String(!ResumeApp.state.estado.abiertoDesktop));
-        if (ResumeApp.state.estado.abiertoDesktop) drawerInner.removeAttribute('inert');
-        else drawerInner.setAttribute('inert', '');
+        if (ResumeApp.state.estado.abiertoDesktop) {
+          drawer.removeAttribute('aria-hidden');
+          drawer.removeAttribute('inert');
+          drawerInner.removeAttribute('inert');
+        } else {
+          drawer.setAttribute('aria-hidden', 'true');
+          drawer.setAttribute('inert', '');
+          drawerInner.setAttribute('inert', '');
+        }
         closeBtn.setAttribute('aria-expanded', String(ResumeApp.state.estado.abiertoDesktop));
         reopenBtn.setAttribute('aria-expanded', String(ResumeApp.state.estado.abiertoDesktop));
       } else {
-        document.documentElement.setAttribute('data-drawer-mobile', ResumeApp.state.estado.abiertoMovil ? 'open' : 'closed');
+        document.documentElement.setAttribute(
+          'data-drawer-mobile',
+          ResumeApp.state.estado.abiertoMovil ? 'open' : 'closed',
+        );
         if (ResumeApp.state.estado.abiertoMovil) {
           drawer.setAttribute('role', 'dialog');
           drawer.setAttribute('aria-modal', 'true');
-          drawer.setAttribute('aria-hidden', 'false');
+          drawer.removeAttribute('aria-hidden');
+          drawer.removeAttribute('inert');
           drawerInner.removeAttribute('inert');
           main.setAttribute('inert', '');
         } else {
           drawer.removeAttribute('role');
           drawer.removeAttribute('aria-modal');
           drawer.setAttribute('aria-hidden', 'true');
+          drawer.setAttribute('inert', '');
           drawerInner.setAttribute('inert', '');
           main.removeAttribute('inert');
         }
@@ -140,18 +203,15 @@
     }
 
     function cerrarDrawer(restaurarFoco = true) {
-      if (desktopMedia.matches) {
+      const isDesktop = desktopMedia.matches;
+      desalojarFocoDeDrawer(isDesktop, restaurarFoco);
+      if (isDesktop) {
         ResumeApp.state.estado.abiertoDesktop = false;
         ResumeApp.state.f_guardar_storage(ResumeApp.state.STORAGE_KEYS.drawerDesktop, 'collapsed');
-        sincronizarUI();
-        if (restaurarFoco) reopenBtn.focus();
       } else {
         ResumeApp.state.estado.abiertoMovil = false;
-        sincronizarUI();
-        if (restaurarFoco && lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
-          lastFocusedBeforeModal.focus();
-        }
       }
+      sincronizarUI();
     }
 
     closeBtn.addEventListener('click', () => cerrarDrawer(true));
@@ -196,7 +256,8 @@
 
     function marcarActiva(id) {
       links.forEach(link => {
-        if (link.getAttribute('data-spy-target') === id) link.setAttribute('aria-current', 'location');
+        if (link.getAttribute('data-spy-target') === id)
+          link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       });
       if (avatarCtrl && typeof avatarCtrl.sincronizarEstado === 'function') {
@@ -205,11 +266,17 @@
     }
 
     function obtenerMetricasScroll() {
-      const isInnerScroll = scrollBody && scrollBody.scrollHeight > scrollBody.clientHeight + 5;
+      const isInnerScroll =
+        desktopMedia.matches && scrollBody && scrollBody.scrollHeight > scrollBody.clientHeight + 5;
       const innerTop = scrollBody ? scrollBody.scrollTop : 0;
-      const windowTop = globalScope.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      const windowTop =
+        globalScope.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
       if (isInnerScroll) {
-        return { top: innerTop, viewHeight: scrollBody.clientHeight, totalHeight: scrollBody.scrollHeight };
+        return {
+          top: innerTop,
+          viewHeight: scrollBody.clientHeight,
+          totalHeight: scrollBody.scrollHeight,
+        };
       }
       return {
         top: windowTop > 0 ? windowTop : innerTop,
@@ -248,15 +315,24 @@
     }
 
     function montarObserver() {
-      if (observer) { observer.disconnect(); observer = null; }
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
       if (!('IntersectionObserver' in globalScope)) return;
       observer = new IntersectionObserver(
         entries => {
           if (scrollProgramatico) return;
-          const visibles = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          const visibles = entries
+            .filter(e => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
           if (visibles.length > 0) marcarActiva(visibles[0].target.id);
         },
-        { root: desktopMedia.matches ? scrollBody : null, rootMargin: '-12% 0px -70% 0px', threshold: 0 }
+        {
+          root: desktopMedia.matches ? scrollBody : null,
+          rootMargin: '-12% 0px -70% 0px',
+          threshold: 0,
+        },
       );
       sectionEls.forEach(sec => observer.observe(sec));
     }
@@ -316,17 +392,23 @@
 
         const scrollTarget = desktopMedia.matches ? scrollBody : globalScope;
         if ('onscrollend' in scrollTarget) {
-          scrollTarget.addEventListener('scrollend', () => {
-            if (scrollLockTimer) globalScope.clearTimeout(scrollLockTimer);
-            liberar();
-          }, { once: true });
+          scrollTarget.addEventListener(
+            'scrollend',
+            () => {
+              if (scrollLockTimer) globalScope.clearTimeout(scrollLockTimer);
+              liberar();
+            },
+            { once: true },
+          );
         }
       });
     });
 
     if (scrollTopBtn) {
       scrollTopBtn.addEventListener('click', () => {
-        const behavior = globalScope.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        const behavior = globalScope.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'auto'
+          : 'smooth';
         if (desktopMedia.matches) scrollBody.scrollTo({ top: 0, behavior });
         else globalScope.scrollTo({ top: 0, behavior });
       });
@@ -354,17 +436,12 @@
   function f_sincronizar_header_movil() {
     const header = document.querySelector('.resume-header');
     const container = document.getElementById('resume-container');
-    const scrollBody = document.getElementById('resume-scroll-body');
     const shelf = document.getElementById('header-journey-shelf');
-    if (!header || !container || !scrollBody) return;
+    if (!header || !container) return;
 
-    if (globalScope.innerWidth < 1024) {
-      if (header.parentElement !== scrollBody) scrollBody.insertBefore(header, scrollBody.firstChild);
-    } else {
-      if (header.parentElement !== container) {
-        if (shelf) container.insertBefore(header, shelf);
-        else container.insertBefore(header, container.firstChild);
-      }
+    if (header.parentElement !== container) {
+      if (shelf) container.insertBefore(header, shelf);
+      else container.insertBefore(header, container.firstChild);
     }
   }
 
@@ -372,7 +449,11 @@
     let esApple = false;
     try {
       if (typeof navigator !== 'undefined') {
-        const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+        const plat =
+          (navigator.userAgentData && navigator.userAgentData.platform) ||
+          navigator.platform ||
+          navigator.userAgent ||
+          '';
         esApple = /mac|iphone|ipad|ipod/i.test(plat);
       }
     } catch (_) {
@@ -394,11 +475,15 @@
     const btnRail = document.getElementById('rail-btn-search');
     if (btnRail) {
       btnRail.setAttribute('aria-keyshortcuts', info.shortcutAttr);
-      btnRail.setAttribute('aria-label', `${ResumeApp.state.t('rail.searchCmdAria', ResumeApp.state.estado.idioma)} (${info.aria})`);
+      btnRail.setAttribute(
+        'aria-label',
+        `${ResumeApp.state.t('rail.searchCmdAria', ResumeApp.state.estado.idioma)} (${info.aria})`,
+      );
     }
 
     const input = /** @type {HTMLInputElement | null} */ (document.getElementById('palette-input'));
-    if (input) input.placeholder = `${ResumeApp.state.t('palette.placeholder', ResumeApp.state.estado.idioma)} (${info.glifo})`;
+    if (input)
+      input.placeholder = `${ResumeApp.state.t('palette.placeholder', ResumeApp.state.estado.idioma)} (${info.glifo})`;
 
     const smsParam = info.esApple ? '&body=' : '?body=';
     const smsHref = `sms:+34601732537${smsParam}${encodeURIComponent(ResumeApp.state.t('contact.smsBody', ResumeApp.state.estado.idioma))}`;
@@ -414,7 +499,10 @@
       const el = document.getElementById(id);
       if (el) {
         el.setAttribute('href', 'tel:+34601732537');
-        el.setAttribute('title', `${ResumeApp.state.t('contact.callBtn', ResumeApp.state.estado.idioma)}: +34 601 732 537`);
+        el.setAttribute(
+          'title',
+          `${ResumeApp.state.t('contact.callBtn', ResumeApp.state.estado.idioma)}: +34 601 732 537`,
+        );
       }
     });
 

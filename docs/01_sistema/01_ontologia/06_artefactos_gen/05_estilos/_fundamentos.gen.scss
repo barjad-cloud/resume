@@ -1,0 +1,164 @@
+/**
+ * @file _fundamentos.gen.scss
+ * @path docs/01_sistema/01_ontologia/06_artefactos_gen/05_estilos/_fundamentos.gen.scss
+ * @module @bss/foundation/estilos/fundamentos
+ * @project BARJA SOFTWARE STUDIO™ — BSS-Foundation
+ * @category CUBE CSS / Capa 1 / Fundamentos y Primitivas Universales
+ * @author Barja Software Studio / DesarrolladorDB
+ * @version v.2.0.0
+ * @date 2026-11-11
+ * @description Mixins canónicos CUBE CSS de fundamentos autogenerados desde ontología UI (Autogenerado)
+ */
+
+// =========================================================
+// 1. POSICIONAMIENTO (01_posicion)
+// =========================================================
+
+@mixin fund_pos_absoluto($top: auto, $right: auto, $bottom: auto, $left: auto) {
+  position: absolute;
+  top: $top;
+  right: $right;
+  bottom: $bottom;
+  left: $left;
+}
+
+@mixin fund_pos_centrado() {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@mixin fund_pos_sticky($top: 0) {
+  position: sticky;
+  top: $top;
+  z-index: var(--bss-elevation-z-sticky, 20);
+}
+
+@mixin fund_pos_cubrir() {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+
+// =========================================================
+// 2. MAQUETACIÓN Y LAYOUT (02_layout)
+// =========================================================
+
+@mixin fund_layout_flex($dir: row, $align: stretch, $justify: flex-start, $gap: null) {
+  display: flex;
+  flex-direction: $dir;
+  align-items: $align;
+  justify-content: $justify;
+  @if $gap != null { gap: $gap; }
+}
+
+@mixin fund_layout_fila_centro($gap: var(--ctx_gap, var(--bss-geometry-space-md, 1rem))) {
+  display: flex;
+  align-items: center;
+  gap: $gap;
+}
+
+@mixin fund_layout_columna($gap: var(--ctx_gap, var(--bss-geometry-space-md, 1rem))) {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}
+
+@mixin fund_layout_cuadricula($min-col: 280px, $gap: var(--ctx_gap, var(--bss-geometry-space-md, 1rem))) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax($min-col, 1fr));
+  gap: $gap;
+}
+
+@mixin fund_layout_contenedor($max-width: 1400px) {
+  width: 100%;
+  max-width: $max-width;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--ctx_pad_x, var(--bss-geometry-space-md, 1rem));
+  padding-right: var(--ctx_pad_x, var(--bss-geometry-space-md, 1rem));
+}
+
+
+// =========================================================
+// 3. SUPERFICIE Y CRISTAL (03_superficie)
+// =========================================================
+
+@mixin fund_superficie_tarjeta() {
+  background-color: var(--ctx_tarjeta_fondo, var(--bss-color-surface-card));
+  border: 1px solid var(--ctx_borde_cristal, var(--bss-color-border-subtle));
+  border-radius: var(--ctx_radio, var(--bss-geometry-radius-md, 8px));
+  box-shadow: var(--ctx_sombra, 0 4px 12px rgba(0, 0, 0, 0.15));
+}
+
+@mixin fund_superficie_cristal($blur: 16px) {
+  background: var(--ctx_cristal_fondo, rgba(22, 26, 29, 0.75));
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid var(--ctx_borde_cristal, var(--bss-color-border-subtle));
+}
+
+@mixin fund_superficie_control() {
+  background-color: var(--ctx_control_fondo, var(--bss-color-surface-control));
+  border: 1px solid var(--ctx_borde, var(--bss-color-border-subtle));
+  border-radius: var(--ctx_radio_control, var(--bss-geometry-radius-sm, 4px));
+  color: var(--ctx_texto_control, var(--bss-color-text-main));
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  &:focus-visible { outline: none; border-color: var(--bss-color-border-focus); box-shadow: 0 0 0 2px rgba(0, 210, 106, 0.25); }
+}
+
+
+// =========================================================
+// 4. TIPOGRAFÍA ÁUREA (05_tipografia)
+// =========================================================
+
+@mixin fund_tpgrf_base() {
+  font-family: var(--bss-typography-font-family-sans, system-ui, -apple-system, sans-serif);
+  font-size: var(--bss-typography-font-size-base, 1rem);
+  line-height: var(--bss-typography-line-height-normal, 1.5);
+  color: var(--bss-color-text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+@mixin fund_tpgrf_mono() {
+  font-family: var(--bss-typography-font-family-mono, monospace);
+  font-size: var(--bss-typography-font-size-sm, 0.875rem);
+}
+
+@mixin fund_tpgrf_titulo($nivel: 1) {
+  font-family: var(--bss-typography-font-family-display, var(--bss-typography-font-family-sans, sans-serif));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--bss-color-text-main);
+  @if $nivel == 1 { font-size: calc(1rem * 2.618); line-height: 1.15; } @else if $nivel == 2 { font-size: calc(1rem * 1.618); line-height: 1.25; } @else if $nivel == 3 { font-size: 1.25rem; line-height: 1.35; } @else { font-size: 1.125rem; line-height: 1.4; }
+}
+
+@mixin fund_tpgrf_truncar() {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+// =========================================================
+// 5. INTERACCIÓN Y ACCESIBILIDAD (06_interaccion)
+// =========================================================
+
+@mixin fund_interaccion_boton() {
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform 0.1s ease, filter 0.15s ease, background-color 0.15s ease;
+  &:hover:not(:disabled) { filter: brightness(1.1); }
+  &:active:not(:disabled) { transform: scale(0.98); }
+  &:disabled { cursor: not-allowed; opacity: 0.5; }
+}
+
+@mixin fund_interaccion_foco_accesible() {
+  &:focus-visible { outline: 2px solid var(--bss-color-border-focus); outline-offset: 2px; }
+}
+

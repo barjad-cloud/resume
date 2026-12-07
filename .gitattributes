@@ -1,10 +1,51 @@
-# Auto-detect text files and normalize line endings to LF
+# =========================================================
+#   Proyecto:   BARJA SOFTWARE STUDIO™
+#   Archivo:    .gitattributes (SSOT Ontológico)
+#   Categoría:  Control de Versiones / Normalización EOL y Binarios
+# =========================================================
+# [AUTOGENERADO] No editar manualmente. Fuente: SSOT Ontológico
+
+# 1. Normalización Universal de Fin de Línea (EOL)
 * text=auto eol=lf
 
-# Explicitly declare binary assets
-*.png binary
-*.jpg binary
-*.jpeg binary
-*.webp binary
+# 2. Código Fuente y Documentación de Texto
+*.css text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.jsonc text eol=lf
+*.md text eol=lf
+*.scss text eol=lf
+*.sh text eol=lf
+*.ts text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+
+# 3. Archivos Binarios, Multimedia y Fuentes
+*.br binary
+*.eot binary
+*.gif binary
+*.gz binary
 *.ico binary
+*.jpeg binary
+*.jpg binary
 *.pdf binary
+*.png binary
+*.svg text eol=lf
+*.tar binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.zip binary
+
+# 4. Artefactos Autogenerados por la Fundación
+*.auto.* linguist-generated=true
+*.gen.* linguist-generated=true
+docs/00_llms_gen/** linguist-generated=true
+docs/01_sistema/01_ontologia/06_artefactos_gen/** linguist-generated=true
+
+# 5. Exclusiones de Empaquetado y Exportación (git archive)
+.agents/ export-ignore
+.git* export-ignore
+docs/02_evolucion/.staging/ export-ignore
+scratch/ export-ignore

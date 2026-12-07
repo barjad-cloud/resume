@@ -25,8 +25,7 @@
 }
 
 /* Contact & QR Modal Card */
-.contact-modal-card,
-.qr-modal-card {
+.contact-modal-card {
   background: var(--ctx-bg-card, #ffffff);
   border: 1px solid var(--ctx-border, #e2e8f0);
   border-radius: 16px;
@@ -35,7 +34,7 @@
   width: 640px;
   max-width: 92vw;
   position: relative;
-  color: var(--ctx-text-primary, #0f172a);
+  color: var(--ctx-primary);
 }
 
 .contact-modal-header {
@@ -48,12 +47,11 @@
   border-bottom: 1px solid var(--ctx-border-light, #e2e8f0);
 }
 
-.contact-modal-title-group h3,
-.qr-modal-header h3 {
+.contact-modal-title-group h3 {
   margin: 0 0 4px 0;
   font-size: 18px;
   font-weight: 750;
-  color: var(--ctx-text-primary, #0f172a);
+  color: var(--ctx-primary);
 }
 
 .contact-modal-subtitle {
@@ -84,37 +82,6 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-
-.contact-modal-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-.contact-modal-links-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 4px;
-}
-
-.contact-modal-location-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11.5px;
-  color: var(--ctx-text-muted, #64748b);
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: var(--ctx-bg-subtle, #f1f5f9);
-}
-
-.contact-modal-location-badge svg {
-  width: 14px;
-  height: 14px;
-  color: var(--ctx-accent, #2563eb);
 }
 
 .contact-modal-qr {
@@ -172,15 +139,7 @@
   color: var(--ctx-text-muted);
   line-height: 1.4;
   max-width: 190px;
-}
-
-.contact-modal-footer,
-.qr-modal-actions {
-  margin-top: 20px;
-  padding-top: 14px;
-  border-top: 1px solid var(--ctx-border-light, #e2e8f0);
-  display: flex;
-  justify-content: flex-end;
+  text-align: center;
 }
 
 /* Strictly hide QR code on mobile devices */
@@ -197,10 +156,6 @@
 
   .contact-modal-qr {
     display: none !important;
-  }
-
-  .contact-modal-footer {
-    justify-content: center;
   }
 }
 

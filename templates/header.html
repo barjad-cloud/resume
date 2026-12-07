@@ -1,0 +1,102 @@
+<!--
+  @file header.html
+  @path templates/header.html
+  @project DBC - Resume
+  @category Presentation / Header
+  @author barjad
+  @version v.1.0.1.0
+  @date 2026-12-07
+  @description Cabecera principal con foto de perfil WebP, QR, datos de contacto y mini-header móvil.
+-->
+<!-- Mobile Sticky Mini-Header (< 1024px only) -->
+<div id="mobile-mini-header" class="mobile-mini-header no-print">
+  <button
+    id="mobile-menu-btn"
+    type="button"
+    class="mobile-mini-btn mobile-menu-btn"
+    aria-controls="resume-drawer"
+    aria-expanded="false"
+    data-i18n-aria="drawer.openAria"
+    aria-label="Open navigation and controls panel"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-menu"></use></svg>
+    <span data-i18n="drawer.openBtn">Menu</span>
+  </button>
+  <div class="mobile-mini-name">
+    {{FULL_NAME}} <span id="mobile-profile-badge" class="mobile-profile-badge" hidden></span>
+  </div>
+  <button
+    id="mobile-search-btn"
+    type="button"
+    class="mobile-mini-btn mobile-mini-btn--search mobile-search-btn"
+    data-i18n-aria="rail.searchCmdAria"
+    aria-label="Open command palette"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-search"></use></svg>
+  </button>
+</div>
+
+<!-- Fixed Header on Desktop (Auto-shrink + Integrated Progress Bar) -->
+<header class="resume-header">
+  <div class="header-left">
+    <h1>{{FULL_NAME}}</h1>
+    <div class="subtitle" data-i18n="header.subtitle">{{HEADER_SUBTITLE}}</div>
+    <div class="contact-info">
+      <span data-i18n="header.location">{{HEADER_LOCATION}}</span> &nbsp;|&nbsp;
+      <strong data-i18n="header.availability">{{HEADER_AVAILABILITY}}</strong><br />
+      <a id="header-phone-link" href="{{PHONE_HREF}}">{{PHONE_DISPLAY}}</a> &nbsp;|&nbsp;
+      <a id="header-email-link" href="{{EMAIL_HREF}}">{{EMAIL_DISPLAY}}</a>
+      &nbsp;|&nbsp;
+      <a
+        href="{{LINKEDIN_URL}}"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-i18n="header.linkedinText"
+        >{{LINKEDIN_TEXT}}</a
+      ><span data-github-home hidden
+        >&nbsp;|&nbsp;
+        <a
+          href="{{GITHUB_URL}}"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="header.githubText"
+          >GitHub</a
+        ></span
+      ><br />
+      <span class="endorsement-note" data-i18n="header.endorsement">{{HEADER_ENDORSEMENT}}</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <picture class="profile-photo-wrapper">
+      <source srcset="./assets/img/daniel_barja_photo.webp" type="image/webp" />
+      <img
+        src="./assets/img/daniel_barja_photo.png"
+        alt="Daniel Barja Centeno Portrait"
+        data-i18n-alt="header.photoAlt"
+        class="profile-photo"
+        width="223"
+        height="275"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+    <button
+      id="header-qr-btn"
+      type="button"
+      class="header-qr-trigger"
+      data-i18n-aria="header.qrAria"
+      aria-label="Open direct contact & LinkedIn QR code"
+      title="Open direct contact & LinkedIn QR"
+    >
+      <img
+        src="./assets/img/daniel_barja_qr.png"
+        alt="LinkedIn QR Code"
+        data-i18n-alt="header.qrAlt"
+        class="qr-code"
+        width="244"
+        height="244"
+        decoding="async"
+      />
+    </button>
+  </div>
+</header>

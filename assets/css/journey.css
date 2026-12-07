@@ -2,49 +2,8 @@
    DBC Resume — Journey Shelf, Avatar Runner & Interactive Micro-Story
    ========================================================================== */
 
-@media (max-width: 1023px) {
-  #header-journey-shelf {
-    height: 0;
-    max-height: 0;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    border-bottom: 0 solid transparent;
-    flex-shrink: 0;
-    transition:
-      height 240ms cubic-bezier(0.16, 1, 0.3, 1),
-      max-height 240ms cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 200ms ease,
-      visibility 200ms ease,
-      border-color 200ms ease;
-  }
-
-  .resume-container.is-scrolled #header-journey-shelf {
-    height: 60px;
-    max-height: 60px;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    border-bottom: 1px solid var(--ctx-border-light);
-  }
-
-  .resume-container.is-scrolled #header-journey-shelf.is-avatar-off,
-  :root[data-avatar='off'] .resume-container.is-scrolled #header-journey-shelf {
-    height: 3px !important;
-    max-height: 3px !important;
-    border-bottom: none !important;
-  }
-
-  #header-journey-shelf.is-avatar-off .header-avatar-track,
-  :root[data-avatar='off'] #header-journey-shelf .header-avatar-track {
-    display: none !important;
-  }
-}
-
-/* ==========================================================================
-   Dedicated Journey Shelf (Option 1: Sub-Header between header and scroll body)
-   Reveals smoothly only when header is compact (.resume-container.is-scrolled)
-   ========================================================================== */
+/* Dedicated Journey Shelf (Sub-Header between header and scroll body)
+   Reveals smoothly only when header is compact (.resume-container.is-scrolled) */
 .header-journey-shelf {
   position: relative;
   width: 100%;
@@ -57,13 +16,23 @@
   border-bottom: 0 solid transparent;
   flex-shrink: 0;
   z-index: 35;
+  box-sizing: border-box;
   overflow: visible;
   transition:
-    height 240ms cubic-bezier(0.16, 1, 0.3, 1),
-    max-height 240ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 200ms ease,
-    visibility 200ms ease,
-    border-color 200ms ease;
+    height 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    max-height 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 180ms ease,
+    visibility 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+
+  @media (max-width: 1023px) {
+    position: fixed;
+    top: calc(48px + env(safe-area-inset-top, 0px));
+    left: 0;
+    right: 0;
+    z-index: 90;
+  }
 }
 
 .resume-container.is-scrolled .header-journey-shelf {
@@ -73,17 +42,25 @@
   visibility: visible;
   pointer-events: auto;
   border-bottom: 1px solid var(--ctx-border-light, #e2e8f0);
+
+  @media (max-width: 1023px) {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
 }
 
-/* When avatar journey is OFF, collapse shelf to just the slim reading progress bar (3px) with NO reserved height */
-.resume-container.is-scrolled .header-journey-shelf.is-avatar-off {
-  height: 3px;
-  max-height: 3px;
-  border-bottom: none;
-}
-
-.header-journey-shelf.is-avatar-off .header-avatar-track {
+/* Avatar OFF: collapse shelf to slim reading progress bar (3px) */
+:is(#header-journey-shelf, .header-journey-shelf).is-avatar-off .header-avatar-track,
+:root[data-avatar='off'] :is(#header-journey-shelf, .header-journey-shelf) .header-avatar-track {
   display: none !important;
+}
+
+.resume-container.is-scrolled :is(#header-journey-shelf, .header-journey-shelf).is-avatar-off,
+:root[data-avatar='off']
+  .resume-container.is-scrolled
+  :is(#header-journey-shelf, .header-journey-shelf) {
+  height: 3px !important;
+  max-height: 3px !important;
+  border-bottom: none !important;
 }
 
 /* Integrated Reading Progress Bar along the Shelf Bottom */
@@ -113,39 +90,51 @@
    Kinematics accelerated via GPU (transform: translateX) & reactive props
    ========================================================================== */
 .header-avatar-track {
+  --track-inset: 24px;
   position: absolute;
-  left: 24px;
-  right: 24px;
+  left: var(--track-inset);
+  right: var(--track-inset);
   bottom: 3px;
   height: 54px;
   overflow: visible;
   pointer-events: none;
   z-index: 20;
+
+  @media (max-width: 640px) {
+    --track-inset: 12px;
+  }
 }
 
 .header-avatar-runner {
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 34px;
+  width: 44px;
   height: 54px;
   will-change: left, transform;
   pointer-events: none;
   transition: transform 60ms linear;
+
+  &.is-disabled {
+    display: none !important;
+  }
+
+  &.is-walking .daniel-avatar-svg {
+    animation: avatar-bobbing 0.22s infinite alternate ease-in-out;
+  }
+
+  &.is-bouncing .daniel-avatar-svg {
+    animation: avatar-bounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
 }
 
-.header-avatar-runner.is-disabled {
-  display: none !important;
-}
-
-/* Graphic container & SVG (resting at base of runner) */
+/* Graphic container & SVG (resting at base of runner, 52px tall) */
 .avatar-graphic-container {
   position: absolute;
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 32px;
-  height: 35px;
+  left: 0;
+  width: 44px;
+  height: 52px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -153,42 +142,43 @@
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+
+  &:hover .daniel-avatar-svg {
+    transform: translateY(-2px) scale(1.05);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ctx-accent);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
 }
 
 .daniel-avatar-svg {
-  width: 32px;
-  height: 35px;
+  width: 44px;
+  height: 52px;
   display: block;
   overflow: visible;
   filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.16));
   transition: transform 140ms ease;
 }
 
-.avatar-graphic-container:hover .daniel-avatar-svg {
-  transform: translateY(-2px) scale(1.06);
-}
-
-.avatar-graphic-container:focus-visible {
-  outline: 2px solid var(--ctx-accent);
-  outline-offset: 3px;
-  border-radius: 8px;
-}
-
-/* Walking Bobbing Animation (Active while scrolling) */
+/* Animations */
 @keyframes avatar-bobbing {
   0% {
     transform: translateY(0);
   }
   100% {
-    transform: translateY(-2px);
+    transform: translateY(-2.5px);
   }
 }
 
-.header-avatar-runner.is-walking .daniel-avatar-svg {
-  animation: avatar-bobbing 0.22s infinite alternate ease-in-out;
-}
-
-/* Easter Egg Bounce Animation */
 @keyframes avatar-bounce {
   0%,
   100% {
@@ -202,13 +192,15 @@
   }
 }
 
-.header-avatar-runner.is-bouncing .daniel-avatar-svg {
-  animation: avatar-bounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+/* ==========================================================================
+   3D Memoji Layer & Modular Props
+   ========================================================================== */
+.daniel-avatar-memoji {
+  transform-origin: center center;
+  transition: transform 160ms ease-out;
+  pointer-events: none;
 }
 
-/* ==========================================================================
-   Modular Props Layers (Toggled by [data-active-section])
-   ========================================================================== */
 .avatar-prop {
   opacity: 0;
   visibility: hidden;
@@ -220,158 +212,167 @@
     visibility 120ms;
 }
 
-[data-active-section='profile'] .prop-profile,
-[data-active-section='highlights'] .prop-highlights,
-[data-active-section='stack'] .prop-stack,
-[data-active-section='experience'] .prop-experience,
-[data-active-section='projects'] .prop-projects,
-[data-active-section='education'] .prop-education,
-[data-active-section='languages'] .prop-languages,
-.header-avatar-runner[data-state='complete'] .prop-complete {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0) scale(1);
-}
-
-/* Theme adaptation for SVG blazer */
-.avatar-blazer {
-  fill: var(--ctx-accent, #2563eb);
-}
-
-:root[data-theme='dark'] .avatar-blazer,
-:root[data-theme='daniel'] .avatar-blazer {
-  fill: var(--ctx-accent, #60a5fa);
-}
-
 /* ==========================================================================
-   Micro-Story Speech Bubble (Classic Comic Style Floating Above Daniel)
-   Cleanly housed inside the 60px shelf with downward tail & integrated CTA
+   Micro-Story Speech Bubble (Lateral Balloon Aligned Next to Daniel)
+   Cleanly housed inside the 60px shelf with lateral tail & adaptive flip
    ========================================================================== */
 .avatar-speech-bubble {
+  --bubble-gap: 8px;
+  --bubble-bg: var(--ctx-bg-card, #ffffff);
+  --bubble-border: var(--ctx-border-light, #e2e8f0);
+
   position: absolute;
-  bottom: 37px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--ctx-surface, #ffffff);
-  color: var(--ctx-text-primary, #0f172a);
-  border: 1px solid var(--ctx-border-light, #e2e8f0);
-  border-radius: 8px;
-  padding: 3px 9px;
-  font-size: 11px;
+  bottom: 15px;
+  left: calc(100% + var(--bubble-gap));
+  right: auto;
+  background: var(--bubble-bg);
+  color: var(--ctx-primary, #0f172a);
+  border: 1px solid var(--bubble-border);
+  border-radius: 7px;
+  padding: 3px 8px;
+  font-size: 10.5px;
   font-weight: 550;
-  line-height: 1.32;
-  white-space: nowrap;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  white-space: normal;
+  width: max-content;
+  max-width: 240px;
   box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
   pointer-events: auto;
   z-index: 40;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
+  display: inline-block;
+  box-sizing: border-box;
+  text-align: left;
+  margin: 0;
   transition:
     opacity 140ms ease,
     transform 140ms ease,
     border-color 140ms ease;
-}
 
-.avatar-speech-bubble[hidden] {
-  display: none !important;
-}
+  &[hidden] {
+    display: none !important;
+  }
 
-/* Speech bubble arrow pointing DOWN toward Daniel's head */
-.avatar-speech-bubble::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  border-width: 5px;
-  border-style: solid;
-  border-color: var(--ctx-surface, #ffffff) transparent transparent transparent;
-}
+  .avatar-speech-text {
+    display: block;
+    white-space: pre-line;
+    word-break: keep-all;
+    overflow-wrap: normal;
+    max-height: 2.85em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0;
+    padding: 0;
+    line-height: inherit;
+  }
 
-/* Arrow border outline */
-.avatar-speech-bubble::before {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  border-width: 6px;
-  border-style: solid;
-  border-color: var(--ctx-border-light, #e2e8f0) transparent transparent transparent;
-}
+  &.is-easter-egg {
+    --bubble-bg: var(--ctx-accent-soft, #eff6ff);
+    --bubble-border: var(--ctx-accent, #2563eb);
+    color: var(--ctx-accent, #1d4ed8);
+  }
 
-/* Edge Clamping near 0% (Left-side alignment at page start) */
-.header-avatar-runner[data-edge='left'] .avatar-speech-bubble {
-  left: 0;
-  transform: none;
-}
+  /* Shared arrow tail base */
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border-style: solid;
+  }
 
-.header-avatar-runner[data-edge='left'] .avatar-speech-bubble::after,
-.header-avatar-runner[data-edge='left'] .avatar-speech-bubble::before {
-  left: 17px;
-  transform: translateX(-50%);
-}
+  /* Default Arrow: pointing LEFT toward Daniel's cheek */
+  &::before {
+    right: 100%;
+    border-width: 5.41px;
+    border-color: transparent var(--bubble-border) transparent transparent;
+  }
 
-/* Edge Clamping near 100% (Right-side alignment at page end) */
-.header-avatar-runner[data-edge='right'] .avatar-speech-bubble {
-  left: auto;
-  right: 0;
-  transform: none;
-}
+  &::after {
+    right: calc(100% - 1px);
+    border-width: 5px;
+    border-color: transparent var(--bubble-bg) transparent transparent;
+  }
 
-.header-avatar-runner[data-edge='right'] .avatar-speech-bubble::after,
-.header-avatar-runner[data-edge='right'] .avatar-speech-bubble::before {
-  left: auto;
-  right: 17px;
-  transform: translateX(50%);
-}
+  /* Adaptive Flip (When Daniel reaches >= 50% of track, bubble sits on his LEFT) */
+  .header-avatar-runner[data-edge='right'] & {
+    left: auto;
+    right: calc(100% + var(--bubble-gap));
 
-.avatar-speech-bubble.is-easter-egg {
-  background: var(--ctx-accent-light, #eff6ff);
-  border-color: var(--ctx-accent, #2563eb);
-  color: var(--ctx-accent, #1d4ed8);
-}
+    &::before {
+      right: auto;
+      left: 100%;
+      border-color: transparent transparent transparent var(--bubble-border);
+    }
 
-.avatar-speech-bubble.is-easter-egg::after {
-  border-color: var(--ctx-accent-light, #eff6ff) transparent transparent transparent;
+    &::after {
+      right: auto;
+      left: calc(100% - 1px);
+      border-color: transparent transparent transparent var(--bubble-bg);
+    }
+  }
+
+  @media (max-width: 640px) {
+    --bubble-gap: 6px;
+    padding: 2.5px 6.5px;
+    font-size: 9.5px;
+    line-height: 1.2;
+    max-width: 205px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+  }
 }
 
 /* ==========================================================================
    Finish-Line "Contact Me" Sign (Cartel integrado en SVG con texto superpuesto)
-   The visual cartel (frame, wood sheet, pole, rivets, shadows) is vector-drawn
-   inside the SVG. On top sits only the text/button overlay (#avatar-contact-sign).
    ========================================================================== */
 .header-avatar-runner[data-state='complete'] {
   width: 152px;
   height: 54px;
+
+  .avatar-graphic-container {
+    left: auto;
+    right: 0;
+    transform: none;
+    width: 152px;
+    height: 52px;
+
+    &:hover .daniel-avatar-svg {
+      transform: translateY(-2px);
+    }
+  }
+
+  .daniel-avatar-svg {
+    width: 152px;
+    height: 52px;
+  }
+
+  .prop-complete {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Hide other props when in complete state so only the cartel shows */
+  .avatar-prop:not(.prop-complete) {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(3px) scale(0.85) !important;
+  }
+
+  &:hover .cartel-sheet {
+    fill: var(--ctx-accent-soft, #eff6ff);
+    stroke: var(--ctx-accent, #2563eb);
+  }
 }
 
-.header-avatar-runner[data-state='complete'] .avatar-graphic-container {
-  left: auto;
-  right: 0;
-  transform: none;
-  width: 152px;
-  height: 52px;
+.avatar-contact-sign:hover ~ .avatar-graphic-container .cartel-sheet {
+  fill: var(--ctx-accent-soft, #eff6ff);
+  stroke: var(--ctx-accent, #2563eb);
 }
 
-.header-avatar-runner[data-state='complete'] .daniel-avatar-svg {
-  width: 152px;
-  height: 52px;
-}
-
-.header-avatar-runner[data-state='complete'] .avatar-graphic-container:hover .daniel-avatar-svg {
-  transform: translateY(-2px);
-}
-
-/* Hide other props when in complete state so only the cartel shows */
-.header-avatar-runner[data-state='complete'] .avatar-prop:not(.prop-complete) {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  transform: translateY(3px) scale(0.85) !important;
-}
-
-/* Cartel Text Overlay Button (Sitting directly on top of the SVG inner placard) */
+/* Cartel Text Overlay Button */
 .avatar-contact-sign {
   position: absolute;
   left: 5.2%;
@@ -394,10 +395,25 @@
   touch-action: manipulation;
   overflow: visible;
   animation: sign-fade-in 0.25s ease-out;
-}
 
-.avatar-contact-sign[hidden] {
-  display: none !important;
+  &[hidden] {
+    display: none !important;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ctx-accent, #2563eb);
+    outline-offset: 1px;
+    border-radius: 4px;
+  }
+
+  .contact-sign-text {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--ctx-accent, #2563eb);
+    white-space: nowrap;
+    line-height: 1;
+  }
 }
 
 @keyframes sign-fade-in {
@@ -411,63 +427,25 @@
   }
 }
 
-.avatar-contact-sign .sign-icon {
-  font-size: 13px;
-  line-height: 1;
-  flex-shrink: 0;
-}
+/* Dark theme adaptation for Cartel */
+[data-theme='dark'] {
+  .avatar-contact-sign .contact-sign-text {
+    color: #38bdf8;
+  }
 
-.avatar-contact-sign .contact-sign-text {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: var(--ctx-accent, #2563eb);
-  white-space: nowrap;
-  line-height: 1;
-}
+  .cartel-sheet {
+    fill: #0f172a;
+    stroke: #b45309;
+  }
 
-.avatar-contact-sign .sign-arrow {
-  font-size: 11px;
-  line-height: 1;
-  flex-shrink: 0;
-  transition: transform 140ms ease;
-}
-
-/* Hover and focus interactions */
-.header-avatar-runner[data-state='complete']:hover .cartel-sheet,
-.avatar-contact-sign:hover ~ .avatar-graphic-container .cartel-sheet {
-  fill: var(--ctx-accent-light, #eff6ff);
-  stroke: var(--ctx-accent, #2563eb);
-}
-
-.header-avatar-runner[data-state='complete']:hover .sign-arrow,
-.avatar-contact-sign:hover .sign-arrow {
-  transform: translateX(2.5px);
-}
-
-.avatar-contact-sign:focus-visible {
-  outline: 2px solid var(--ctx-accent, #2563eb);
-  outline-offset: 1px;
-  border-radius: 4px;
-}
-
-/* Dark theme adaptation */
-[data-theme='dark'] .avatar-contact-sign .contact-sign-text {
-  color: #38bdf8;
-}
-
-[data-theme='dark'] .cartel-sheet {
-  fill: #0f172a;
-  stroke: #b45309;
-}
-
-[data-theme='dark'] .header-avatar-runner[data-state='complete']:hover .cartel-sheet {
-  fill: #1e293b;
-  stroke: #38bdf8;
+  .header-avatar-runner[data-state='complete']:hover .cartel-sheet {
+    fill: #1e293b;
+    stroke: #38bdf8;
+  }
 }
 
 /* ==========================================================================
-   Drawer Achievement Badge
+   Drawer Achievement Badge & Celebratory Confetti
    ========================================================================== */
 .drawer-achievement-badge {
   display: inline-block;
@@ -487,9 +465,6 @@
   }
 }
 
-/* ==========================================================================
-   Pure CSS Confetti Particles
-   ========================================================================== */
 .confetti-particle {
   position: absolute;
   width: 6px;
@@ -509,144 +484,5 @@
     opacity: 0;
     transform: translate(var(--confetti-x, 0px), var(--confetti-y, -40px))
       rotate(var(--confetti-r, 360deg)) scale(0.4);
-  }
-}
-
-.header-left {
-  flex: 1;
-  min-width: 0;
-}
-
-.header-right {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.profile-photo {
-  width: 100px;
-  height: 120px;
-  border-radius: 8px;
-  object-fit: cover;
-  object-position: top center;
-  border: 2px solid var(--ctx-border);
-  background: #ffffff;
-  transition:
-    width 200ms ease,
-    height 200ms ease;
-}
-
-.header-qr-trigger {
-  background: none;
-  border: none;
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-  display: inline-flex;
-  border-radius: 8px;
-  outline-offset: 3px;
-  transition: transform 120ms ease;
-}
-
-.header-qr-trigger:hover .qr-code {
-  border-color: var(--ctx-accent);
-  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.25);
-  transform: scale(1.02);
-}
-
-.header-qr-trigger:focus-visible {
-  outline: 2px solid var(--ctx-focus-ring);
-}
-
-.qr-code {
-  width: 120px;
-  height: 120px;
-  object-fit: contain;
-  border: 2px solid var(--ctx-border);
-  border-radius: 8px;
-  background: #ffffff;
-  padding: 4px;
-  transition:
-    width 200ms ease,
-    height 200ms ease;
-}
-
-h1 {
-  font-size: 25px;
-  color: var(--ctx-primary);
-  margin-bottom: 3px;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  font-weight: 800;
-  line-height: 1.2;
-  transition: font-size 200ms ease;
-}
-
-.subtitle {
-  font-size: 14.5px;
-  color: var(--ctx-accent);
-  margin-bottom: 8px;
-  font-weight: 700;
-  transition:
-    font-size 200ms ease,
-    margin-bottom 200ms ease;
-}
-
-.contact-info {
-  font-size: 12px;
-  color: var(--ctx-text-muted);
-  line-height: 1.6;
-}
-
-.contact-info a {
-  color: var(--ctx-accent);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.contact-info a:hover {
-  text-decoration: underline;
-}
-
-.endorsement-note {
-  font-style: italic;
-  color: var(--ctx-secondary);
-  font-weight: 500;
-}
-
-/* Journey Speech Bubble Clamping & Tails on Mobile */
-@media (max-width: 640px) {
-  .avatar-speech-bubble:not([hidden]) {
-    display: inline-flex;
-    bottom: 35px;
-    padding: 2.5px 7px;
-    font-size: 10px;
-    line-height: 1.25;
-    max-width: min(260px, calc(100vw - 44px));
-    white-space: normal;
-    text-align: center;
-    border-radius: 7px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
-  }
-
-  .avatar-speech-bubble[hidden] {
-    display: none !important;
-  }
-
-  .avatar-speech-bubble .avatar-speech-text {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .avatar-speech-bubble::after {
-    border-width: 4px;
-  }
-
-  .avatar-speech-bubble::before {
-    border-width: 5px;
   }
 }

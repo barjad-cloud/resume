@@ -1,0 +1,104 @@
+/**
+ * @file _variables.gen.scss
+ * @path docs/01_sistema/01_ontologia/06_artefactos_gen/05_estilos/_variables.gen.scss
+ * @module @bss/foundation/estilos/variables
+ * @project BARJA SOFTWARE STUDIO™ — BSS-Foundation
+ * @category Tokens / SCSS / Variables y Custom Properties
+ * @author Barja Software Studio / DesarrolladorDB
+ * @version v.2.0.0
+ * @date 2026-11-11
+ * @description Variables SCSS y CSS Custom Properties compiladas desde tokens DTCG (Autogenerado)
+ */
+
+:root {
+  --bss-color-brand-green-terminal: #00d26a; /* Verde terminal de compilación segura y elementos interactivos primarios (Digital RGB / Dark Canvas). */
+  --bss-color-brand-green-print: #008744; /* Verde imprenta corporativo de alto contraste para soportes físicos y modo claro (PMS 355 C / Light Canvas). */
+  --bss-color-brand-red-prompt: #ff2a2a; /* Rojo vibrante del disparador de comandos (Prompt >) y cursor de ejecución activa. */
+  --bss-color-brand-canvas-dark: #121517; /* Fondo antracita profundo para interfaces de consola y modo oscuro por defecto. */
+  --bss-color-brand-canvas-light: #f8f9fa; /* Fondo neutro claro para documentación administrativa y modo claro (WCAG AAA). */
+  --bss-color-brand-text-dark: #111315; /* Texto primario en modo claro de máxima legibilidad. */
+  --bss-color-brand-text-light: #ffffff; /* Texto primario en modo oscuro y blanco puro institucional. */
+  --bss-geometry-constants-phi: 1.6180339887; /* Constante áurea fundamental (Phi). */
+  --bss-geometry-constants-phi-sqrt: 1.2720196495; /* Raíz cuadrada de la constante áurea (sqrt(Phi)). */
+  --bss-geometry-parametric-aspect-ratio: 1.6180339887; /* Relación de aspecto del isotipo W = H * Phi. */
+  --bss-geometry-parametric-corner-radius-factor: 0.145898; /* Factor de radio de curvatura R = H / (Phi^4). */
+  --bss-geometry-parametric-stroke-width-factor: 0.055728; /* Factor de grosor de trazo S = H / (Phi^6). */
+  --bss-geometry-parametric-vertical-padding-factor: 0.236068; /* Factor de padding vertical Py = H / (Phi^3). */
+  --bss-geometry-parametric-horizontal-padding-factor: 0.381966; /* Factor de padding horizontal Px = H / (Phi^2). */
+  --bss-typography-font-family-mono: JetBrains Mono,SF Mono,Fira Code,monospace; /* Tipografía técnica principal para isotipos, consolas, prompts y bloques de código. */
+  --bss-typography-font-family-sans: Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; /* Tipografía institucional para identidades nominales, documentación y lectura técnica continua. */
+  --bss-typography-font-family-serif: Georgia,Times New Roman,Times,serif; /* Tipografía formal para notas editoriales, citas de manifiesto y cláusulas solemnes. */
+  --bss-typography-roles-display: [object Object]; /* Rol para titulares H1/H2, lockups de marca e isotipos. */
+  --bss-typography-roles-body: [object Object]; /* Rol para párrafos y lectura narrativa continua. */
+  --bss-typography-roles-code: [object Object]; /* Rol para hashes SHA-256, huellas PGP y comandos de consola con números tabulares. */
+  --bss-typography-roles-compliance: [object Object]; /* Rol para notas legales, cláusulas DORA / LEC 335.2 y microcopy pericial. */
+  --bss-typography-roles-editorial: [object Object]; /* Rol para citas de manifiesto fundacional y principios éticos. */
+  --bss-typography-type-scale-display-2xl: 32px; /* Titulares magnos de portal y portadas. */
+  --bss-typography-type-scale-display-xl: 24px; /* Encabezados principales de módulo H1. */
+  --bss-typography-type-scale-display-lg: 20px; /* Subtítulos y cabeceras de tarjeta H2. */
+  --bss-typography-type-scale-display-sm: 16px; /* Nombre personal y titular en firma de correo. */
+  --bss-typography-type-scale-body-md: 13.5px; /* Nombre de empresa y subtítulos destacados. */
+  --bss-typography-type-scale-body-sm: 12px; /* Cargos, especialidades, enlaces web y teléfonos. */
+  --bss-typography-type-scale-code-sm: 11px; /* Hashes criptográficos, huellas PGP y datos técnicos. */
+  --bss-typography-type-scale-caption-xs: 10px; /* Avisos legales, cláusulas DORA / RGPD y microcopy. */
+  --bss-typography-font-weight-regular: 400; /*  */
+  --bss-typography-font-weight-medium: 500; /*  */
+  --bss-typography-font-weight-bold: 700; /*  */
+  --bss-typography-font-weight-black: 900; /*  */
+  --bss-motion-duration-prompt-blink: 1000ms; /* Ciclo de parpadeo del cursor de terminal (500ms visible / 500ms invisible). */
+  --bss-motion-duration-fast: 150ms; /* Transición reactiva para hover y microinteracciones de estado. */
+  --bss-motion-duration-standard: 300ms; /* Despliegues de paneles laterales (drawers) y transiciones de pantalla. */
+  --bss-motion-easing-terminal: 0.16,1,0.3,1; /* Curva de aceleración mecánica tipo desaceleración rápida para emulación de terminal. */
+  --bss-governance-clearspace-unit-x: 1X; /* Unidad de área de aislamiento modular X equivalente a la altura del cursor _ o altura de letra B. */
+  --bss-governance-clearspace-factor: 1; /* Perímetro mínimo de aislamiento: 1.0X a los cuatro lados del isotipo o lockup. */
+  --bss-governance-reproduction-minimums-digital-isotipo-px: 32x20px; /* Tamaño mínimo para isotipo en pantallas digitales para preservar legibilidad de >_BSS. */
+  --bss-governance-reproduction-minimums-digital-favicon-px: 16x16px; /* Tamaño de favicon ultrapequeño con versión simplificada del squircle con cursor. */
+  --bss-governance-reproduction-minimums-print-isotipo-mm: 12mm; /* Ancho mínimo para reproducción del isotipo en impresión offset o digital. */
+  --bss-governance-reproduction-minimums-print-lockup-mm: 25mm; /* Ancho mínimo para reproducción de lockups horizontales completos en soporte físico. */
+}
+
+// SCSS Variables
+$bss-color-brand-green-terminal: var(--bss-color-brand-green-terminal);
+$bss-color-brand-green-print: var(--bss-color-brand-green-print);
+$bss-color-brand-red-prompt: var(--bss-color-brand-red-prompt);
+$bss-color-brand-canvas-dark: var(--bss-color-brand-canvas-dark);
+$bss-color-brand-canvas-light: var(--bss-color-brand-canvas-light);
+$bss-color-brand-text-dark: var(--bss-color-brand-text-dark);
+$bss-color-brand-text-light: var(--bss-color-brand-text-light);
+$bss-geometry-constants-phi: var(--bss-geometry-constants-phi);
+$bss-geometry-constants-phi-sqrt: var(--bss-geometry-constants-phi-sqrt);
+$bss-geometry-parametric-aspect-ratio: var(--bss-geometry-parametric-aspect-ratio);
+$bss-geometry-parametric-corner-radius-factor: var(--bss-geometry-parametric-corner-radius-factor);
+$bss-geometry-parametric-stroke-width-factor: var(--bss-geometry-parametric-stroke-width-factor);
+$bss-geometry-parametric-vertical-padding-factor: var(--bss-geometry-parametric-vertical-padding-factor);
+$bss-geometry-parametric-horizontal-padding-factor: var(--bss-geometry-parametric-horizontal-padding-factor);
+$bss-typography-font-family-mono: var(--bss-typography-font-family-mono);
+$bss-typography-font-family-sans: var(--bss-typography-font-family-sans);
+$bss-typography-font-family-serif: var(--bss-typography-font-family-serif);
+$bss-typography-roles-display: var(--bss-typography-roles-display);
+$bss-typography-roles-body: var(--bss-typography-roles-body);
+$bss-typography-roles-code: var(--bss-typography-roles-code);
+$bss-typography-roles-compliance: var(--bss-typography-roles-compliance);
+$bss-typography-roles-editorial: var(--bss-typography-roles-editorial);
+$bss-typography-type-scale-display-2xl: var(--bss-typography-type-scale-display-2xl);
+$bss-typography-type-scale-display-xl: var(--bss-typography-type-scale-display-xl);
+$bss-typography-type-scale-display-lg: var(--bss-typography-type-scale-display-lg);
+$bss-typography-type-scale-display-sm: var(--bss-typography-type-scale-display-sm);
+$bss-typography-type-scale-body-md: var(--bss-typography-type-scale-body-md);
+$bss-typography-type-scale-body-sm: var(--bss-typography-type-scale-body-sm);
+$bss-typography-type-scale-code-sm: var(--bss-typography-type-scale-code-sm);
+$bss-typography-type-scale-caption-xs: var(--bss-typography-type-scale-caption-xs);
+$bss-typography-font-weight-regular: var(--bss-typography-font-weight-regular);
+$bss-typography-font-weight-medium: var(--bss-typography-font-weight-medium);
+$bss-typography-font-weight-bold: var(--bss-typography-font-weight-bold);
+$bss-typography-font-weight-black: var(--bss-typography-font-weight-black);
+$bss-motion-duration-prompt-blink: var(--bss-motion-duration-prompt-blink);
+$bss-motion-duration-fast: var(--bss-motion-duration-fast);
+$bss-motion-duration-standard: var(--bss-motion-duration-standard);
+$bss-motion-easing-terminal: var(--bss-motion-easing-terminal);
+$bss-governance-clearspace-unit-x: var(--bss-governance-clearspace-unit-x);
+$bss-governance-clearspace-factor: var(--bss-governance-clearspace-factor);
+$bss-governance-reproduction-minimums-digital-isotipo-px: var(--bss-governance-reproduction-minimums-digital-isotipo-px);
+$bss-governance-reproduction-minimums-digital-favicon-px: var(--bss-governance-reproduction-minimums-digital-favicon-px);
+$bss-governance-reproduction-minimums-print-isotipo-mm: var(--bss-governance-reproduction-minimums-print-isotipo-mm);
+$bss-governance-reproduction-minimums-print-lockup-mm: var(--bss-governance-reproduction-minimums-print-lockup-mm);

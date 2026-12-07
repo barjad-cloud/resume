@@ -3,11 +3,11 @@
    Architecture: Zero-Build Modular Native CSS (8 Domain Modules)
    ========================================================================== */
 
-@import './tokens.css';
-@import './base.css';
-@import './header.css';
-@import './drawer.css';
-@import './journey.css';
-@import './sections.css';
-@import './dialogs.css';
-@import './print.css';
+@import './tokens.css?v=1.2.3';
+@import './base.css?v=1.2.3';
+@import './header.css?v=1.2.3';
+@import './drawer.css?v=1.2.3';
+@import './journey.css?v=1.2.3';
+@import './sections.css?v=1.2.3';
+@import './dialogs.css?v=1.2.3';
+@import './print.css?v=1.2.3';

@@ -1,0 +1,91 @@
+<!--
+  @file stack.gen.html
+  @path templates/sections_gen/stack.gen.html
+  @project DBC - Resume
+  @category Curriculum Vitae / Content
+  @author barjad
+  @version v1.0.1
+  @date 2026-12-07
+  @description Tabla de dominios técnicos y competencias
+-->
+<!-- ==============================================================================
+     AUTOGENERADO POR DBC-BUILDER (scripts/build.py) — NO EDITAR MANUALMENTE
+     Fuente única de verdad: data/cv.jsonc
+     ============================================================================== -->
+<section id="stack" class="section-shell">
+  <div class="section-shell-header">
+    <h2 data-i18n="sec.stack">Stack Técnico y Competencias</h2>
+    <div class="section-shell-actions no-print">
+      <span class="section-match-badge" hidden></span>
+      <button
+        type="button"
+        class="section-action-btn section-collapse-btn"
+        aria-expanded="true"
+        data-i18n-aria="shell.toggleAria"
+        aria-label="Toggle section visibility"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#ic-chevron-down"></use>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="section-shell-body">
+    <table class="stack-table">
+      <thead class="sr-only">
+        <tr>
+          <th scope="col" class="stack-domain" data-i18n="stack.thDomain">Dominio Técnico</th>
+          <th scope="col" data-i18n="stack.thSkills">Tecnologías y Competencias</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-tags="leadership sql angular" data-compact="true">
+          <th scope="row" class="stack-domain">Análisis Funcional y WFM</th>
+          <td>
+            <span class="badge-plain">Toma de Requisitos · Especificación Funcional y UAT · Planificación WFM y Nóminas · Formación a Usuarios · Soporte SLA en Vivo</span>
+          </td>
+        </tr>
+        <tr data-tags="angular typescript javascript" data-compact="true">
+          <th scope="row" class="stack-domain">Desarrollo Frontend</th>
+          <td>
+            <button type="button" class="badge" data-stack-target="angular" title="Filter by Angular">Angular (Signals / TypeScript)</button>
+            <button type="button" class="badge" data-stack-target="javascript" title="Filter by JavaScript">JavaScript (ES6+)</button>
+            <span class="badge">jQuery</span>
+            <span class="badge">HTML5</span>
+            <span class="badge">CSS3</span>
+          </td>
+        </tr>
+        <tr data-tags="node php" data-compact="true">
+          <th scope="row" class="stack-domain">Backend y Lenguajes</th>
+          <td>
+            <button type="button" class="badge" data-stack-target="node" title="Filter by Node.js">Node.js</button>
+            <button type="button" class="badge" data-stack-target="php" title="Filter by PHP">PHP (OOP)</button>
+            <span class="badge">.NET</span>
+            <span class="badge">Visual Basic</span>
+            <span class="badge">C++</span>
+          </td>
+        </tr>
+        <tr data-tags="sql" data-compact="true">
+          <th scope="row" class="stack-domain">Bases de Datos y Analítica</th>
+          <td>
+            <button type="button" class="badge" data-stack-target="sql" title="Filter by SQL">SQL</button>
+            <button type="button" class="badge" data-stack-target="sql" title="Filter by MySQL">MySQL</button>
+            <span class="badge">Microsoft Access</span>
+            <span class="badge">MongoDB</span>
+            <span class="badge-plain">Diseño Relacional · Product Mix (PM) y Reporting Estadístico</span>
+          </td>
+        </tr>
+        <tr data-tags="git typescript node" data-compact="true">
+          <th scope="row" class="stack-domain">Herramientas, Automatización e IA</th>
+          <td>
+            <button type="button" class="badge" data-stack-target="git" title="Filter by Git">Git</button>
+            <button type="button" class="badge" data-stack-target="git" title="Filter by GitHub">GitHub</button>
+            <span class="badge">Excel Experto (Macros / VBA)</span>
+            <span class="badge">Photoshop / Illustrator</span>
+            <span class="badge-plain">Flujos Asistidos por IA y Gobernanza Automatizada (@bss/foundation)</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

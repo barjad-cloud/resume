@@ -1,0 +1,105 @@
+<!--
+  @file dialogs.html
+  @path templates/dialogs.html
+  @project DBC - Resume
+  @category Modals / Dialogs
+  @author barjad
+  @version v.1.0.1.0
+  @date 2026-12-07
+  @description Modales nativos <dialog>: código QR de contacto y Paleta de Comandos (Cmd+K).
+-->
+<!-- Contact & LinkedIn QR Code Modal Dialog -->
+<dialog id="qr-modal" class="app-dialog contact-modal" aria-labelledby="contact-modal-title">
+  <div class="contact-modal-card">
+    <div class="contact-modal-header">
+      <div class="contact-modal-title-group">
+        <h3 id="contact-modal-title" data-i18n="contactModal.title">Direct Contact & QR</h3>
+        <p class="contact-modal-subtitle" data-i18n="contactModal.subtitle">
+          Let's connect! Reach out via your preferred channel:
+        </p>
+      </div>
+      <button
+        type="button"
+        class="dialog-close-btn"
+        data-close-qr
+        data-i18n-aria="qr.closeAria"
+        aria-label="Close contact modal"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-close"></use></svg>
+      </button>
+    </div>
+
+    <div class="contact-modal-body">
+      <!-- Direct Contact Channels (Cloned dynamically from Drawer #contact-channels-list) -->
+      <div class="contact-modal-channels">
+        <span class="contact-modal-section-label" data-i18n="drawer.contactLabel"
+          >Direct Contact</span
+        >
+        <div id="modal-contact-channels"></div>
+      </div>
+
+      <!-- LinkedIn QR Code (Visible on desktop/tablet, strictly hidden on mobile) -->
+      <div class="contact-modal-qr">
+        <span class="contact-modal-section-label" data-i18n="qr.title">LinkedIn Profile QR</span>
+        <div class="qr-image-container">
+          <img
+            src="./assets/img/daniel_barja_qr.png"
+            alt="LinkedIn QR Code"
+            width="168"
+            height="168"
+            class="qr-modal-img"
+          />
+        </div>
+        <p class="qr-modal-desc" data-i18n="qr.desc">
+          Scan with your smartphone camera to connect immediately.
+        </p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Command Palette (Cmd+K / Ctrl+K) Dialog -->
+<dialog
+  id="command-palette"
+  class="app-dialog palette-dialog"
+  data-i18n-aria="palette.title"
+  aria-label="Command Palette"
+>
+  <div class="palette-card">
+    <div class="palette-search-row">
+      <svg class="palette-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <use href="#ic-search"></use>
+      </svg>
+      <label for="palette-input" class="sr-only" data-i18n="palette.inputLabel"
+        >Search commands, sections, skills and actions</label
+      >
+      <input
+        id="palette-input"
+        type="search"
+        class="palette-input"
+        autocomplete="off"
+        spellcheck="false"
+        data-i18n-placeholder="palette.placeholder"
+        placeholder="Type a section, stack skill, action, theme or language..."
+        data-i18n-aria="palette.inputLabel"
+        aria-label="Search commands, sections, skills and actions"
+        aria-autocomplete="list"
+        aria-controls="palette-results"
+      />
+      <kbd class="palette-kbd" data-close-palette aria-label="Close" title="ESC">ESC</kbd>
+    </div>
+    <div
+      id="palette-results"
+      class="palette-results"
+      data-i18n-aria="palette.resultsAria"
+      aria-label="Command suggestions"
+    ></div>
+    <div class="palette-footer">
+      <span class="palette-tip">
+        <kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="palette.tipNav">to navigate</span> · <kbd>↵</kbd>
+        <span data-i18n="palette.tipSel">to select</span> · <kbd>ESC</kbd>
+        <span data-i18n="palette.tipEsc">to exit</span>
+      </span>
+    </div>
+  </div>
+</dialog>

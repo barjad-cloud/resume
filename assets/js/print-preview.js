@@ -1,12 +1,18 @@
 /**
- * @file assets/js/print-preview.js
- * @description Motor interactivo de paginación A4 en pantalla, simulación fiel de impresión y responsive scaling.
+ * @file print-preview.js
+ * @path assets/js/print-preview.js
+ * @project DBC - Resume
+ * @category Print Engine / Pagination
+ * @author barjad
+ * @version v.1.0.1.0
+ * @date 2026-12-07
+ * @description Motor interactivo de paginación A4 en pantalla, simulación fiel de impresión WYSIWYG y escalado responsivo.
  */
 
 (function initPrintPreviewModule(globalScope) {
   'use strict';
 
-  const ResumeApp = globalScope.ResumeApp = globalScope.ResumeApp || {};
+  const ResumeApp = (globalScope.ResumeApp = globalScope.ResumeApp || {});
   let savedScrollTop = 0;
 
   function f_renderizar_paginas_a4() {
@@ -22,11 +28,15 @@
       const clone = /** @type {HTMLElement} */ (el.cloneNode(true));
       clone.removeAttribute('id');
       clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-      clone.querySelectorAll(
-        '.no-print, .header-journey-shelf, .header-progress, .header-avatar-track, .header-avatar-runner, .avatar-speech-bubble, .avatar-contact-sign, .avatar-complete-banner, .section-shell-actions, .ats-semantic-layer, [hidden]'
-      ).forEach(n => n.remove());
+      clone
+        .querySelectorAll(
+          '.no-print, .header-journey-shelf, .header-progress, .header-avatar-track, .header-avatar-runner, .avatar-speech-bubble, .avatar-contact-sign, .avatar-complete-banner, .section-shell-actions, .ats-semantic-layer, [hidden]',
+        )
+        .forEach(n => n.remove());
       clone.classList.remove('is-stack-dim', 'is-stack-match');
-      clone.querySelectorAll('.is-stack-dim, .is-stack-match').forEach(n => n.classList.remove('is-stack-dim', 'is-stack-match'));
+      clone
+        .querySelectorAll('.is-stack-dim, .is-stack-match')
+        .forEach(n => n.classList.remove('is-stack-dim', 'is-stack-match'));
       return clone;
     }
 
@@ -51,7 +61,9 @@
 
       if (maxAlturaUtil === 0) {
         const cs = globalScope.getComputedStyle(sheet);
-        maxAlturaUtil = Math.floor(sheet.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 6);
+        maxAlturaUtil = Math.floor(
+          sheet.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 6,
+        );
       }
       hojas.push({ frame, sheet, content, footer });
       contenidoActual = content;
@@ -97,9 +109,13 @@
     function paginarLista(ulOriginal, headingPendiente) {
       paginarColeccion(
         Array.from(ulOriginal.children),
-        () => { const el = document.createElement('ul'); el.className = ulOriginal.className; return el; },
+        () => {
+          const el = document.createElement('ul');
+          el.className = ulOriginal.className;
+          return el;
+        },
         (parent, child) => parent.appendChild(child),
-        headingPendiente
+        headingPendiente,
       );
     }
 
@@ -113,7 +129,7 @@
           return tEl;
         },
         (parent, child) => parent.querySelector('tbody').appendChild(child),
-        headingPendiente
+        headingPendiente,
       );
     }
 
@@ -126,7 +142,11 @@
       if (!desborda()) return;
       paqueteEntero.forEach(n => n.remove());
 
-      if (ResumeApp.state.estado.noCortarSecciones && alturaPaquete <= maxAlturaUtil && contenidoActual.childElementCount > 0) {
+      if (
+        ResumeApp.state.estado.noCortarSecciones &&
+        alturaPaquete <= maxAlturaUtil &&
+        contenidoActual.childElementCount > 0
+      ) {
         nuevaHoja();
         paqueteEntero.forEach(n => contenidoActual.appendChild(n));
         if (!desborda()) return;
@@ -227,8 +247,17 @@
     });
 
     if (pageCountEl) {
-      const wordHojas = total === 1 ? ResumeApp.state.t('preview.pagesSingular') : ResumeApp.state.t('preview.pagesPlural');
-      pageCountEl.textContent = `${total} ${wordHojas || (isEs ? 'páginas A4' : 'A4 pages')}`;
+      const wordHojas =
+        total === 1
+          ? ResumeApp.state.t('preview.pagesSingular')
+          : ResumeApp.state.t('preview.pagesPlural');
+      const vMeta =
+        (globalScope.RESUME_I18N &&
+          globalScope.RESUME_I18N.VARIANTS_META &&
+          globalScope.RESUME_I18N.VARIANTS_META[ResumeApp.state.estado.variante]) ||
+        null;
+      const targetPages = vMeta && vMeta.pdfTargetPages ? ` / ${vMeta.pdfTargetPages}` : '';
+      pageCountEl.textContent = `${total}${targetPages} ${wordHojas || (isEs ? 'páginas A4' : 'A4 pages')}`;
     }
 
     f_ajustar_escala_preview();
@@ -239,7 +268,10 @@
     if (document.documentElement.getAttribute('data-preview') !== 'print') return;
     const previewBar = document.getElementById('print-preview-bar');
     if (previewBar && !previewBar.hidden) {
-      document.documentElement.style.setProperty('--preview-bar-offset', `${previewBar.offsetHeight + 16}px`);
+      document.documentElement.style.setProperty(
+        '--preview-bar-offset',
+        `${previewBar.offsetHeight + 16}px`,
+      );
     }
     const frames = document.querySelectorAll('#a4-preview-pages .a4-sheet-frame');
     if (frames.length === 0) return;
@@ -266,17 +298,25 @@
 
   function f_aplicar_no_cortar_secciones(activo) {
     ResumeApp.state.estado.noCortarSecciones = Boolean(activo);
-    document.documentElement.setAttribute('data-keep-sections', String(ResumeApp.state.estado.noCortarSecciones));
-    ResumeApp.state.f_guardar_storage(ResumeApp.state.STORAGE_KEYS.keepSections, String(ResumeApp.state.estado.noCortarSecciones));
+    document.documentElement.setAttribute(
+      'data-keep-sections',
+      String(ResumeApp.state.estado.noCortarSecciones),
+    );
+    ResumeApp.state.f_guardar_storage(
+      ResumeApp.state.STORAGE_KEYS.keepSections,
+      String(ResumeApp.state.estado.noCortarSecciones),
+    );
     const btn = document.getElementById('btn-preview-keep-sections');
     if (btn) btn.setAttribute('aria-checked', String(ResumeApp.state.estado.noCortarSecciones));
-    if (document.documentElement.getAttribute('data-preview') === 'print') f_renderizar_paginas_a4();
+    if (document.documentElement.getAttribute('data-preview') === 'print')
+      f_renderizar_paginas_a4();
   }
 
   function f_entrar_vista_previa(drawerCtrl) {
     const resumeScrollBody = document.getElementById('resume-scroll-body');
     if (resumeScrollBody) savedScrollTop = resumeScrollBody.scrollTop;
-    if (drawerCtrl && typeof drawerCtrl.cerrarMovilSiAplica === 'function') drawerCtrl.cerrarMovilSiAplica();
+    if (drawerCtrl && typeof drawerCtrl.cerrarMovilSiAplica === 'function')
+      drawerCtrl.cerrarMovilSiAplica();
     document.documentElement.setAttribute('data-preview', 'print');
     const previewBar = document.getElementById('print-preview-bar');
     if (previewBar) previewBar.hidden = false;

@@ -1,6 +1,21 @@
 <!doctype html>
+<!--
+  @file index.html
+  @path index.html
+  @project DBC - Resume
+  @category Presentation Layer / Production Build
+  @author barjad
+  @version v1.0.1
+  @date 2026-12-07
+  @description CV interactivo, accesible y print-ready para ATS, Web y PDF A4.
+-->
+<!-- ==============================================================================
+     AUTOGENERADO POR DBC-BUILDER (scripts/build.py) — NO EDITAR MANUALMENTE
+     Fuentes de verdad: data/cv.jsonc y data/ui.toml
+     ============================================================================== -->
 <html
-  lang="en"
+  lang="es"
+  data-variant="implantacion"
   data-theme="light"
   data-drawer-desktop="open"
   data-drawer-mobile="closed"
@@ -9,13 +24,20 @@
 >
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daniel Barja Centeno - Full-Stack Web Developer &amp; Application Analyst</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Daniel Barja Centeno - Analista Funcional y Consultor de Implantación</title>
     <meta
       name="description"
-      content="Web & Print-Ready Resume of Daniel Barja Centeno — Full-Stack Web Developer & Application Analyst (Angular, TypeScript, Node.js, PHP, SQL, Operational Leadership)."
+      content="Currículum Web e Impresión A4 (ES/EN) de Daniel Barja Centeno — Analista Funcional, Implantación WFM, Desarrollador Full-Stack y Dirección Operativa."
     />
     <link rel="canonical" href="https://barjad-cloud.github.io/resume/" />
+
+    <!-- iOS Web App & PWA Standalone Support -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="DBC Resume" />
+    <link rel="apple-touch-icon" href="./assets/img/icon-192.png" />
 
     <!-- Inline SVG Favicon -->
     <link
@@ -32,6 +54,15 @@
         manifestLink.rel = 'manifest';
         manifestLink.href = './assets/manifest.webmanifest';
         document.head.appendChild(manifestLink);
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', async () => {
+            try {
+              await navigator.serviceWorker.register('./sw.js');
+            } catch (_err) {
+              // Silently ignore service worker registration failures in unsupported/local environments
+            }
+          });
+        }
       }
     </script>
 
@@ -39,11 +70,11 @@
     <meta property="og:type" content="profile" />
     <meta
       property="og:title"
-      content="Daniel Barja Centeno — Full-Stack Web Developer & Application Analyst"
+      content="Daniel Barja Centeno - Analista Funcional y Consultor de Implantación"
     />
     <meta
       property="og:description"
-      content="Web & Print-Ready Bilingual Resume (EN/ES). Angular, TypeScript, Node.js, PHP, SQL & 15+ years of operational leadership."
+      content="Currículum Web e Impresión A4 (ES/EN) de Daniel Barja Centeno — Analista Funcional, Implantación WFM, Desarrollador Full-Stack y Dirección Operativa."
     />
     <meta property="og:url" content="https://barjad-cloud.github.io/resume/" />
     <meta
@@ -53,11 +84,11 @@
     <meta name="twitter:card" content="summary" />
     <meta
       name="twitter:title"
-      content="Daniel Barja Centeno — Full-Stack Web Developer & Application Analyst"
+      content="Daniel Barja Centeno - Analista Funcional y Consultor de Implantación"
     />
     <meta
       name="twitter:description"
-      content="Web & Print-Ready Bilingual Resume (EN/ES) — Remote (National & International)."
+      content="Currículum Web e Impresión A4 (ES/EN) de Daniel Barja Centeno — Analista Funcional, Implantación WFM, Desarrollador Full-Stack y Dirección Operativa."
     />
     <meta
       name="twitter:image"
@@ -69,11 +100,14 @@
       {
         "@context": "https://schema.org",
         "@type": "ProfilePage",
-        "dateModified": "2026-11-18",
+        "@id": "https://barjad-cloud.github.io/resume/#webpage",
+        "url": "https://barjad-cloud.github.io/resume/",
+        "dateModified": "2026-12-07",
         "mainEntity": {
           "@type": "Person",
+          "@id": "https://barjad-cloud.github.io/resume/#person",
           "name": "Daniel Barja Centeno",
-          "jobTitle": "Full-Stack Web Developer & Application Analyst",
+          "jobTitle": "Analista Funcional y Consultor de Implantación de Software",
           "url": "https://barjad-cloud.github.io/resume/",
           "image": "https://barjad-cloud.github.io/resume/assets/img/daniel_barja_photo.png",
           "sameAs": ["https://www.linkedin.com/in/daniel-b-351320157/"],
@@ -84,19 +118,17 @@
             "addressCountry": "ES"
           },
           "knowsAbout": [
+            "Application Analysis",
+            "WFM Implementation",
+            "SQL",
             "Angular",
             "TypeScript",
             "JavaScript",
             "Node.js",
             "PHP",
-            "SQL",
             "MySQL",
-            "MongoDB",
-            ".NET",
-            "HTML5",
-            "CSS3",
-            "Application Analysis",
-            "Operations Leadership"
+            "UAT",
+            "Operational Leadership"
           ]
         }
       }
@@ -107,31 +139,37 @@
       (function () {
         try {
           var r = document.documentElement;
-          var q = new URLSearchParams(location.search).get('lang');
-          var lang = q === 'es' || q === 'en' ? q : localStorage.getItem('cv_lang') || 'en';
+          var params = new URLSearchParams(location.search);
+          var q = params.get('lang');
+          var lang = q === 'es' || q === 'en' ? q : localStorage.getItem('cv_lang') || 'es';
           if (lang === 'en' || lang === 'es') r.lang = lang;
+          var qp = (params.get('profile') || '').toLowerCase();
+          var variant = /^[a-z0-9_-]+$/.test(qp)
+            ? qp
+            : localStorage.getItem('cv_variant') || 'implantacion';
+          if (/^[a-z0-9_-]+$/.test(variant)) r.dataset.variant = variant;
           var th = localStorage.getItem('cv_theme');
           if (th === 'light' || th === 'dark' || th === 'system' || th === 'daniel')
-            r.setAttribute('data-theme', th);
+            r.dataset.theme = th;
           var dr = localStorage.getItem('cv_drawer_desktop');
-          if (dr === 'collapsed' || dr === 'open') r.setAttribute('data-drawer-desktop', dr);
+          if (dr === 'collapsed' || dr === 'open') r.dataset.drawerDesktop = dr;
           var dn = localStorage.getItem('cv_density');
-          if (dn === 'full' || dn === 'compact') r.setAttribute('data-density', dn);
-        } catch (e) {}
+          if (dn === 'full' || dn === 'compact') r.dataset.density = dn;
+        } catch (_err) {
+          // LocalStorage or URLSearchParams may be blocked in strict sandboxed iframes; gracefully ignore
+        }
       })();
     </script>
 
-    <link rel="stylesheet" href="./assets/css/styles.css" />
-
-    <!-- Modular Native Stylesheets (Zero-Build, Parallel Fetch, DORA/Offline Compatible) -->
-    <!-- <link rel="stylesheet" href="./assets/css/tokens.css" />
-    <link rel="stylesheet" href="./assets/css/base.css" />
-    <link rel="stylesheet" href="./assets/css/header.css" />
-    <link rel="stylesheet" href="./assets/css/drawer.css" />
-    <link rel="stylesheet" href="./assets/css/journey.css" />
-    <link rel="stylesheet" href="./assets/css/sections.css" />
-    <link rel="stylesheet" href="./assets/css/dialogs.css" />
-    <link rel="stylesheet" href="./assets/css/print.css" /> -->
+    <!-- Modular Native CSS (Direct parallel download, eliminates @import network waterfall) -->
+    <link rel="stylesheet" href="./assets/css/tokens.css?v=1.2.3" />
+    <link rel="stylesheet" href="./assets/css/base.css?v=1.2.3" />
+    <link rel="stylesheet" href="./assets/css/header.css?v=1.2.3" />
+    <link rel="stylesheet" href="./assets/css/drawer.css?v=1.2.3" />
+    <link rel="stylesheet" href="./assets/css/journey.css?v=1.2.3" />
+    <link rel="stylesheet" href="./assets/css/sections.css?v=1.2.3" />
+    <link rel="stylesheet" href="./assets/css/dialogs.css?v=1.2.3" />
+    <link rel="stylesheet" href="./assets/css/print.css?v=1.2.3" />
   </head>
 
   <body>
@@ -388,6 +426,18 @@
         >
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
         </symbol>
+        <symbol
+          id="ic-smartphone"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+          <line x1="12" y1="18" x2="12.01" y2="18" />
+        </symbol>
       </defs>
     </svg>
     <a href="#resume-main" class="skip-link no-print" data-i18n="skip.content"
@@ -395,10 +445,9 @@
     </a>
 
     <!-- Floating A4 Print Preview Bar (Strictly hidden in @media print) -->
-    <div
+    <section
       id="print-preview-bar"
       class="print-preview-bar no-print"
-      role="region"
       data-i18n-aria="preview.barAria"
       aria-label="A4 print preview controls"
       hidden
@@ -407,11 +456,23 @@
         <div class="print-preview-meta">
           <span class="print-preview-badge" data-i18n="preview.badge">A4 Print Preview</span>
           <span id="preview-page-count" class="print-preview-count" aria-live="polite"></span>
-          <div class="print-preview-lang" role="group" aria-label="Language">
-            <button type="button" class="preview-lang-btn" data-lang-btn="en" aria-selected="true">
+          <div class="print-preview-lang" role="tablist" aria-label="Language">
+            <button
+              type="button"
+              class="preview-lang-btn"
+              role="tab"
+              data-lang-btn="en"
+              aria-selected="true"
+            >
               EN
             </button>
-            <button type="button" class="preview-lang-btn" data-lang-btn="es" aria-selected="false">
+            <button
+              type="button"
+              class="preview-lang-btn"
+              role="tab"
+              data-lang-btn="es"
+              aria-selected="false"
+            >
               ES
             </button>
           </div>
@@ -461,7 +522,7 @@
           </button>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- Reopen / Desktop Collapsed Drawer Trigger Button -->
     <button
@@ -518,25 +579,71 @@
 
         <!-- TOP ZONE: Preferences (Language + View & Appearance) & Document Actions -->
         <div class="drawer-section">
-          <span class="drawer-label" data-i18n="drawer.langLabel">Language</span>
+          <span class="drawer-label" data-i18n="drawer.langLabel">Idioma</span>
           <div class="segmented-control" role="tablist" aria-label="Language">
             <button
               type="button"
               class="segmented-btn"
               role="tab"
-              data-lang-btn="en"
+              data-lang-btn="es"
               aria-selected="true"
             >
-              English
+              Español
             </button>
             <button
               type="button"
               class="segmented-btn"
               role="tab"
-              data-lang-btn="es"
+              data-lang-btn="en"
               aria-selected="false"
             >
-              Español
+              English
+            </button>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <span class="drawer-label" data-i18n="drawer.variantLabel">Perfil</span>
+          <div class="stack-chips" role="tablist" aria-label="Profile">
+            <button
+              type="button"
+              class="stack-chip"
+              role="tab"
+              data-variant-btn="all"
+              data-i18n="variant.all"
+              aria-selected="false"
+            >
+              Todo
+            </button>
+            <button
+              type="button"
+              class="stack-chip"
+              role="tab"
+              data-variant-btn="implantacion"
+              data-i18n="variant.implantacion"
+              aria-selected="true"
+            >
+              Analista / Implantación
+            </button>
+            <button
+              type="button"
+              class="stack-chip"
+              role="tab"
+              data-variant-btn="fullstack"
+              data-i18n="variant.fullstack"
+              aria-selected="false"
+            >
+              Desarrollador Full-Stack
+            </button>
+            <button
+              type="button"
+              class="stack-chip"
+              role="tab"
+              data-variant-btn="hosteleria"
+              data-i18n="variant.hosteleria"
+              aria-selected="false"
+            >
+              Restauración y Operaciones
             </button>
           </div>
         </div>
@@ -557,7 +664,7 @@
           <div class="drawer-accordion-body">
             <div class="drawer-subblock">
               <span class="drawer-sublabel" data-i18n="drawer.themeLabel">Theme</span>
-              <div class="segmented-control segmented-grid-2" role="group" aria-label="Theme">
+              <div class="segmented-control segmented-grid-2" aria-label="Theme">
                 <button
                   type="button"
                   class="segmented-btn"
@@ -599,7 +706,7 @@
 
             <div class="drawer-subblock">
               <span class="drawer-sublabel" data-i18n="drawer.densityLabel">View Density</span>
-              <div class="segmented-control" role="group" aria-label="View Density">
+              <div class="segmented-control" aria-label="View Density">
                 <button
                   type="button"
                   class="segmented-btn"
@@ -623,7 +730,7 @@
 
             <div class="drawer-subblock">
               <span class="drawer-sublabel" data-i18n="drawer.scaleLabel">Text Size</span>
-              <div class="segmented-control" role="group" aria-label="Text Size">
+              <div class="segmented-control" aria-label="Text Size">
                 <button
                   type="button"
                   class="segmented-btn"
@@ -659,7 +766,7 @@
 
             <div class="drawer-subblock">
               <span class="drawer-sublabel" data-i18n="drawer.adventureLabel">Journey Avatar</span>
-              <div class="segmented-control" role="group" aria-label="Journey Avatar">
+              <div class="segmented-control" aria-label="Journey Avatar">
                 <button
                   type="button"
                   class="segmented-btn"
@@ -726,6 +833,17 @@
               <span data-i18n="drawer.markdownBtn">Copy Markdown</span>
             </button>
           </div>
+          <button
+            id="btn-install-app"
+            type="button"
+            class="drawer-btn"
+            style="margin-top: 6px; width: 100%"
+            data-i18n-aria="drawer.installAppAria"
+            aria-label="Install resume as standalone web application"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-smartphone"></use></svg>
+            <span data-i18n="drawer.installAppBtn">Install App / PWA</span>
+          </button>
         </div>
 
         <!-- MIDDLE ZONE: Centered Responsive Slot (Sections + Stack on < 1360px; disappears when moved to right rail on >= 1360px) -->
@@ -837,12 +955,7 @@
                   Clear
                 </button>
               </div>
-              <div
-                id="drawer-stack-chips"
-                class="stack-chips"
-                role="group"
-                aria-label="Highlight Stack"
-              ></div>
+              <div id="drawer-stack-chips" class="stack-chips" aria-label="Highlight Stack"></div>
               <div class="rail-actions-row">
                 <button
                   id="btn-toggle-metrics"
@@ -946,7 +1059,7 @@
 
         <div class="drawer-footer">
           <span id="drawer-updated-label" data-i18n="drawer.updatedLabel">Updated Nov 2026</span>
-          <span id="drawer-version-label">v1.1.0</span>
+          <span id="drawer-version-label">v1.0.1</span>
         </div>
       </div>
     </aside>
@@ -968,7 +1081,10 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-menu"></use></svg>
             <span data-i18n="drawer.openBtn">Menu</span>
           </button>
-          <div class="mobile-mini-name">Daniel Barja Centeno</div>
+          <div class="mobile-mini-name">
+            Daniel Barja Centeno
+            <span id="mobile-profile-badge" class="mobile-profile-badge" hidden></span>
+          </div>
           <button
             id="mobile-search-btn"
             type="button"
@@ -985,12 +1101,12 @@
           <div class="header-left">
             <h1>Daniel Barja Centeno</h1>
             <div class="subtitle" data-i18n="header.subtitle">
-              Full-Stack Web Developer &amp; Application Analyst
+              Analista Funcional y Consultor de Implantación de Software
             </div>
             <div class="contact-info">
-              <span data-i18n="header.location">A Coruña, Galicia, Spain</span> &nbsp;|&nbsp;
+              <span data-i18n="header.location">A Coruña, Galicia, España</span> &nbsp;|&nbsp;
               <strong data-i18n="header.availability"
-                >Availability: Remote (National &amp; International)</strong
+                >Disponibilidad: Remoto (España e Internacional)</strong
               ><br />
               <a id="header-phone-link" href="tel:+34601732537">+34 601 732 537</a> &nbsp;|&nbsp;
               <a id="header-email-link" href="mailto:barjad@gmail.com">barjad@gmail.com</a>
@@ -1000,7 +1116,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 data-i18n="header.linkedinText"
-                >LinkedIn Profile</a
+                >Perfil de LinkedIn</a
               ><span data-github-home hidden
                 >&nbsp;|&nbsp;
                 <a
@@ -1012,8 +1128,8 @@
                 ></span
               ><br />
               <span class="endorsement-note" data-i18n="header.endorsement"
-                >2 Formal Recommendation Letters Available (Software Engineering &amp;
-                Management)</span
+                >2 Cartas Formales de Recomendación Disponibles (Desarrollo de Software y
+                Gestión)</span
               >
             </div>
           </div>
@@ -1051,7 +1167,6 @@
             </button>
           </div>
         </header>
-
         <!-- Sub-Header Reading Journey Shelf (Option 1: Reveals when header is compact) -->
         <div
           id="header-journey-shelf"
@@ -1068,19 +1183,14 @@
               data-active-section="profile"
             >
               <!-- Speech Bubble with micro-story quip (Active during sections 1 to 7) -->
-              <div
-                id="avatar-speech-bubble"
-                class="avatar-speech-bubble"
-                role="status"
-                aria-live="polite"
-              >
+              <output id="avatar-speech-bubble" class="avatar-speech-bubble" aria-live="polite">
                 <span
                   id="avatar-speech-text"
                   class="avatar-speech-text"
                   data-i18n="avatar.speechProfile"
-                  >Hi! Welcome to my engineering journey.</span
+                  >Hi! Welcome to my&#10;engineering journey.</span
                 >
-              </div>
+              </output>
 
               <!-- Cartel "Contact Me" at the End of the Journey (Clean text overlay sitting directly on SVG cartel) -->
               <button
@@ -1095,19 +1205,18 @@
               </button>
 
               <!-- Avatar SVG Graphic -->
-              <div
+              <button
                 id="avatar-graphic-container"
+                type="button"
                 class="avatar-graphic-container"
-                role="button"
-                tabindex="0"
                 data-i18n-aria="avatar.completeHint"
                 aria-label="Daniel Journey Avatar"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 80 96"
-                  width="32"
-                  height="38"
+                  width="44"
+                  height="52"
                   class="daniel-avatar-svg"
                   aria-hidden="true"
                 >
@@ -1120,322 +1229,24 @@
                   <!-- Ground Shadow on Progress Bar -->
                   <ellipse
                     cx="40"
-                    cy="91"
-                    rx="16"
-                    ry="3.5"
+                    cy="88"
+                    rx="18"
+                    ry="3.8"
                     fill="rgba(15, 23, 42, 0.22)"
                     class="avatar-ground-shadow"
                   />
 
-                  <!-- Legs & Shoes -->
-                  <g id="avatar-legs" class="avatar-legs">
-                    <!-- Left Leg -->
-                    <path
-                      d="M 33 73 L 33 87 L 27 87 C 25.5 87 25 89 27 90 L 37 90 C 38 90 38 88 37 87 L 37 73 Z"
-                      fill="#1e293b"
-                    />
-                    <!-- Right Leg -->
-                    <path
-                      d="M 43 73 L 43 87 L 39 87 C 37.5 87 37 89 39 90 L 49 90 C 50.5 90 51 88 49 87 L 47 73 Z"
-                      fill="#0f172a"
-                    />
-                  </g>
-
-                  <!-- Torso & Smart Casual Jacket -->
-                  <g id="avatar-torso" class="avatar-torso">
-                    <!-- Body Shape -->
-                    <path
-                      d="M 28 50 C 28 44, 52 44, 52 50 L 55 74 C 55 75.5, 25 75.5, 25 74 Z"
-                      fill="var(--ctx-accent, #2563eb)"
-                      class="avatar-blazer"
-                    />
-                    <!-- Inner Shirt / V-Neck -->
-                    <polygon points="36,46 40,56 44,46" fill="#f8fafc" />
-                    <!-- Subtle Jacket Lapels -->
-                    <path
-                      d="M 28 50 L 36 62 L 36 74"
-                      stroke="#1d4ed8"
-                      stroke-width="1.2"
-                      fill="none"
-                    />
-                    <path
-                      d="M 52 50 L 44 62 L 44 74"
-                      stroke="#1d4ed8"
-                      stroke-width="1.2"
-                      fill="none"
-                    />
-                  </g>
-
-                  <!-- Head, Hair, Glasses & Facial Features (Fiel a Daniel Barja Centeno) -->
-                  <g id="avatar-head" class="avatar-head">
-                    <!-- Neck -->
-                    <rect x="37" y="41" width="6" height="8" rx="2" fill="#fcd34d" />
-                    <!-- Face Contour -->
-                    <path
-                      d="M 29 23 C 29 13, 51 13, 51 23 C 51 35, 47 43, 40 43 C 33 43, 29 35, 29 23 Z"
-                      fill="#fde68a"
-                      stroke="#d97706"
-                      stroke-width="0.5"
-                    />
-                    <!-- Ears -->
-                    <circle cx="28.5" cy="27" r="3" fill="#fde68a" />
-                    <circle cx="51.5" cy="27" r="3" fill="#fde68a" />
-
-                    <!-- Daniel's Neat Dark Hair -->
-                    <path
-                      d="M 28 23 C 28 10, 37 7, 44 7 C 51 7, 53 12, 53 18 C 50 15, 46 14, 41 14 C 34 14, 30 18, 28 23 Z"
-                      fill="#1e293b"
-                    />
-                    <!-- Left Hair Sideburn -->
-                    <path d="M 28.5 22 L 28.5 28 L 30.5 25 Z" fill="#1e293b" />
-                    <!-- Right Hair Sideburn -->
-                    <path d="M 51.5 22 L 51.5 28 L 49.5 25 Z" fill="#1e293b" />
-
-                    <!-- Trimmed Dark Beard & Mustache -->
-                    <path d="M 33 34 Q 40 36 47 34 Q 48 42 40 43 Q 32 42 33 34 Z" fill="#1e293b" />
-                    <path d="M 35 32 Q 40 34 45 32 Q 40 33 35 32 Z" fill="#0f172a" />
-                    <!-- Warm Confident Smile -->
-                    <path
-                      d="M 37 36.5 Q 40 38.5 43 36.5"
-                      stroke="#ffffff"
-                      stroke-width="1.3"
-                      fill="none"
-                      stroke-linecap="round"
-                    />
-
-                    <!-- Eyebrows -->
-                    <path
-                      d="M 31.5 19 Q 35 18 38 19"
-                      stroke="#1e293b"
-                      stroke-width="1.4"
-                      fill="none"
-                      stroke-linecap="round"
-                    />
-                    <path
-                      d="M 42 19 Q 45 18 48.5 19"
-                      stroke="#1e293b"
-                      stroke-width="1.4"
-                      fill="none"
-                      stroke-linecap="round"
-                    />
-
-                    <!-- Glasses: Modern Rectangular Rounded Frames -->
-                    <rect
-                      x="31"
-                      y="21.5"
-                      width="8"
-                      height="6.5"
-                      rx="1.8"
-                      fill="rgba(255, 255, 255, 0.45)"
-                      stroke="#0f172a"
-                      stroke-width="1.5"
-                    />
-                    <rect
-                      x="41"
-                      y="21.5"
-                      width="8"
-                      height="6.5"
-                      rx="1.8"
-                      fill="rgba(255, 255, 255, 0.45)"
-                      stroke="#0f172a"
-                      stroke-width="1.5"
-                    />
-                    <line x1="39" y1="24.5" x2="41" y2="24.5" stroke="#0f172a" stroke-width="1.5" />
-
-                    <!-- Friendly Eyes -->
-                    <circle cx="35" cy="24.8" r="1.2" fill="#0f172a" />
-                    <circle cx="45" cy="24.8" r="1.2" fill="#0f172a" />
-                    <circle cx="35.4" cy="24.4" r="0.4" fill="#ffffff" />
-                    <circle cx="45.4" cy="24.4" r="0.4" fill="#ffffff" />
-                  </g>
-
-                  <!-- Left Arm (Forward motion) -->
-                  <g id="avatar-left-arm" class="avatar-left-arm">
-                    <path d="M 28 50 L 22 62 L 25 64 L 30 54 Z" fill="var(--ctx-accent, #2563eb)" />
-                    <circle cx="23" cy="64" r="2.8" fill="#fde68a" />
-                  </g>
-
-                  <!-- Right Arm (Carrying Section Prop) -->
-                  <g id="avatar-right-arm" class="avatar-right-arm">
-                    <path d="M 52 50 L 59 62 L 56 64 L 50 54 Z" fill="var(--ctx-accent, #2563eb)" />
-                    <circle cx="58" cy="64" r="2.8" fill="#fde68a" />
-                  </g>
-
-                  <!-- ======================================================================
-       MODULAR PROPS (Activated dynamically via CSS by [data-active-section])
-       ====================================================================== -->
-
-                  <!-- 1. Profile: Gourmet Coffee Cup (Ready for Action) -->
-                  <g id="prop-profile" class="avatar-prop prop-profile">
-                    <path d="M 57 56 L 57 67 C 57 69 66 69 66 67 L 66 56 Z" fill="#ef4444" />
-                    <path
-                      d="M 66 58 C 69 58 69 64 66 64"
-                      stroke="#ef4444"
-                      stroke-width="1.8"
-                      fill="none"
-                    />
-                    <!-- Steam Lines -->
-                    <path
-                      d="M 59 52 Q 61 48 59 45"
-                      stroke="#94a3b8"
-                      stroke-width="1.2"
-                      fill="none"
-                      stroke-linecap="round"
-                    />
-                    <path
-                      d="M 63 51 Q 65 47 63 44"
-                      stroke="#94a3b8"
-                      stroke-width="1.2"
-                      fill="none"
-                      stroke-linecap="round"
-                    />
-                  </g>
-
-                  <!-- 2. Highlights: Golden Star Trophy & KPI Chart -->
-                  <g id="prop-highlights" class="avatar-prop prop-highlights">
-                    <path d="M 56 54 L 68 54 L 66 63 C 65 66 59 66 58 63 Z" fill="#f59e0b" />
-                    <line x1="62" y1="64" x2="62" y2="71" stroke="#d97706" stroke-width="2.4" />
-                    <rect x="58" y="70" width="8" height="3" rx="1" fill="#b45309" />
-                    <!-- Floating Gold Star -->
-                    <polygon
-                      points="68,44 70,48 74,48 71,51 72,55 68,52 64,55 65,51 62,48 66,48"
-                      fill="#fbbf24"
-                    />
-                  </g>
-
-                  <!-- 3. Stack: Developer Laptop with Terminal Code Prompt -->
-                  <g id="prop-stack" class="avatar-prop prop-stack">
-                    <path
-                      d="M 52 56 L 70 56 L 68 69 L 50 69 Z"
-                      fill="#1e293b"
-                      stroke="#38bdf8"
-                      stroke-width="0.8"
-                    />
-                    <path d="M 48 69 L 72 69 L 70 72 L 46 72 Z" fill="#475569" />
-                    <!-- Code prompt </> inside screen -->
-                    <text
-                      x="54"
-                      y="65"
-                      font-size="6.5"
-                      font-family="ui-monospace, monospace"
-                      fill="#38bdf8"
-                      font-weight="bold"
-                    >
-                      &lt;/&gt;
-                    </text>
-                  </g>
-
-                  <!-- 4. Experience: Architecture Blueprint & Leadership Compass -->
-                  <g id="prop-experience" class="avatar-prop prop-experience">
-                    <!-- Rolled Blueprint -->
-                    <rect
-                      x="54"
-                      y="55"
-                      width="16"
-                      height="6"
-                      rx="2"
-                      fill="#0284c7"
-                      stroke="#38bdf8"
-                      stroke-width="0.8"
-                    />
-                    <!-- Compass Badge -->
-                    <circle
-                      cx="68"
-                      cy="66"
-                      r="7.5"
-                      fill="#0f172a"
-                      stroke="#38bdf8"
-                      stroke-width="1.4"
-                    />
-                    <polygon points="68,60 70,66 68,65 66,66" fill="#ef4444" />
-                    <polygon points="68,72 70,66 68,67 66,66" fill="#f8fafc" />
-                    <circle cx="68" cy="66" r="1.2" fill="#38bdf8" />
-                  </g>
-
-                  <!-- 5. Projects: Production Deployment Rocket -->
-                  <g id="prop-projects" class="avatar-prop prop-projects">
-                    <!-- Rocket Fuselage -->
-                    <path d="M 58 65 C 58 49 65 42 65 42 C 65 42 72 49 72 65 Z" fill="#ec4899" />
-                    <!-- Window Porthole -->
-                    <circle
-                      cx="65"
-                      cy="53"
-                      r="2.8"
-                      fill="#ffffff"
-                      stroke="#be185d"
-                      stroke-width="0.8"
-                    />
-                    <circle cx="65" cy="53" r="1.4" fill="#38bdf8" />
-                    <!-- Fins -->
-                    <path d="M 56 64 L 52 70 L 58 68 Z" fill="#be185d" />
-                    <path d="M 74 64 L 78 70 L 72 68 Z" fill="#be185d" />
-                    <!-- Thruster Fire -->
-                    <polygon points="62,65 65,73 68,65" fill="#f97316" />
-                  </g>
-
-                  <!-- 6. Education: Graduation Cap & Academic Scroll -->
-                  <g id="prop-education" class="avatar-prop prop-education">
-                    <!-- Graduation Cap on Head -->
-                    <polygon points="40,2 24,9 40,16 56,9" fill="#1e1b4b" />
-                    <path d="M 28 12 L 28 19 C 28 23 52 23 52 19 L 52 12" fill="#312e81" />
-                    <!-- Gold Tassel -->
-                    <line x1="40" y1="9" x2="22" y2="17" stroke="#fbbf24" stroke-width="1.5" />
-                    <circle cx="22" cy="17" r="1.5" fill="#fbbf24" />
-                  </g>
-
-                  <!-- 7. Languages: Global Sphere with Bilingual Badges (EN / ES) -->
-                  <g id="prop-languages" class="avatar-prop prop-languages">
-                    <!-- Globe -->
-                    <circle
-                      cx="63"
-                      cy="61"
-                      r="9"
-                      fill="#10b981"
-                      stroke="#059669"
-                      stroke-width="1.2"
-                    />
-                    <path
-                      d="M 55 61 C 59 56 67 56 71 61"
-                      fill="none"
-                      stroke="#ffffff"
-                      stroke-width="0.9"
-                    />
-                    <path
-                      d="M 58 54 C 61 60 61 66 58 68"
-                      fill="none"
-                      stroke="#ffffff"
-                      stroke-width="0.9"
-                    />
-                    <path
-                      d="M 68 54 C 65 60 65 66 68 68"
-                      fill="none"
-                      stroke="#ffffff"
-                      stroke-width="0.9"
-                    />
-                    <!-- Bilingual Badges -->
-                    <rect x="52" y="44" width="10" height="6.5" rx="1.5" fill="#2563eb" />
-                    <text
-                      x="54"
-                      y="49.2"
-                      font-size="4.2"
-                      font-family="system-ui, sans-serif"
-                      fill="#ffffff"
-                      font-weight="bold"
-                    >
-                      EN
-                    </text>
-                    <rect x="64" y="44" width="10" height="6.5" rx="1.5" fill="#dc2626" />
-                    <text
-                      x="66"
-                      y="49.2"
-                      font-size="4.2"
-                      font-family="system-ui, sans-serif"
-                      fill="#ffffff"
-                      font-weight="bold"
-                    >
-                      ES
-                    </text>
-                  </g>
+                  <!-- 3D Apple Memoji Character Layer (Daniel Barja Centeno) -->
+                  <image
+                    id="avatar-memoji-img"
+                    class="daniel-avatar-memoji"
+                    href="./assets/img/avatar/avatar_profile.webp"
+                    x="0"
+                    y="6"
+                    width="80"
+                    height="80"
+                    preserveAspectRatio="xMidYMid meet"
+                  />
 
                   <!-- 8. Complete: Celebratory Golden Star, Integrated Vector Cartel & Confetti Burst -->
                   <g id="prop-complete" class="avatar-prop prop-complete">
@@ -1451,10 +1262,10 @@
                     <circle cx="12" cy="52" r="2.2" fill="#f59e0b" />
 
                     <!-- Integrated Cartel (Sign) Vector Artwork -->
-                    <!-- 1. Angled Wooden Pole connecting Daniel's left hand (23, 64) to placard bracket (-16, 40) -->
+                    <!-- 1. Angled Wooden Pole connecting Daniel to placard bracket (-16, 40) -->
                     <line
-                      x1="23"
-                      y1="64"
+                      x1="20"
+                      y1="56"
                       x2="-16"
                       y2="40"
                       stroke="#78350f"
@@ -1462,8 +1273,8 @@
                       stroke-linecap="round"
                     />
                     <line
-                      x1="22.5"
-                      y1="63.2"
+                      x1="19.5"
+                      y1="55.2"
                       x2="-15.5"
                       y2="39.2"
                       stroke="#b45309"
@@ -1473,8 +1284,8 @@
 
                     <!-- 2. Daniel's hand gripping the wooden pole -->
                     <circle
-                      cx="23"
-                      cy="64"
+                      cx="20"
+                      cy="56"
                       r="3.2"
                       fill="#fde68a"
                       stroke="#d97706"
@@ -1533,7 +1344,7 @@
                     <circle cx="-25" cy="47" r="1.5" fill="#5c330a" />
                   </g>
                 </svg>
-              </div>
+              </button>
             </div>
           </div>
         </div>
@@ -1559,783 +1370,593 @@
             </button>
           </div>
 
-          <!-- Section 1: Executive Profile -->
-          <section id="profile" class="section-shell">
-            <div class="section-shell-header">
-              <h2 data-i18n="sec.profile">Executive Profile</h2>
-              <div class="section-shell-actions no-print">
-                <button
-                  type="button"
-                  class="section-action-btn section-collapse-btn"
-                  aria-expanded="true"
-                  data-i18n-aria="shell.toggleAria"
-                  aria-label="Toggle section visibility"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#ic-chevron-down"></use>
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div class="section-shell-body">
-              <p data-i18n-rich="profile.p1">
-                Results-driven <strong>Full-Stack Web Developer and Application Analyst</strong>
-                holding a
-                <strong
-                  >Higher Technician degree in Computer Applications Development (GPA: 8.0 /
-                  10)</strong
-                >
-                with university coursework in
-                <strong>Technical Engineering in Management Informatics</strong> (University of A
-                Coruña). Proven track record architecting, developing, and deploying end-to-end web
-                and desktop applications (<strong
-                  >Modern Angular, TypeScript, JavaScript, Node.js, PHP, .NET, C++, SQL</strong
-                >) alongside relational database schemas, operational business intelligence models,
-                and automated statistical reporting engines.
-              </p>
-              <p data-i18n-rich="profile.p2">
-                Uniquely combines hands-on software engineering and application analysis with
-                <strong>15+ years of high-stakes operational leadership</strong> in 24/7/365
-                environments—leading <strong>65+ person teams</strong>, serving in a
-                <strong
-                  >national WFM (Workforce Management) scheduling software working group in
-                  Madrid</strong
-                >, and engineering multi-restaurant digital scheduling, payroll, and Product Mix
-                (PM) analytics systems adopted across an entire franchise organization. Recognized
-                for rapid SLA incident resolution within hours, translating complex business rules
-                into reliable software, and mentoring both technical users and operational managers.
-              </p>
-            </div>
-          </section>
-
-          <!-- Section 2: Key Highlights -->
-          <section id="highlights" class="section-shell">
-            <div class="section-shell-header">
-              <h2 data-i18n="sec.highlights">Key Technical &amp; Leadership Highlights</h2>
-              <div class="section-shell-actions no-print">
-                <button
-                  type="button"
-                  class="section-action-btn section-collapse-btn"
-                  aria-expanded="true"
-                  data-i18n-aria="shell.toggleAria"
-                  aria-label="Toggle section visibility"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#ic-chevron-down"></use>
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div class="section-shell-body">
-              <div class="highlights-box">
-                <ul>
-                  <li data-i18n-rich="hl.1">
-                    <strong>End-to-End Production Software (2018 – Present):</strong> Sole architect
-                    and developer of <strong>Talkk's</strong> Debate Tournament Management &amp;
-                    Competency Analytics suite (Desktop &amp; Web), endorsed by a formal
-                    recommendation letter highlighting proactive technology advisory, live event
-                    support, and critical hotfix delivery within hours.
-                  </li>
-                  <li data-i18n-rich="hl.2">
-                    <strong
-                      >Enterprise-Wide Digital Transformation &amp; National Software
-                      Design:</strong
-                    >
-                    Engineered a standardized file, shift-planning, payroll, and Product Mix (PM)
-                    analytics architecture adopted across
-                    <strong>100% of the organization's restaurants</strong>, and selected for the
-                    national <strong>WFM (Workforce Management)</strong> scheduling web application
-                    working group in Madrid.
-                  </li>
-                  <li data-i18n-rich="hl.3">
-                    <strong>Academic &amp; Technical Excellence:</strong> Graduated with an
-                    <strong>8.0 / 10 GPA</strong> in Computer Applications Development and achieved
-                    <strong>100% final exam scores</strong> across all specialized certifications in
-                    Modern Angular, Node.js, PHP, SQL, and jQuery.
-                  </li>
-                  <li data-i18n-rich="hl.4">
-                    <strong>Mission-Critical Leadership &amp; Verified Metrics:</strong> Directed
-                    Galicia's #1 highest-revenue 24/7/365 restaurant (<strong>~65+ staff</strong>),
-                    driving <strong>+11.4% YoY sales growth (+€229k)</strong>,
-                    <strong>+7.3% average ticket growth</strong>, and
-                    <strong>+3.8% customer traffic (+10,000 guests)</strong> in 2017; ranked
-                    <strong>#1 in Spain out of 488 restaurants</strong> in Mystery Shopper
-                    evaluations (26-second counter service time) and scored
-                    <strong>99.2%–100%</strong> in external quality and safety audits.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          <!-- Section 3: Technical Stack -->
-          <section id="stack" class="section-shell">
-            <div class="section-shell-header">
-              <h2 data-i18n="sec.stack">Technical Stack &amp; Core Competencies</h2>
-              <div class="section-shell-actions no-print">
-                <span class="section-match-badge" hidden></span>
-                <button
-                  type="button"
-                  class="section-action-btn section-collapse-btn"
-                  aria-expanded="true"
-                  data-i18n-aria="shell.toggleAria"
-                  aria-label="Toggle section visibility"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#ic-chevron-down"></use>
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div class="section-shell-body">
-              <table class="stack-table">
-                <tr data-tags="angular typescript javascript">
-                  <td class="stack-domain" data-i18n="stack.domFrontend">Frontend Development</td>
-                  <td>
-                    <span
-                      class="badge"
-                      data-stack-target="angular"
-                      role="button"
-                      tabindex="0"
-                      title="Filter by Angular"
-                      >Angular (Modern / Signals / TypeScript)</span
-                    >
-                    <span
-                      class="badge"
-                      data-stack-target="javascript"
-                      role="button"
-                      tabindex="0"
-                      title="Filter by JavaScript"
-                      >JavaScript (ES6+)</span
-                    >
-                    <span class="badge">jQuery</span>
-                    <span class="badge">HTML5</span>
-                    <span class="badge">CSS3</span>
-                    <span class="badge-plain" data-i18n="stack.plainFrontend"
-                      >Responsive UI/UX Design</span
-                    >
-                  </td>
-                </tr>
-                <tr data-tags="node php">
-                  <td class="stack-domain" data-i18n="stack.domBackend">Backend &amp; Languages</td>
-                  <td>
-                    <span
-                      class="badge"
-                      data-stack-target="node"
-                      role="button"
-                      tabindex="0"
-                      title="Filter by Node.js"
-                      >Node.js</span
-                    >
-                    <span
-                      class="badge"
-                      data-stack-target="php"
-                      role="button"
-                      tabindex="0"
-                      title="Filter by PHP"
-                      >PHP (OOP)</span
-                    >
-                    <span class="badge">.NET</span>
-                    <span class="badge">Visual Basic</span>
-                    <span class="badge">C++</span>
-                  </td>
-                </tr>
-                <tr data-tags="sql">
-                  <td class="stack-domain" data-i18n="stack.domData">
-                    Databases &amp; BI Analytics
-                  </td>
-                  <td>
-                    <span
-                      class="badge"
-                      data-stack-target="sql"
-                      role="button"
-                      tabindex="0"
-                      title="Filter by SQL"
-                      >SQL</span
-                    >
-                    <span
-                      class="badge"
-                      data-stack-target="sql"
-                      role="button"
-                      tabindex="0"
-                      title="Filter by MySQL"
-                      >MySQL</span
-                    >
-                    <span class="badge">Microsoft Access</span>
-                    <span class="badge">MongoDB</span>
-                    <span class="badge-plain" data-i18n="stack.plainData"
-                      >Relational Schema Design &middot; Product Mix (PM) &amp; Statistical
-                      Reporting</span
-                    >
-                  </td>
-                </tr>
-                <tr data-tags="git angular typescript node php sql">
-                  <td class="stack-domain" data-i18n="stack.domTools">
-                    Version Control &amp; Tools
-                  </td>
-                  <td>
-                    <span
-                      class="badge"
-                      data-stack-target="git"
-                      role="button"
-                      tabindex="0"
-                      title="Filter by Git"
-                      >Git</span
-                    >
-                    <span
-                      class="badge"
-                      data-stack-target="git"
-                      role="button"
-                      tabindex="0"
-                      title="Filter by GitHub"
-                      >GitHub</span
-                    >
-                    <span class="badge">Microsoft Office (Advanced)</span>
-                    <span class="badge">Adobe Photoshop</span>
-                    <span class="badge">Adobe Illustrator</span>
-                    <span class="badge-plain" data-i18n="stack.plainTools"
-                      >Video Production &amp; Editing</span
-                    >
-                  </td>
-                </tr>
-                <tr data-tags="angular typescript node php sql leadership">
-                  <td class="stack-domain" data-i18n="stack.domAnalysis">Application Analysis</td>
-                  <td>
-                    <span class="badge-plain" data-i18n="stack.plainAnalysis"
-                      >Full SDLC &middot; Requirements Gathering &middot; Functional Specification
-                      &amp; UAT &middot; Process Digitization &middot; Live On-Site Support &middot;
-                      Rapid SLA Hotfixes</span
-                    >
-                  </td>
-                </tr>
-                <tr data-tags="leadership">
-                  <td class="stack-domain" data-i18n="stack.domLeadership">
-                    Leadership &amp; Operations
-                  </td>
-                  <td>
-                    <span class="badge-plain" data-i18n="stack.plainLeadership"
-                      >Team Leadership (65+ Staff) &middot; Management Training &amp; Onboarding
-                      &middot; P&amp;L &amp; Labor Optimization &middot; HACCP (APPCC) Regulatory
-                      Compliance</span
-                    >
-                  </td>
-                </tr>
-              </table>
-            </div>
-          </section>
-
-          <!-- Section 4: Professional Experience -->
-          <section id="experience" class="section-shell">
-            <div class="section-shell-header">
-              <h2 data-i18n="sec.experience">Professional Experience</h2>
-              <div class="section-shell-actions no-print">
-                <span class="section-match-badge" hidden></span>
-                <button
-                  type="button"
-                  class="section-action-btn section-collapse-btn"
-                  aria-expanded="true"
-                  data-i18n-aria="shell.toggleAria"
-                  aria-label="Toggle section visibility"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#ic-chevron-down"></use>
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div class="section-shell-body">
-              <div
-                class="experience-item"
-                data-tags="angular typescript javascript node php sql git"
-              >
-                <div class="item-header">
-                  <h3 data-i18n="exp.talkk.role">
-                    Full-Stack Web &amp; Desktop Application Developer / Application Analyst
-                  </h3>
-                  <span class="date-right" data-i18n="exp.talkk.date">2018 – Present</span>
-                </div>
-                <div class="company-name" data-i18n="exp.talkk.company">
-                  Talkk (School of Debate &amp; Oratory) — A Coruña, Spain
-                </div>
-                <ul>
-                  <li data-i18n-rich="exp.talkk.b1">
-                    <strong>Full-Lifecycle Software Engineering:</strong> Spearheaded requirements
-                    gathering, technology stack selection, UI/UX design improvements, coding, and
-                    production rollout of custom desktop and web applications tailored to
-                    organizational workflows.
-                  </li>
-                  <li data-i18n-rich="exp.talkk.b2">
-                    <strong>Tournament Management &amp; Competency Analytics Suite:</strong>
-                    Architected and deployed Talkk's core public debate tournament application,
-                    integrating persistent relational data storage, real-time match tracking, and
-                    automated statistical reporting engines to produce comprehensive participant
-                    competency evaluations.
-                  </li>
-                  <li data-i18n-rich="exp.talkk.b3">
-                    <strong>User Training &amp; Mission-Critical Live Event Support:</strong>
-                    Trained non-technical staff on software operation, accompanied teams on-site
-                    during annual live tournaments to ensure uninterrupted execution, and delivered
-                    critical hotfixes and feature enhancements within hours of last-minute
-                    operational requests.
-                  </li>
-                </ul>
-                <blockquote>
-                  <span data-i18n="exp.talkk.quote"
-                    >"He has created, designed, developed, and implemented different computer
-                    applications for our company, both desktop and web... always demonstrating
-                    proactivity, recommending the technologies best suited to our circumstances, and
-                    responding to last-minute needs within just a few hours."</span
+          <div id="cv-sections-root">
+            <section id="profile" class="section-shell">
+              <div class="section-shell-header">
+                <h2 data-i18n="sec.profile">Resumen Profesional</h2>
+                <div class="section-shell-actions no-print">
+                  <button
+                    type="button"
+                    class="section-action-btn section-collapse-btn"
+                    aria-expanded="true"
+                    data-i18n-aria="shell.toggleAria"
+                    aria-label="Toggle section visibility"
                   >
-                  <cite data-i18n="exp.talkk.cite">— Alba Formoso, Director at TALKK</cite>
-                </blockquote>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#ic-chevron-down"></use>
+                    </svg>
+                  </button>
+                </div>
               </div>
-
-              <div class="experience-item" data-tags="leadership">
-                <div class="item-header">
-                  <h3 data-i18n="exp.mcdSantiago.role">Restaurant Manager &amp; Operations Lead</h3>
-                  <span class="date-right" data-i18n="exp.mcdSantiago.date"
-                    >Oct 2021 – Present</span
+              <div class="section-shell-body">
+                <p data-compact="true">
+                  Desde 2018 desarrollo y mantengo, como único desarrollador, la aplicación con la
+                  que se gestionan dos torneos de los programas de éxito escolar de la
+                  <strong>Fundación Barrié</strong>, organizados con
+                  <strong>TALKK, Escuela de Oratoria y Debate</strong>: el
+                  <strong>Torneo de Debate Académico de Galicia (9 ediciones)</strong> y el
+                  <strong>Torneo Escolar de Oratoria (6 ediciones)</strong>, con
+                  <strong>~500 participantes por edición (~1.000/año)</strong> y entre 10 y 15
+                  miembros de jurado.
+                </p>
+                <p data-compact="true">
+                  Antes pasé 13 años en McDonald's hasta dirigir el restaurante con más ventas de
+                  Galicia; allí diseñé las herramientas de cuadrantes, nóminas y cierres diarios
+                  adoptadas por toda la organización y formé parte del
+                  <strong
+                    >grupo de trabajo nacional que definió los flujos de la aplicación web WFM de
+                    planificación de turnos en Madrid</strong
+                  >. Conozco el software desde los dos lados: lo construyo y sé cómo lo necesita
+                  quien lo usa en directo.
+                </p>
+              </div>
+            </section>
+            <section id="highlights" class="section-shell">
+              <div class="section-shell-header">
+                <h2 data-i18n="sec.highlights">Logros Clave</h2>
+                <div class="section-shell-actions no-print">
+                  <button
+                    type="button"
+                    class="section-action-btn section-collapse-btn"
+                    aria-expanded="true"
+                    data-i18n-aria="shell.toggleAria"
+                    aria-label="Toggle section visibility"
                   >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#ic-chevron-down"></use>
+                    </svg>
+                  </button>
                 </div>
-                <div class="company-name" data-i18n="exp.mcdSantiago.company">
-                  McDonald's — Santiago de Compostela, Spain
-                </div>
-                <ul>
-                  <li data-i18n-rich="exp.mcdSantiago.b1">
-                    <strong>High-Pressure Operations &amp; Incident Management:</strong> Directing
-                    daily operations and multidisciplinary teams in a high-throughput environment,
-                    applying structured troubleshooting, bottleneck elimination, and rapid
-                    decision-making under peak demand.
-                  </li>
-                  <li data-i18n-rich="exp.mcdSantiago.b2">
-                    <strong>Data-Driven KPI &amp; Quality Control:</strong> Overseeing P&amp;L
-                    performance, inventory and invoice analytics, labor optimization, and strict
-                    compliance with external food safety and operational quality audits.
-                  </li>
-                </ul>
               </div>
-
-              <div class="experience-item" data-tags="leadership">
-                <div class="item-header">
-                  <h3 data-i18n="exp.advisor.role">Operational &amp; Business Process Advisor</h3>
-                  <span class="date-right" data-i18n="exp.advisor.date">Nov 2017 – Jul 2018</span>
-                </div>
-                <div class="company-name" data-i18n="exp.advisor.company">
-                  Ágora SL (Dec 2017 – Jul 2018) &amp; Il Mercato Pizzería (Nov 2017 – Jul 2018) — A
-                  Coruña, Spain
-                </div>
-                <ul>
-                  <li data-i18n-rich="exp.advisor.b1">
-                    <strong>Process Digitization &amp; Financial Analytics:</strong> Collaborated on
-                    annual business planning, audited operational workflows, and implemented
-                    systematic invoice verification, procedure compliance tracking, and stock
-                    control models.
-                  </li>
-                </ul>
-              </div>
-
-              <div class="experience-item" data-tags="support">
-                <div class="item-header">
-                  <h3 data-i18n="exp.desktop.role">IT Support Technician</h3>
-                  <span class="date-right" data-i18n="exp.desktop.date">Jun 2005 – May 2006</span>
-                </div>
-                <div class="company-name" data-i18n="exp.desktop.company">
-                  Desktop Servicios Informáticos — A Coruña, Spain
-                </div>
-                <ul>
-                  <li data-i18n-rich="exp.desktop.b1">
-                    <strong>Systems Configuration &amp; Troubleshooting:</strong> Diagnosed and
-                    resolved hardware, software, and local area network incidents, performing custom
-                    PC assembly, OS/application installations, and direct end-user technical
-                    support.
-                  </li>
-                </ul>
-              </div>
-
-              <div class="experience-item" data-tags="leadership">
-                <div class="item-header">
-                  <h3 data-i18n="exp.najoka.role">
-                    Restaurant General Manager &amp; Systems Supervisor
-                  </h3>
-                  <span class="date-right" data-i18n="exp.najoka.date">Aug 2004 – Aug 2017</span>
-                </div>
-                <div class="company-name" data-i18n="exp.najoka.company">
-                  McDonald's (Najoka, S.L.) — A Coruña &amp; Perillo-Oleiros, Spain
-                </div>
-
-                <div class="sub-category">
-                  <div class="sub-category-title" data-i18n="exp.najoka.sub1Title">
-                    Systems Architecture, Data Analytics &amp; Digital Transformation
-                  </div>
+              <div class="section-shell-body">
+                <div class="highlights-box">
                   <ul>
-                    <li data-i18n-rich="exp.najoka.s1b1">
-                      <strong>Organization-Wide File &amp; Workforce System:</strong> Designed and
-                      deployed a standardized file and scheduling architecture adopted across
-                      <strong>all member restaurants</strong> in the organization, automating crew
-                      and management rosters, complementary hours, holiday tracking, payroll inputs,
-                      daily closing reports (labor and Product Mix / PM), birthday event
-                      inventories/documentation, and stock/order/promotion yield analysis.
+                    <li data-tags="angular typescript node php sql" data-compact="true">
+                      <strong>Software en Producción y Soporte en Vivo (2018 – Actualidad):</strong>
+                      Único desarrollador de la suite de torneos y analítica de
+                      <strong>TALKK y Fundación Barrié</strong> (9 ediciones de Debate + 6 de
+                      Oratoria, ~1.000 participantes/año), avalado mediante carta de recomendación
+                      por su asesoría tecnológica y hotfixes en pocas horas.
                     </li>
-                    <li data-i18n-rich="exp.najoka.s1b2">
-                      <strong>National WFM (Workforce Management) Scheduling Working Group:</strong>
-                      Selected to participate in a national working group in Madrid tasked with
-                      defining functional workflows and preparing the nationwide rollout of the WFM
-                      scheduling web application.
+                    <li data-tags="sql leadership" data-compact="true">
+                      <strong>Análisis Funcional WFM y Despliegue Multi-Restaurante:</strong>
+                      Miembro del
+                      <strong>grupo de trabajo nacional de la aplicación web WFM en Madrid</strong>
+                      y creador del sistema estándar de cuadrantes, nóminas y Product Mix (PM)
+                      adoptado por todos los restaurantes de la organización.
                     </li>
-                    <li data-i18n-rich="exp.najoka.s1b3">
-                      <strong>Digital Performance &amp; Incentive Frameworks:</strong> Implemented
-                      tablet-based management performance reviews using weighted scoring models
-                      alongside a weekly KPI tracking and employee incentive points program.
+                    <li data-tags="angular typescript node php sql" data-compact="true">
+                      <strong>Rigor Técnico y Académico:</strong> Nota media de 8,0 / 10 en
+                      Desarrollo de Aplicaciones Informáticas (DAI) y
+                      <strong>100% en exámenes finales</strong> en certificaciones de Angular,
+                      Node.js, PHP, SQL y jQuery.
                     </li>
-                    <li data-i18n-rich="exp.najoka.s1b4">
-                      <strong>Compliance &amp; Preventive Maintenance:</strong> Managed strict
-                      regulatory traceability under HACCP (<strong>APPCC</strong>) protocols and
-                      directed a dedicated restaurant preventive maintenance program.
+                    <li data-tags="leadership operations" data-compact="false">
+                      <strong>Liderazgo Operativo y Métricas Verificadas:</strong> Dirección del
+                      restaurante 24/7/365 líder en ventas de Galicia (~65+ personas, +11,4% ventas
+                      / +229.000 €), n.º 1 de España entre 488 restaurantes en Mystery Shopper (26
+                      s) y 94,8%–100% en auditorías externas.
                     </li>
                   </ul>
                 </div>
-
-                <div class="sub-category">
-                  <div class="sub-category-title" data-i18n="exp.najoka.sub2Title">
-                    24/7/365 Leadership &amp; Provincial Management Training Hub
-                  </div>
-                  <ul>
-                    <li data-i18n-rich="exp.najoka.s2b1">
-                      Began part-time while completing Computer Science studies and earned
-                      continuous promotions across every operational tier—serving
-                      <strong>2 years as Certified Trainer</strong>,
-                      <strong>4 years as Shift Manager</strong>, and appointed
-                      <strong>General Manager in July 2013</strong>—leading Galicia's
-                      highest-selling 24/7/365 counter and Drive-Thru restaurant (<strong
-                        >~65+ staff</strong
-                      >: ~20 managers, ~45 crew).
-                    </li>
-                    <li data-i18n-rich="exp.najoka.s2b2">
-                      Designated as the
-                      <strong
-                        >primary training restaurant for new assistant and general managers</strong
-                      >
-                      across the organization, driving high internal promotion mobility across the
-                      province (exporting trained management and crew teams to sister restaurants,
-                      with internal training promotion rates reaching
-                      <strong>47% management / 72% crew</strong> in 2017 and
-                      <strong>100% management / 110% crew</strong> in Perillo).
-                    </li>
-                  </ul>
-                </div>
-
-                <div class="sub-category">
-                  <div class="sub-category-title" data-i18n="exp.najoka.sub3Title">
-                    Local Brand Marketing &amp; Multimedia Production
-                  </div>
-                  <ul>
-                    <li data-i18n="exp.najoka.sub3Bullet">
-                      Designed corporate logos for the organization and individual restaurants,
-                      large-format outdoor billboards (Alfonso Molina), bus wraps, mupis, flyers,
-                      event posters, promotional banners, and promotional video production for the
-                      Riazor concerts, while supervising local family and seasonal events.
-                    </li>
-                  </ul>
-                </div>
-
-                <div class="sub-category">
-                  <div class="sub-category-title" data-i18n="exp.najoka.sub4Title">
-                    Verified Quantitative Business, Audit &amp; Quality Results
-                  </div>
-                  <ul>
-                    <li data-i18n-rich="exp.najoka.s4b1">
-                      <strong>National Rankings:</strong> Ranked
-                      <strong>#1 in Spain (out of 488 restaurants)</strong> in the national Mystery
-                      Shopper counter program (achieving a
-                      <strong>26-second counter service time</strong> and holding
-                      <strong>#1 in Spain for 9 consecutive months</strong> in Perillo),
-                      <strong>8th Best General Manager in the Northern Zone (2016)</strong>, and
-                      national semifinalist in <strong>All Stars Managers (2012)</strong>.
-                    </li>
-                    <li data-i18n-rich="exp.najoka.s4b2">
-                      <strong>Sustained Financial &amp; Traffic Growth:</strong> Outperformed the
-                      organization's average ticket growth every single year as General Manager;
-                      delivered <strong>+11.4% YoY sales growth (+€229,000)</strong>,
-                      <strong>+7.3% average ticket growth (+€0.57)</strong>, and
-                      <strong>+3.8% customer traffic growth (+10,000 guests)</strong> in 2017
-                      (following <strong>+1.8% sales / +€47,000</strong> and
-                      <strong>+2.6% average ticket</strong> in 2016), maintaining uninterrupted
-                      annual growth through severe economic downturns and new competitor openings,
-                      while optimizing P&amp;L efficiency (<strong
-                        >38% PAC, 24.59% Labor, 25.92% F&amp;P</strong
-                      >
-                      in 2016).
-                    </li>
-                    <li data-i18n-rich="exp.najoka.s4b3">
-                      <strong>External Quality &amp; Safety Audits:</strong> Achieved
-                      <strong>99.2%</strong> (2016-1) and <strong>94.8%</strong> (2016-2) in
-                      Eurofins A++ audits; <strong>100%</strong> (2017-03) and
-                      <strong>95%</strong> (2017-05) in CEV unannounced audits; and
-                      <strong>96.8%</strong> (2016) and <strong>96.4%</strong> (2017) in BSV planned
-                      evaluations—scoring
-                      <strong>100/100 in Service, People, and Food Safety</strong>.
-                    </li>
-                  </ul>
-                </div>
-
-                <blockquote>
-                  <span data-i18n="exp.najoka.quote"
-                    >"From the initial date he performed in all restaurant functions, from crew
-                    member up to reaching the category of General Manager... always showing great
-                    capacity for teamwork, excellent disposition toward new challenges and
-                    opportunities, adaptability to new tasks and responsibilities, good rapport with
-                    the public and colleagues, and trustworthy conduct."</span
-                  >
-                  <cite data-i18n="exp.najoka.cite"
-                    >— Miguel A. Expósito V., Coordinator at Najoka, S.L.</cite
-                  >
-                </blockquote>
               </div>
-            </div>
-          </section>
-
-          <!-- Section 5: Featured Projects -->
-          <section id="projects" class="section-shell">
-            <div class="section-shell-header">
-              <h2 data-i18n="sec.projects">Featured Software, Data &amp; Digital Projects</h2>
-              <div class="section-shell-actions no-print">
-                <span class="section-match-badge" hidden></span>
-                <button
-                  type="button"
-                  class="section-action-btn section-collapse-btn"
-                  aria-expanded="true"
-                  data-i18n-aria="shell.toggleAria"
-                  aria-label="Toggle section visibility"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#ic-chevron-down"></use>
-                  </svg>
-                </button>
+            </section>
+            <section id="experience" class="section-shell">
+              <div class="section-shell-header">
+                <h2 data-i18n="sec.experience">Experiencia Profesional</h2>
+                <div class="section-shell-actions no-print">
+                  <span class="section-match-badge" hidden></span>
+                  <button
+                    type="button"
+                    class="section-action-btn section-collapse-btn"
+                    aria-expanded="true"
+                    data-i18n-aria="shell.toggleAria"
+                    aria-label="Toggle section visibility"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#ic-chevron-down"></use>
+                    </svg>
+                  </button>
+                </div>
               </div>
-            </div>
-            <div class="section-shell-body">
-              <ul class="project-list">
-                <li
+              <div class="section-shell-body">
+                <div
+                  class="experience-item"
                   data-tags="angular typescript javascript node php sql git"
-                  data-i18n-rich="proj.1"
+                  data-compact="true"
                 >
-                  <strong
-                    >Debate Tournament &amp; Competency Analytics Suite (Desktop &amp; Web):</strong
-                  >
-                  End-to-end software platform engineered for Talkk to manage live public debate
-                  tournaments, persist match and judge records in a relational database, and compute
-                  multi-variable statistical competency reports.
-                </li>
-                <li data-tags="sql leadership" data-i18n-rich="proj.2">
-                  <strong
-                    >Enterprise Multi-Restaurant Workforce &amp; Product Mix (PM) System:</strong
-                  >
-                  Standardized scheduling, complementary hours, holiday/payroll preparation, daily
-                  closing (labor/PM), and stock/yield tracking architecture adopted across all
-                  restaurants in the franchise organization.
-                </li>
-                <li data-tags="leadership" data-i18n-rich="proj.3">
-                  <strong
-                    >National WFM (Workforce Management) Web App — Specification &amp; UAT:</strong
-                  >
-                  Cross-functional requirements analysis and workflow validation in Madrid
-                  supporting the nationwide rollout of the WFM shift-scheduling web application.
-                </li>
-                <li data-tags="leadership" data-i18n-rich="proj.4">
-                  <strong>Tablet-Based Weighted Management Evaluation Framework:</strong> Digital
-                  performance review system built to standardize leadership assessments via weighted
-                  scoring criteria, weekly KPI tracking, and semiannual follow-ups.
-                </li>
-                <li data-tags="leadership" data-i18n-rich="proj.5">
-                  <strong
-                    >Brand Identity, Large-Format Print &amp; Video Portfolio (Photoshop,
-                    Illustrator &amp; Video):</strong
-                  >
-                  Created franchise and restaurant logos, Alfonso Molina billboards, bus graphics,
-                  mupis, event posters, and Riazor concert promotional videos.
-                </li>
-              </ul>
-            </div>
-          </section>
-
-          <!-- Section 6: Education & Certifications -->
-          <section id="education" class="section-shell">
-            <div class="section-shell-header">
-              <h2 data-i18n="sec.education">Education &amp; Technical Certifications</h2>
-              <div class="section-shell-actions no-print">
-                <span class="section-match-badge" hidden></span>
-                <button
-                  type="button"
-                  class="section-action-btn section-collapse-btn"
-                  aria-expanded="true"
-                  data-i18n-aria="shell.toggleAria"
-                  aria-label="Toggle section visibility"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#ic-chevron-down"></use>
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div class="section-shell-body">
-              <ul class="edu-list">
-                <li data-i18n-rich="edu.1">
-                  <strong
-                    >Higher Technician in Computer Applications Development (Ciclo Superior en
-                    Desarrollo de Aplicaciones Informáticas)</strong
-                  >
-                  — <em>Centro de Estudios Superiores Caixa Galicia (2005)</em> &middot;
-                  <strong>GPA: 8.0 / 10</strong>
-                </li>
-                <li data-i18n-rich="edu.2">
-                  <strong
-                    >Technical Engineering in Management Informatics (Ingeniería Técnica Informática
-                    de Gestión)</strong
-                  >
-                  — <em>University of A Coruña</em> &middot; <em>University coursework</em>
-                </li>
-                <li>
-                  <span data-i18n-rich="edu.certHeader"
-                    ><strong>Specialized Software Engineering Certifications</strong>
-                    <em>(100% Final Exam Score across all courses)</em>:</span
-                  >
-                  <ul class="edu-sublist">
-                    <li data-tags="php sql" data-i18n-rich="edu.cert1">
-                      <strong>Master in PHP, SQL and Object-Oriented Programming (OOP)</strong> —
-                      <em>Feb 2021</em>
+                  <div class="item-header">
+                    <h3>Desarrollador Full-Stack Web y de Escritorio / Analista de Aplicaciones</h3>
+                    <span class="date-right">2018 – Actualidad</span>
+                  </div>
+                  <div class="company-name">
+                    TALKK (Escuela de Oratoria y Debate) — A Coruña, España
+                  </div>
+                  <ul>
+                    <li data-compact="true">
+                      <strong>Problema y Alcance (Fundación Barrié):</strong> Gestión integral en
+                      directo del
+                      <strong>Torneo de Debate Académico de Galicia (9 ediciones)</strong> y el
+                      <strong>Torneo Escolar de Oratoria (6 ediciones)</strong> (~500 participantes
+                      cada uno, ~1.000/año, 10–15 jueces), registrando enfrentamientos y generando
+                      informes de competencias.
                     </li>
-                    <li data-tags="javascript typescript" data-i18n-rich="edu.cert2">
-                      <strong>jQuery: From Zero to Advanced</strong> — <em>Jan 2021</em>
+                    <li data-compact="true">
+                      <strong>Arquitectura e Implementación:</strong> Toma de requisitos con
+                      dirección, selección tecnológica, diseño de base de datos relacional y
+                      desarrollo de versiones de escritorio y web, evolucionando la plataforma antes
+                      de cada edición.
                     </li>
-                    <li data-tags="node typescript" data-i18n-rich="edu.cert3">
-                      <strong>Node.js: From Zero to Expert</strong> — <em>Oct 2020</em>
-                    </li>
-                    <li data-tags="angular typescript" data-i18n-rich="edu.cert4">
-                      <strong>Angular: From Zero to Expert &amp; Advanced Angular</strong> —
-                      <em>Jun – Aug 2020</em>
+                    <li data-compact="true">
+                      <strong>Formación y Soporte Crítico en Vivo (SLA):</strong> Formación a
+                      usuarios no técnicos, acompañamiento presencial en sede y entrega de
+                      correcciones o mejoras urgentes en pocas horas (avalado en carta de
+                      recomendación por la directora Alba Formoso).
                     </li>
                   </ul>
-                </li>
-                <li>
-                  <span data-i18n-rich="edu.mgmtHeader"
-                    ><strong
-                      >Digital Productivity, Leadership &amp; Operational Management
-                      Training:</strong
-                    ></span
-                  >
-                  <ul class="edu-sublist edu-sublist-grid">
-                    <li data-i18n-rich="edu.mgmt1">
-                      <strong>Personal Productivity in the Digital Era</strong>
-                      <em>(Curso Productividad Personal en la Era Digital)</em>
+                  <blockquote data-compact="false">
+                    <span
+                      >&quot;Ha creado, diseñado, desarrollado e implementado diferentes
+                      aplicaciones informáticas para nuestra empresa, tanto de escritorio como
+                      web... demostrando siempre proactividad, recomendando las tecnologías más
+                      adecuadas a nuestras circunstancias y respondiendo a necesidades de última
+                      hora en cuestión de pocas horas.&quot;</span
+                    >
+                    <cite>— Alba Formoso, Directora en TALKK</cite>
+                  </blockquote>
+                </div>
+                <div class="experience-item" data-tags="sql leadership" data-compact="true">
+                  <div class="item-header">
+                    <h3>Herramientas Internas y Análisis Funcional (en paralelo a Gerencia)</h3>
+                    <span class="date-right">Hasta Ago 2017</span>
+                  </div>
+                  <div class="company-name">
+                    McDonald&#x27;s (Najoka, S.L.) — A Coruña y Perillo-Oleiros, España
+                  </div>
+                  <ul>
+                    <li data-compact="true">
+                      <strong>Sistema de Cuadrantes, Nóminas y Cierres:</strong> Diseño de una
+                      arquitectura estándar de archivos y planificación adoptada por todos los
+                      restaurantes de la organización para automatizar turnos de plantilla y
+                      gerencia, horas complementarias, vacaciones, datos de nóminas, cierres diarios
+                      (mano de obra/PM) y análisis de stock, rendimiento (yield) y promociones.
                     </li>
-                    <li data-i18n-rich="edu.mgmt2">
-                      <strong>Business Leadership Course (BLP CPLR)</strong> —
-                      <em>Hamburger University, London (Apr 2015)</em>
+                    <li data-compact="true">
+                      <strong>Grupo de Trabajo Nacional de WFM (Madrid):</strong> Seleccionado para
+                      definir flujos funcionales y preparar el despliegue estatal de la aplicación
+                      web de planificación de horarios y turnos (<strong>WFM</strong>).
                     </li>
-                    <li data-i18n-rich="edu.mgmt3">
-                      <strong>Restaurant Leadership Practices Course (CPLR)</strong> —
-                      <em>(Nov 2014)</em>
-                    </li>
-                    <li data-i18n-rich="edu.mgmt4">
-                      <strong>Regional Team &amp; Quality Course</strong> — <em>(Sep 2014)</em>
-                    </li>
-                    <li data-i18n-rich="edu.mgmt5">
-                      <strong>Effective Management Practices Course</strong> — <em>(Mar 2014)</em>
-                    </li>
-                    <li data-i18n-rich="edu.mgmt6">
-                      <strong>Occupational Risk Prevention Basic Course (50h)</strong> —
-                      <em>Mugatra (Nov 2013)</em>
-                    </li>
-                    <li data-i18n-rich="edu.mgmt7">
-                      <strong>Advanced Shift Control Course</strong> — <em>(Oct 2011)</em>
-                    </li>
-                    <li data-i18n-rich="edu.mgmt8">
-                      <strong>Training Leaders Course</strong> — <em>(May 2011)</em>
-                    </li>
-                    <li data-i18n-rich="edu.mgmt9">
-                      <strong>Basic Shift Control Course</strong> — <em>(Nov 2010)</em>
+                    <li data-compact="true">
+                      <strong>Evaluación Digital en Tableta:</strong> Implantación de evaluaciones
+                      de gerencia con criterios ponderados, seguimiento semanal de KPIs y programa
+                      de incentivos por puntos.
                     </li>
                   </ul>
-                </li>
-                <li data-i18n-rich="edu.tutoring">
-                  <strong>STEM Tutoring:</strong> Delivered private and small-group Science tutoring
-                  for secondary and high school students (3º ESO – 1º Bachillerato).
-                </li>
-              </ul>
-            </div>
-          </section>
-
-          <!-- Section 7: Languages -->
-          <section id="languages" class="section-shell">
-            <div class="section-shell-header">
-              <h2 data-i18n="sec.languages">Languages</h2>
-              <div class="section-shell-actions no-print">
-                <button
-                  type="button"
-                  class="section-action-btn section-collapse-btn"
-                  aria-expanded="true"
-                  data-i18n-aria="shell.toggleAria"
-                  aria-label="Toggle section visibility"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#ic-chevron-down"></use>
-                  </svg>
-                </button>
+                </div>
+                <div class="experience-item" data-tags="support" data-compact="true">
+                  <div class="item-header">
+                    <h3>Técnico de Soporte Informático</h3>
+                    <span class="date-right">Jun 2005 – May 2006</span>
+                  </div>
+                  <div class="company-name">Desktop Servicios Informáticos — A Coruña, España</div>
+                  <ul>
+                    <li data-compact="true">
+                      Diagnóstico y resolución de incidencias de hardware, software y red local;
+                      montaje de equipos, instalación de sistemas y atención directa a usuarios.
+                    </li>
+                  </ul>
+                </div>
+                <div class="experience-item" data-tags="leadership operations" data-compact="true">
+                  <div class="item-header">
+                    <h3>Gerente de Restaurante y Responsable de Operaciones</h3>
+                    <span class="date-right">Oct 2021 – Actualidad</span>
+                  </div>
+                  <div class="company-name">McDonald&#x27;s — Santiago de Compostela, España</div>
+                  <ul>
+                    <li data-compact="true">
+                      Dirección de la operativa diaria en picos de demanda; control de cuenta de
+                      resultados (P&amp;L), inventario, facturas, costes de mano de obra y
+                      auditorías externas de calidad y seguridad alimentaria.
+                    </li>
+                  </ul>
+                </div>
+                <div class="experience-item" data-tags="leadership operations" data-compact="true">
+                  <div class="item-header">
+                    <h3>Gerente General de Restaurante (Operaciones y Dirección de Equipos)</h3>
+                    <span class="date-right">Ago 2004 – Ago 2017</span>
+                  </div>
+                  <div class="company-name">
+                    McDonald&#x27;s (Najoka, S.L.) — A Coruña y Perillo-Oleiros, España
+                  </div>
+                  <ul>
+                    <li data-compact="true">
+                      Inicio a tiempo parcial compaginado con Informática (2 años Entrenador
+                      Certificado, 4 años Encargado de Turno) hasta
+                      <strong>Gerente General (Jul 2013)</strong> del restaurante 24 h líder en
+                      ventas de Galicia (~65 personas: ~20 gerentes y ~45 empleados), siendo el
+                      centro principal de formación de nuevos gerentes.
+                    </li>
+                    <li data-compact="true">
+                      Clasificado <strong>n.º 1 de España entre 488 restaurantes</strong> (Mystery
+                      Shopper mostrador, 26 s de servicio); en 2017:
+                      <strong>+11,4% ventas (+229.000 €)</strong>, +7,3% ticket medio y +10.000
+                      clientes (+3,8%); auditorías externas de calidad entre
+                      <strong>94,8% y 100%</strong>.
+                    </li>
+                    <li data-compact="false">
+                      Marketing local y multimedia: logotipos corporativos, vallas (Alfonso Molina),
+                      rotulación de autobuses, mupis, cartelería y vídeos promocionales (conciertos
+                      de Riazor).
+                    </li>
+                  </ul>
+                  <blockquote data-compact="false">
+                    <span
+                      >&quot;Desde la fecha inicial desempeñó todas las funciones del restaurante,
+                      desde empleado hasta alcanzar la categoría de Gerente General... mostrando
+                      siempre una gran capacidad de trabajo en equipo, excelente disposición ante
+                      nuevos retos y oportunidades, adaptabilidad a nuevas tareas y
+                      responsabilidades, buen trato con el público y compañeros y conducta de total
+                      confianza.&quot;</span
+                    >
+                    <cite>— Miguel A. Expósito V., Coordinador en Najoka, S.L.</cite>
+                  </blockquote>
+                </div>
+                <div class="experience-item" data-tags="operations" data-compact="false">
+                  <div class="item-header">
+                    <h3>Asesor de Procesos de Negocio y Operaciones</h3>
+                    <span class="date-right">Nov 2017 – Jul 2018</span>
+                  </div>
+                  <div class="company-name">
+                    Ágora SL (Dic 2017 – Jul 2018) e Il Mercato Pizzería (Nov 2017 – Jul 2018) — A
+                    Coruña
+                  </div>
+                  <ul>
+                    <li data-compact="false">
+                      Participación en el plan de negocio anual, revisión de procesos operativos e
+                      implantación de controles sistemáticos de facturas, procedimientos y stock.
+                    </li>
+                  </ul>
+                </div>
               </div>
-            </div>
-            <div class="section-shell-body">
-              <div class="languages-row">
-                <div class="language-card">
-                  <span class="language-name" data-i18n="lang.es.name">Spanish</span>
-                  <span class="language-level" data-i18n="lang.es.level">Native</span>
-                </div>
-                <div class="language-card">
-                  <span class="language-name" data-i18n="lang.gl.name">Galician</span>
-                  <span class="language-level" data-i18n="lang.gl.level">Native</span>
-                </div>
-                <div class="language-card">
-                  <span class="language-name" data-i18n="lang.en.name">English</span>
-                  <span class="language-level" data-i18n="lang.en.level"
-                    >Advanced (Professional Working Proficiency)</span
+            </section>
+            <section id="stack" class="section-shell">
+              <div class="section-shell-header">
+                <h2 data-i18n="sec.stack">Stack Técnico y Competencias</h2>
+                <div class="section-shell-actions no-print">
+                  <span class="section-match-badge" hidden></span>
+                  <button
+                    type="button"
+                    class="section-action-btn section-collapse-btn"
+                    aria-expanded="true"
+                    data-i18n-aria="shell.toggleAria"
+                    aria-label="Toggle section visibility"
                   >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#ic-chevron-down"></use>
+                    </svg>
+                  </button>
                 </div>
               </div>
-            </div>
-          </section>
-
-          <!-- Independent Document Closing Note (Outside Sections) -->
-          <footer id="resume-closing-note" class="resume-closing-note">
-            <div class="closing-line">
-              <span data-i18n="closing.availability"
-                >Remote Availability (National &amp; International)</span
-              >
-              <span class="closing-sep" aria-hidden="true">&middot;</span>
-              <span data-i18n="closing.references"
-                >2 Formal Recommendation Letters Available upon Request</span
-              >
-            </div>
-            <div class="closing-line closing-line-web print-only">
-              <span data-i18n="closing.webLabel">Interactive Web CV:</span>
-              <a
-                href="https://barjad-cloud.github.io/resume/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >barjad-cloud.github.io/resume</a
-              >
-            </div>
-          </footer>
-
-          <!-- Dark-Mode Safe ATS Semantic Indexing Layer -->
-          <div class="ats-semantic-layer" aria-hidden="true">
-            ATS_KEYWORDS: Full-Stack Web Developer, Application Analyst, Angular, Modern Angular,
-            TypeScript, JavaScript, ES6+, Frontend Developer, Backend Developer, Node.js, PHP, OOP,
-            .NET, Visual Basic, C++, SQL, MySQL, Microsoft Access, MongoDB, Relational Database
-            Design, jQuery, HTML5, CSS3, Git, GitHub, Version Control, Software Architecture, SDLC,
-            Requirements Gathering, UAT, Statistical Analysis, Data Analytics, Product Mix, KPI
-            Analysis, P&amp;L Management, Troubleshooting, Live Support, SLA Hotfix, Remote Work,
-            International Remote, Adobe Photoshop, Adobe Illustrator, Video Editing, Informatics
-            Engineering, Computer Applications Development, A Coruña, Spain.
+              <div class="section-shell-body">
+                <table class="stack-table">
+                  <thead class="sr-only">
+                    <tr>
+                      <th scope="col" class="stack-domain" data-i18n="stack.thDomain">
+                        Dominio Técnico
+                      </th>
+                      <th scope="col" data-i18n="stack.thSkills">Tecnologías y Competencias</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-tags="leadership sql angular" data-compact="true">
+                      <th scope="row" class="stack-domain">Análisis Funcional y WFM</th>
+                      <td>
+                        <span class="badge-plain"
+                          >Toma de Requisitos · Especificación Funcional y UAT · Planificación WFM y
+                          Nóminas · Formación a Usuarios · Soporte SLA en Vivo</span
+                        >
+                      </td>
+                    </tr>
+                    <tr data-tags="angular typescript javascript" data-compact="true">
+                      <th scope="row" class="stack-domain">Desarrollo Frontend</th>
+                      <td>
+                        <button
+                          type="button"
+                          class="badge"
+                          data-stack-target="angular"
+                          title="Filter by Angular"
+                        >
+                          Angular (Signals / TypeScript)
+                        </button>
+                        <button
+                          type="button"
+                          class="badge"
+                          data-stack-target="javascript"
+                          title="Filter by JavaScript"
+                        >
+                          JavaScript (ES6+)
+                        </button>
+                        <span class="badge">jQuery</span>
+                        <span class="badge">HTML5</span>
+                        <span class="badge">CSS3</span>
+                      </td>
+                    </tr>
+                    <tr data-tags="node php" data-compact="true">
+                      <th scope="row" class="stack-domain">Backend y Lenguajes</th>
+                      <td>
+                        <button
+                          type="button"
+                          class="badge"
+                          data-stack-target="node"
+                          title="Filter by Node.js"
+                        >
+                          Node.js
+                        </button>
+                        <button
+                          type="button"
+                          class="badge"
+                          data-stack-target="php"
+                          title="Filter by PHP"
+                        >
+                          PHP (OOP)
+                        </button>
+                        <span class="badge">.NET</span>
+                        <span class="badge">Visual Basic</span>
+                        <span class="badge">C++</span>
+                      </td>
+                    </tr>
+                    <tr data-tags="sql" data-compact="true">
+                      <th scope="row" class="stack-domain">Bases de Datos y Analítica</th>
+                      <td>
+                        <button
+                          type="button"
+                          class="badge"
+                          data-stack-target="sql"
+                          title="Filter by SQL"
+                        >
+                          SQL
+                        </button>
+                        <button
+                          type="button"
+                          class="badge"
+                          data-stack-target="sql"
+                          title="Filter by MySQL"
+                        >
+                          MySQL
+                        </button>
+                        <span class="badge">Microsoft Access</span>
+                        <span class="badge">MongoDB</span>
+                        <span class="badge-plain"
+                          >Diseño Relacional · Product Mix (PM) y Reporting Estadístico</span
+                        >
+                      </td>
+                    </tr>
+                    <tr data-tags="git typescript node" data-compact="true">
+                      <th scope="row" class="stack-domain">Herramientas, Automatización e IA</th>
+                      <td>
+                        <button
+                          type="button"
+                          class="badge"
+                          data-stack-target="git"
+                          title="Filter by Git"
+                        >
+                          Git
+                        </button>
+                        <button
+                          type="button"
+                          class="badge"
+                          data-stack-target="git"
+                          title="Filter by GitHub"
+                        >
+                          GitHub
+                        </button>
+                        <span class="badge">Excel Experto (Macros / VBA)</span>
+                        <span class="badge">Photoshop / Illustrator</span>
+                        <span class="badge-plain"
+                          >Flujos Asistidos por IA y Gobernanza Automatizada (@bss/foundation)</span
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+            <section id="projects" class="section-shell">
+              <div class="section-shell-header">
+                <h2 data-i18n="sec.projects">Proyectos Destacados</h2>
+                <div class="section-shell-actions no-print">
+                  <span class="section-match-badge" hidden></span>
+                  <button
+                    type="button"
+                    class="section-action-btn section-collapse-btn"
+                    aria-expanded="true"
+                    data-i18n-aria="shell.toggleAria"
+                    aria-label="Toggle section visibility"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#ic-chevron-down"></use>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="section-shell-body">
+                <ul class="project-list">
+                  <li
+                    data-tags="angular typescript javascript node php sql git"
+                    data-compact="true"
+                  >
+                    <strong
+                      >Suite de Torneos de Debate y Oratoria (TALKK / Fundación Barrié):</strong
+                    >
+                    Plataforma de escritorio y web en producción durante 9 ediciones de Debate y 6
+                    de Oratoria (~1.000 participantes/año) con BD relacional e informes automáticos
+                    de competencias.
+                  </li>
+                  <li data-tags="sql leadership" data-compact="true">
+                    <strong>Sistema Multi-Restaurante de Turnos, Nóminas y Product Mix:</strong>
+                    Arquitectura estándar de cuadrantes, horas complementarias, nóminas y cierres
+                    diarios adoptada en toda la organización.
+                  </li>
+                  <li data-tags="leadership" data-compact="false">
+                    <strong>Especificación Funcional y UAT de App Web Nacional WFM:</strong>
+                    Análisis de requisitos y validación de flujos en Madrid para el despliegue
+                    nacional.
+                  </li>
+                  <li data-tags="leadership" data-compact="false">
+                    <strong>Evaluación Digital Ponderada en Tableta:</strong> Sistema de valoración
+                    de gerencia con criterios ponderados y seguimiento semanal de KPIs.
+                  </li>
+                </ul>
+              </div>
+            </section>
+            <section id="education" class="section-shell">
+              <div class="section-shell-header">
+                <h2 data-i18n="sec.education">Formación Académica y Certificaciones</h2>
+                <div class="section-shell-actions no-print">
+                  <span class="section-match-badge" hidden></span>
+                  <button
+                    type="button"
+                    class="section-action-btn section-collapse-btn"
+                    aria-expanded="true"
+                    data-i18n-aria="shell.toggleAria"
+                    aria-label="Toggle section visibility"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#ic-chevron-down"></use>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="section-shell-body">
+                <ul class="edu-list">
+                  <li data-compact="true">
+                    <strong>Técnico Superior en Desarrollo de Aplicaciones Informáticas</strong> —
+                    <em>Centro de Estudios Superiores Caixa Galicia (2005)</em> ·
+                    <strong>Nota media: 8,0 / 10</strong>
+                  </li>
+                  <li data-compact="true">
+                    <strong>Ingeniería Técnica en Informática de Gestión</strong> —
+                    <em>Universidade da Coruña</em> · <em>Estudios universitarios cursados</em>
+                  </li>
+                  <li>
+                    <span
+                      ><strong>Certificaciones en Ingeniería de Software</strong>
+                      <em>(100% en examen final)</em>:</span
+                    >
+                    <ul class="edu-sublist">
+                      <li data-tags="php sql" data-compact="true">
+                        <strong>Máster en PHP, SQL y POO</strong> — <em>Feb 2021</em>
+                      </li>
+                      <li data-tags="javascript typescript" data-compact="true">
+                        <strong>jQuery: De cero a avanzado</strong> — <em>Ene 2021</em>
+                      </li>
+                      <li data-tags="node typescript" data-compact="true">
+                        <strong>Node.js: De cero a experto</strong> — <em>Oct 2020</em>
+                      </li>
+                      <li data-tags="angular typescript" data-compact="true">
+                        <strong>Angular y Angular Avanzado</strong> — <em>Jun – Ago 2020</em>
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    <span><strong>Gestión y Liderazgo:</strong></span>
+                    <ul class="edu-sublist edu-sublist-grid">
+                      <li data-compact="true">
+                        <strong>Business Leadership Course (BLP CPLR)</strong> —
+                        <em>Hamburger University, Londres (Abr 2015)</em>
+                      </li>
+                      <li data-compact="true">
+                        <strong
+                          >Formación interna en dirección de turnos, formación de equipos y
+                          prácticas de gestión</strong
+                        >
+                        — <em>(2010–2014)</em>
+                      </li>
+                      <li data-compact="false">
+                        <strong>Curso Básico de Prevención de Riesgos Laborales (50h)</strong> —
+                        <em>Mugatra (Nov 2013)</em>
+                      </li>
+                    </ul>
+                  </li>
+                  <li data-compact="false">
+                    <strong>Clases Particulares STEM:</strong> Clases particulares y en grupos
+                    reducidos de Ciencias para secundaria y bachillerato.
+                  </li>
+                </ul>
+              </div>
+            </section>
+            <section id="languages" class="section-shell">
+              <div class="section-shell-header">
+                <h2 data-i18n="sec.languages">Idiomas</h2>
+                <div class="section-shell-actions no-print">
+                  <button
+                    type="button"
+                    class="section-action-btn section-collapse-btn"
+                    aria-expanded="true"
+                    data-i18n-aria="shell.toggleAria"
+                    aria-label="Toggle section visibility"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#ic-chevron-down"></use>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="section-shell-body">
+                <div class="languages-row">
+                  <div class="language-card">
+                    <span class="language-name">Español</span>
+                    <span class="language-level">Nativo</span>
+                  </div>
+                  <div class="language-card">
+                    <span class="language-name">Gallego</span>
+                    <span class="language-level">Nativo</span>
+                  </div>
+                  <div class="language-card">
+                    <span class="language-name">Inglés</span>
+                    <span class="language-level">Avanzado (Uso profesional)</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <footer id="resume-closing-note" class="resume-closing-note">
+              <div class="closing-line">
+                <span>Disponibilidad: Remoto (España e Internacional)</span>
+                <span class="closing-sep" aria-hidden="true">&middot;</span>
+                <span>Cartas de Recomendación Disponibles (TALKK y Najoka, S.L.)</span>
+              </div>
+              <div class="closing-line closing-line-web print-only">
+                <span>CV Web Interactivo:</span>
+                <a
+                  href="https://barjad-cloud.github.io/resume/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >barjad-cloud.github.io/resume</a
+                >
+              </div>
+            </footer>
           </div>
+          <div id="cv-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
         </div>
 
         <!-- Floating Back-to-Top Button anchored inside .resume-container -->
@@ -2432,6 +2053,9 @@
           <svg class="palette-search-icon" viewBox="0 0 24 24" aria-hidden="true">
             <use href="#ic-search"></use>
           </svg>
+          <label for="palette-input" class="sr-only" data-i18n="palette.inputLabel"
+            >Search commands, sections, skills and actions</label
+          >
           <input
             id="palette-input"
             type="search"
@@ -2440,6 +2064,8 @@
             spellcheck="false"
             data-i18n-placeholder="palette.placeholder"
             placeholder="Type a section, stack skill, action, theme or language..."
+            data-i18n-aria="palette.inputLabel"
+            aria-label="Search commands, sections, skills and actions"
             aria-autocomplete="list"
             aria-controls="palette-results"
           />
@@ -2448,7 +2074,6 @@
         <div
           id="palette-results"
           class="palette-results"
-          role="listbox"
           data-i18n-aria="palette.resultsAria"
           aria-label="Command suggestions"
         ></div>
@@ -2463,11 +2088,12 @@
     </dialog>
 
     <!-- Accessible Toast Notification Region -->
-    <div class="toast-region no-print" role="status" aria-live="polite" aria-atomic="true">
+    <output class="toast-region no-print" aria-live="polite" aria-atomic="true">
       <div id="toast-message" class="toast-message"></div>
-    </div>
+    </output>
 
-    <script defer src="./assets/js/i18n.js"></script>
+    <script defer src="./assets/js/i18n.gen.js"></script>
+    <script defer src="./assets/js/cv-engine.js"></script>
     <script defer src="./assets/js/state.js"></script>
     <script defer src="./assets/js/export.js"></script>
     <script defer src="./assets/js/stack-kpi.js"></script>

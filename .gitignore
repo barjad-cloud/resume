@@ -1,24 +1,81 @@
-# Private local files
+# >>> BSS-FOUNDATION EXCLUSIONES OBLIGATORIAS (SSOT) >>>
+# =========================================================
+# Repositorio Aislado / Polyglot (Tooling-as-a-Dependency)
+.agents/
+.DS_Store
 .private/
-
-# Internal SDLC research & runbook docs (kept local, excluded from public GitHub Pages)
-docs/02_evolucion/
-RB_SDLC_RFC_INVESTIGACION.md
-
-# Local IDE, formatter & linter configuration
 .vscode/
+*.bak.*
+*.local.json
+*.log
+*usuario.config.json
+bss_usuario.config.json
+bss.config.local.json
+dist/
+docs/02_evolucion/
+node_modules/
+scratch/
+Thumbs.db
+tmp/
+
+# Ecosistemas nativos y polyglot
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.typst_cache/
+.venv/
+*.a
+*.dylib
+*.egg-info/
+*.o
+*.pyc
+*.pyd
+*.pyo
+*.so
+# C / C++
+# Go
+# Python
+# Rust
+# Typst y Documentos generados efímeros
+bin/
+cmake-build-*/
+pkg/
+target/
+venv/
+# <<< BSS-FOUNDATION EXCLUSIONES OBLIGATORIAS (SSOT) <<<
+
+config/bss/
+docs/00_llms_gen/
+src/04_activos/ide_gen/
+tests/
+
 .editorconfig
-.prettierrc.json
-.prettierignore
+.githooks/pre-commit
+.husky/pre-commit
+.husky/pre-commit
 .markdownlint.json
 .markdownlintignore
-
-# OS & backup files
-.DS_Store
-Thumbs.db
-*.bak
-*.bak.*
-
-# Local environment & secrets
-.env
-.env.*
+.prettierignore
+.prettierrc.json
+.sdlcrc.json
+AGENTS.md
+BSS_PORTAL*
+bss_proyecto.config.example.json
+bss_proyecto.config.json
+docs/01_sistema/01_ontologia/04_dx/dx_portales_proyecto.ontologia.js
+docs/01_sistema/01_ontologia/04_dx/dx_portales_proyecto.ontologia.js
+docs/01_sistema/01_ontologia/04_dx/dx_portales_proyecto.ontologia.js
+docs/01_sistema/01_ontologia/06_artefactos_gen/03_esquemas/bss_tokens.dtcg.gen.json
+docs/01_sistema/01_ontologia/06_artefactos_gen/03_esquemas/bss_tokens.dtcg.gen.json
+docs/01_sistema/01_ontologia/06_artefactos_gen/03_esquemas/bss_tokens.dtcg.gen.json
+docs/01_sistema/01_ontologia/ontologia_proyecto.js
+docs/01_sistema/01_ontologia/ontologia_proyecto.js
+eslint.config.js
+llms-full.txt
+llms.txt
+package-lock.json
+package.json
+schemas/cv.schema.json
+stylelint.config.mjs
+sw.js

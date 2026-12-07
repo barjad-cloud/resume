@@ -1,0 +1,35 @@
+/**
+ * @file _contrato_tema.gen.scss
+ * @path docs/01_sistema/01_ontologia/06_artefactos_gen/05_estilos/_contrato_tema.gen.scss
+ * @module @bss/foundation/estilos/contrato_tema
+ * @project BARJA SOFTWARE STUDIO™ — BSS-Foundation
+ * @category CUBE CSS / Capa 2 / Contrato Semántico de Tema y Sobrescritura
+ * @author Barja Software Studio / DesarrolladorDB
+ * @version v.2.0.0
+ * @date 2026-11-11
+ * @description Contrato universal de roles semánticos y superficies con fallbacks automáticos (Autogenerado)
+ */
+
+:root {
+  --bss-color-primary: var(--ctx_color_primario, var(--bss-color-brand-green-terminal, #00d26a));
+  --bss-color-secondary: var(--ctx_color_secundario, #008744);
+  --bss-color-tertiary: var(--ctx_color_terciario, #64748b);
+
+  --bss-color-surface-bg: var(--ctx_app_fondo, var(--bss-color-brand-canvas-dark, #121517));
+  --bss-color-surface-card: var(--ctx_tarjeta_fondo, #161a1d);
+  --bss-color-surface-elevated: var(--ctx_fondo_elevado, #1c2125);
+  --bss-color-surface-modal: var(--ctx_ventana_fondo, #181d21);
+  --bss-color-surface-control: var(--ctx_control_fondo, rgba(255, 255, 255, 0.05));
+
+  --bss-color-border-subtle: var(--ctx_borde_cristal, rgba(255, 255, 255, 0.08));
+  --bss-color-border-focus: var(--ctx_borde_foco, var(--bss-color-brand-green-terminal, #00d26a));
+
+  --bss-color-text-main: var(--ctx_texto_principal, var(--bss-color-brand-text-light, #ffffff));
+  --bss-color-text-muted: var(--ctx_texto_secundario, #94a3b8);
+  --bss-color-text-dim: var(--ctx_texto_terciario, #64748b);
+
+  --bss-color-feedback-success: var(--ctx_color_exito, #10b981);
+  --bss-color-feedback-warning: var(--ctx_color_advertencia, #f59e0b);
+  --bss-color-feedback-error: var(--ctx_color_peligro, var(--bss-color-brand-red-prompt, #ff2a2a));
+  --bss-color-feedback-info: var(--ctx_color_info, #06b6d4);
+}

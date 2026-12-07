@@ -111,7 +111,6 @@
     z-index: 15;
     margin: -1px -1px 0 -1px;
     border: 1px solid var(--ctx-border);
-    border-bottom: 2px solid var(--ctx-accent);
     border-radius: var(--ctx-radius-shell) var(--ctx-radius-shell) 0 0;
     box-shadow:
       0 -12px 0 2px var(--ctx-bg-scroll),
@@ -263,9 +262,11 @@ p:last-child {
   border-bottom: none;
 }
 
+.stack-table th,
 .stack-table td {
   padding: 9px 6px;
   vertical-align: top;
+  text-align: left;
 }
 
 .stack-domain {
@@ -285,6 +286,16 @@ p:last-child {
   font-weight: 600;
   margin: 1.5px 2px 1.5px 0;
   border: 1px solid var(--ctx-border);
+}
+
+button.badge {
+  font-family: inherit;
+  font-size: 11.5px;
+  line-height: inherit;
+  text-align: center;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
 }
 
 .badge-plain {
@@ -588,8 +599,17 @@ blockquote cite {
 @media (max-width: 1023px) {
   .scroll-top-btn {
     position: fixed;
-    bottom: 16px;
-    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    right: 18px;
+    z-index: 45;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  }
+
+  .section-shell {
+    border-radius: 14px;
+    border: 1px solid var(--ctx-border-light);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
   }
 }
 
@@ -672,6 +692,7 @@ blockquote cite {
   font-size: 11.8px;
 }
 
+:root[data-density='compact'] .stack-table th,
 :root[data-density='compact'] .stack-table td {
   padding: 4.5px 5px;
 }
@@ -795,23 +816,23 @@ em.metric-highlight {
 /* Responsive Section Styles */
 @media (min-width: 641px) and (max-width: 1023px) {
   .resume-scroll-body {
-    padding: 16px 20px 24px;
+    padding: 18px 16px 28px;
     gap: 16px;
   }
 }
 
 @media (max-width: 640px) {
   .resume-scroll-body {
-    padding: 12px 10px 18px;
-    gap: 12px;
+    padding: 14px 12px calc(36px + env(safe-area-inset-bottom, 0px));
+    gap: 14px;
   }
 
   .section-shell-header {
-    padding: 10px 14px;
+    padding: 11px 14px;
   }
 
   .section-shell-body {
-    padding: 12px 14px 14px;
+    padding: 13px 14px 15px;
   }
 
   p {
@@ -828,8 +849,10 @@ em.metric-highlight {
   }
 
   .stack-table,
+  .stack-table thead,
   .stack-table tbody,
   .stack-table tr,
+  .stack-table th,
   .stack-table td {
     display: block;
     width: 100%;
@@ -839,6 +862,7 @@ em.metric-highlight {
     padding: 8px 0;
   }
 
+  .stack-table th,
   .stack-table td {
     padding: 2px 0;
   }

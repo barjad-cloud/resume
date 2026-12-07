@@ -158,50 +158,69 @@ body {
     border-color 180ms ease;
 }
 
-/* Mobile Shell (< 1024px) */
+/* Mobile Shell (< 1024px) — Hybrid Native Window Scroll for Collapsible Safari/Chrome Bars (Edge-to-Edge) */
 @media (max-width: 1023px) {
-  html,
+  html {
+    height: auto;
+    background: var(--ctx-bg-scroll);
+  }
+
   body {
-    height: 100dvh;
-    overflow: hidden;
+    min-height: 100%;
+    height: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    background: var(--ctx-bg-scroll);
   }
 
   .page-shell {
-    height: 100dvh;
-    margin-left: 0;
-    padding: 6px;
+    height: auto;
+    min-height: 100dvh;
+    margin: 0;
+    padding: calc(48px + env(safe-area-inset-top, 0px)) 0
+      calc(36px + env(safe-area-inset-bottom, 0px));
     box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+    display: block;
+    overflow: visible;
+    background: transparent;
   }
 
   .resume-container {
-    height: 100%;
-    max-height: 100%;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border-radius: 12px;
-    border: 1px solid var(--ctx-border);
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    display: block;
+    overflow: visible;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
   }
 
   .resume-scroll-body {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
+    overflow: visible;
+    height: auto;
+    max-height: none;
+    flex: none;
+    background: var(--ctx-bg-scroll);
+    padding: 16px 14px calc(36px + env(safe-area-inset-bottom, 0px));
+    gap: 16px;
   }
 }
 
 @media (max-width: 640px) {
-  .page-shell {
-    padding: 6px;
+  .resume-scroll-body {
+    padding: 14px 12px calc(36px + env(safe-area-inset-bottom, 0px));
+    gap: 14px;
   }
+}
 
-  .resume-container {
-    border-radius: 10px;
+@media (max-width: 375px) {
+  .resume-scroll-body {
+    padding: 12px 10px calc(32px + env(safe-area-inset-bottom, 0px));
+    gap: 12px;
   }
 }
 
@@ -218,10 +237,13 @@ body {
 }
 
 .toast-message {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   background: var(--ctx-toast-bg);
   color: var(--ctx-toast-text);
-  padding: 9px 16px;
-  border-radius: 8px;
+  padding: 8px 16px 8px 10px;
+  border-radius: 9999px;
   font-size: 12px;
   font-weight: 600;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
@@ -232,6 +254,14 @@ body {
     transform 180ms ease;
 }
 
+.toast-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
 .toast-message.is-visible {
   opacity: 1;
   transform: translateY(0);
@@ -240,16 +270,8 @@ body {
 /* ==========================================================================
    ATS Semantic Layer — Dark-Mode Safe
    ========================================================================== */
-.ats-semantic-layer {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  color: transparent;
-  user-select: none;
-  pointer-events: none;
+:root[data-density='compact'] [data-compact='false'] {
+  display: none !important;
 }
 
 /* ==========================================================================

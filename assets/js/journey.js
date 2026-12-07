@@ -1,25 +1,79 @@
 /**
- * @file assets/js/journey.js
- * @description Avatar runner interactivo, barra de progreso del encabezado, bocadillos de diálogo y confeti.
+ * @file journey.js
+ * @path assets/js/journey.js
+ * @project DBC - Resume
+ * @category Interactive UX / Gamification
+ * @author barjad
+ * @version v.1.0.1.0
+ * @date 2026-12-07
+ * @description Cinemática del avatar runner, barra de progreso integrada, burbuja de diálogo contextual, confeti y cartel de contacto.
  */
 
 (function initJourneyModule(globalScope) {
   'use strict';
 
-  const ResumeApp = globalScope.ResumeApp = globalScope.ResumeApp || {};
+  const ResumeApp = (globalScope.ResumeApp = globalScope.ResumeApp || {});
+
+  const MAPA_MEMOJI = {
+    profile: './assets/img/avatar/avatar_profile.webp',
+    highlights: './assets/img/avatar/avatar_highlights.webp',
+    stack: './assets/img/avatar/avatar_stack.webp',
+    experience: './assets/img/avatar/avatar_experience.webp',
+    projects: './assets/img/avatar/avatar_projects.webp',
+    education: './assets/img/avatar/avatar_education.webp',
+    languages: './assets/img/avatar/avatar_languages.webp',
+    complete: './assets/img/avatar/avatar_celebration.webp',
+    easterEgg: './assets/img/avatar/avatar_easter_egg.webp',
+  };
+
+  // Pre-carga inmediata de todas las expresiones WebP en memoria del navegador
+  Object.values(MAPA_MEMOJI).forEach(src => {
+    try {
+      const img = new Image();
+      img.src = src;
+    } catch (_) {}
+  });
 
   const AVATAR_ESTADOS = [
     { seccionId: 'profile', propId: 'prop-profile', claveTexto: 'avatar.speechProfile', orden: 1 },
-    { seccionId: 'highlights', propId: 'prop-highlights', claveTexto: 'avatar.speechHighlights', orden: 2 },
+    {
+      seccionId: 'highlights',
+      propId: 'prop-highlights',
+      claveTexto: 'avatar.speechHighlights',
+      orden: 2,
+    },
     { seccionId: 'stack', propId: 'prop-stack', claveTexto: 'avatar.speechStack', orden: 3 },
-    { seccionId: 'experience', propId: 'prop-experience', claveTexto: 'avatar.speechExperience', orden: 4 },
-    { seccionId: 'projects', propId: 'prop-projects', claveTexto: 'avatar.speechProjects', orden: 5 },
-    { seccionId: 'education', propId: 'prop-education', claveTexto: 'avatar.speechEducation', orden: 6 },
-    { seccionId: 'languages', propId: 'prop-languages', claveTexto: 'avatar.speechLanguages', orden: 7 },
+    {
+      seccionId: 'experience',
+      propId: 'prop-experience',
+      claveTexto: 'avatar.speechExperience',
+      orden: 4,
+    },
+    {
+      seccionId: 'projects',
+      propId: 'prop-projects',
+      claveTexto: 'avatar.speechProjects',
+      orden: 5,
+    },
+    {
+      seccionId: 'education',
+      propId: 'prop-education',
+      claveTexto: 'avatar.speechEducation',
+      orden: 6,
+    },
+    {
+      seccionId: 'languages',
+      propId: 'prop-languages',
+      claveTexto: 'avatar.speechLanguages',
+      orden: 7,
+    },
   ];
 
   function v_validar_soporte_animacion_avatar() {
-    return !('matchMedia' in globalScope) || !globalScope.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return (
+      !('matchMedia' in globalScope) ||
+      !globalScope.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
   }
 
   function f_disparar_confeti_avatar(anchorEl) {
@@ -84,29 +138,73 @@
     runner.classList.toggle('is-disabled', !activo);
     if (shelf) shelf.classList.toggle('is-avatar-off', !activo);
     avatarBtns.forEach(btn => {
-      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-avatar-btn') === (activo ? 'on' : 'off')));
+      btn.setAttribute(
+        'aria-pressed',
+        String(btn.getAttribute('data-avatar-btn') === (activo ? 'on' : 'off')),
+      );
     });
 
     if (completado && achievementBadge) achievementBadge.hidden = false;
 
     const mapaTextos = {};
-    AVATAR_ESTADOS.forEach(est => { mapaTextos[est.seccionId] = est.claveTexto; });
+    AVATAR_ESTADOS.forEach(est => {
+      mapaTextos[est.seccionId] = est.claveTexto;
+    });
 
-    function actualizarTextoBocadillo(clave) {
-      if (speechText) speechText.textContent = ResumeApp.state.t(clave);
+    function f_resolver_texto_bocadillo(clave, seccionId = seccionActiva) {
+      if (clave === 'avatar.easterEgg') {
+        return ResumeApp.state.t(clave);
+      }
+      const cvSsot = globalScope.RESUME_I18N && globalScope.RESUME_I18N.CV_SSOT;
+      const engine = ResumeApp.engine;
+      const est = ResumeApp.state && ResumeApp.state.estado;
+      if (cvSsot && engine && est && typeof engine.f_proyectar_cv_por_perfil === 'function') {
+        const proj = engine.f_proyectar_cv_por_perfil(cvSsot, est.variante, est.idioma);
+        const sec = (proj.sections || []).find(s => s.id === seccionId);
+        if (sec) {
+          if (clave === 'avatar.speechExperience2' && sec.speechSecondary) {
+            return sec.speechSecondary;
+          }
+          if (sec.speech) return sec.speech;
+        }
+      }
+      return (
+        ResumeApp.state.t(clave) ||
+        ResumeApp.state.t(mapaTextos[seccionId] || 'avatar.speechProfile')
+      );
+    }
+
+    function actualizarTextoBocadillo(clave, seccionId = seccionActiva) {
+      if (speechText) speechText.textContent = f_resolver_texto_bocadillo(clave, seccionId);
+    }
+
+    function actualizarMemoji(clave) {
+      const memojiImg = runner.querySelector('#avatar-memoji-img');
+      if (!memojiImg) return;
+      const ruta = MAPA_MEMOJI[clave] || MAPA_MEMOJI.profile;
+      if (memojiImg.getAttribute('href') !== ruta) {
+        memojiImg.setAttribute('href', ruta);
+        memojiImg.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', ruta);
+      }
     }
 
     function sincronizarEstado(seccionId) {
       if (!seccionId) return;
       seccionActiva = seccionId;
       runner.setAttribute('data-active-section', seccionId);
+      if (
+        runner.getAttribute('data-state') !== 'complete' &&
+        (!easterEggTimer || !speechBubble || !speechBubble.classList.contains('is-easter-egg'))
+      ) {
+        actualizarMemoji(seccionId);
+      }
       if (!speechBubble || speechBubble.classList.contains('is-easter-egg')) return;
       let clave = mapaTextos[seccionId] || 'avatar.speechProfile';
       if (seccionId === 'experience') {
         const currR = parseFloat(runner.style.getPropertyValue('--scroll-progress') || '0');
-        if (currR >= 0.50) clave = 'avatar.speechExperience2';
+        if (currR >= 0.5) clave = 'avatar.speechExperience2';
       }
-      actualizarTextoBocadillo(clave);
+      actualizarTextoBocadillo(clave, seccionId);
     }
 
     function dispararCelebracionCompletado() {
@@ -117,6 +215,7 @@
       if (speechBubble) speechBubble.hidden = true;
       if (contactSign) contactSign.hidden = false;
       runner.setAttribute('data-state', 'complete');
+      actualizarMemoji('complete');
       const svg = runner.querySelector('.daniel-avatar-svg');
       if (svg) svg.setAttribute('viewBox', '-190 0 270 96');
       f_disparar_confeti_avatar(contactSign || runner);
@@ -130,15 +229,18 @@
       runner.style.left = `${(r * 100).toFixed(2)}%`;
       runner.style.transform = `translate3d(-${(r * 100).toFixed(2)}%, 0, 0)`;
 
-      const esMovil = globalScope.innerWidth < 641;
-      const limiteIzq = esMovil ? 0.30 : 0.14;
-      const limiteDer = esMovil ? 0.70 : 0.82;
-      if (r <= limiteIzq) runner.setAttribute('data-edge', 'left');
-      else if (r >= limiteDer) runner.setAttribute('data-edge', 'right');
+      if (r >= 0.5) runner.setAttribute('data-edge', 'right');
       else runner.removeAttribute('data-edge');
 
-      if (seccionActiva === 'experience' && speechText && (!speechBubble || !speechBubble.classList.contains('is-easter-egg'))) {
-        actualizarTextoBocadillo(r >= 0.50 ? 'avatar.speechExperience2' : 'avatar.speechExperience');
+      if (
+        seccionActiva === 'experience' &&
+        speechText &&
+        (!speechBubble || !speechBubble.classList.contains('is-easter-egg'))
+      ) {
+        actualizarTextoBocadillo(
+          r >= 0.5 ? 'avatar.speechExperience2' : 'avatar.speechExperience',
+          'experience',
+        );
       }
 
       if (v_validar_soporte_animacion_avatar()) {
@@ -151,6 +253,7 @@
         if (speechBubble) speechBubble.hidden = true;
         if (contactSign) contactSign.hidden = false;
         runner.setAttribute('data-state', 'complete');
+        actualizarMemoji('complete');
         const svg = runner.querySelector('.daniel-avatar-svg');
         if (svg) svg.setAttribute('viewBox', '-190 0 270 96');
         dispararCelebracionCompletado();
@@ -161,6 +264,9 @@
         const svg = runner.querySelector('.daniel-avatar-svg');
         if (svg) svg.setAttribute('viewBox', '0 0 80 96');
         if (r < 0.92) completado = false;
+        if (!easterEggTimer) {
+          actualizarMemoji(seccionActiva);
+        }
       }
     }
 
@@ -169,7 +275,10 @@
       runner.classList.toggle('is-disabled', !on);
       if (shelf) shelf.classList.toggle('is-avatar-off', !on);
       avatarBtns.forEach(btn => {
-        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-avatar-btn') === (on ? 'on' : 'off')));
+        btn.setAttribute(
+          'aria-pressed',
+          String(btn.getAttribute('data-avatar-btn') === (on ? 'on' : 'off')),
+        );
       });
       ResumeApp.state.f_guardar_storage('resume_avatar_mode', on ? 'on' : 'off');
       if (on) actualizarPosicion(ultimoRatio);
@@ -183,12 +292,19 @@
     function dispararEasterEgg() {
       if (easterEggTimer) clearTimeout(easterEggTimer);
       runner.classList.add('is-bouncing');
+      actualizarMemoji('easterEgg');
       if (speechBubble) {
         speechBubble.classList.add('is-easter-egg');
         actualizarTextoBocadillo('avatar.easterEgg');
       }
       easterEggTimer = setTimeout(() => {
         runner.classList.remove('is-bouncing');
+        easterEggTimer = null;
+        if (runner.getAttribute('data-state') === 'complete') {
+          actualizarMemoji('complete');
+        } else {
+          actualizarMemoji(seccionActiva);
+        }
         if (speechBubble) {
           speechBubble.classList.remove('is-easter-egg');
           actualizarTextoBocadillo(mapaTextos[seccionActiva] || 'avatar.speechProfile');
@@ -223,7 +339,9 @@
     }
 
     avatarBtns.forEach(btn => {
-      btn.addEventListener('click', () => activarModo(btn.getAttribute('data-avatar-btn') === 'on'));
+      btn.addEventListener('click', () =>
+        activarModo(btn.getAttribute('data-avatar-btn') === 'on'),
+      );
     });
 
     return {
@@ -233,9 +351,9 @@
         let clave = mapaTextos[seccionActiva] || 'avatar.speechProfile';
         if (seccionActiva === 'experience') {
           const currR = parseFloat(runner.style.getPropertyValue('--scroll-progress') || '0');
-          if (currR >= 0.50) clave = 'avatar.speechExperience2';
+          if (currR >= 0.5) clave = 'avatar.speechExperience2';
         }
-        actualizarTextoBocadillo(clave);
+        actualizarTextoBocadillo(clave, seccionActiva);
         const signText = document.querySelector('.contact-sign-text');
         if (signText) signText.textContent = ResumeApp.state.t('avatar.completeCta');
         const cartelSvgText = runner.querySelector('.avatar-cartel-text');

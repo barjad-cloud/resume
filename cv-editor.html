@@ -1,0 +1,4120 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestor SSOT Curricular (.jsonc) — DBC Resume</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --bg-card: #ffffff;
+        --bg-subtle: #f1f5f9;
+        --bg-code: #0f172a;
+        --fg: #0f172a;
+        --fg-muted: #475569;
+        --fg-code: #e2e8f0;
+        --border: #cbd5e1;
+        --border-light: #e2e8f0;
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --accent-soft: #eff6ff;
+        --on-accent: #ffffff;
+        --danger: #dc2626;
+        --danger-soft: #fef2f2;
+        --ok: #059669;
+        --ok-soft: #ecfdf5;
+        --warn: #d97706;
+        --warn-soft: #fffbeb;
+        --radius: 10px;
+        --radius-sm: 6px;
+        --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      }
+
+      :root[data-theme='dark'] {
+        --bg: #0b1120;
+        --bg-card: #111827;
+        --bg-subtle: #1e293b;
+        --bg-code: #020617;
+        --fg: #f1f5f9;
+        --fg-muted: #94a3b8;
+        --fg-code: #e2e8f0;
+        --border: #334155;
+        --border-light: #1e293b;
+        --accent: #3b82f6;
+        --accent-hover: #60a5fa;
+        --accent-soft: rgba(59, 130, 246, 0.16);
+        --on-accent: #ffffff;
+        --danger: #f87171;
+        --danger-soft: rgba(248, 113, 113, 0.14);
+        --ok: #34d399;
+        --ok-soft: rgba(52, 211, 153, 0.14);
+        --warn: #fbbf24;
+        --warn-soft: rgba(251, 191, 36, 0.14);
+        --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .visually-hidden:where(:not(:focus-within, :active)) {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+      }
+
+      .skip-link {
+        position: fixed;
+        inset-block-start: 8px;
+        inset-inline-start: 8px;
+        z-index: 9999;
+        padding: 10px 14px;
+        border-radius: var(--radius-sm);
+        background: var(--accent);
+        color: var(--on-accent);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      /* App Shell */
+      .app-header {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 40;
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        padding: 10px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .brand-block {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .brand-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-inline-size: 40px;
+        min-block-size: 40px;
+        padding: 0 8px;
+        border-radius: var(--radius-sm);
+        background: var(--accent);
+        color: var(--on-accent);
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 0.4px;
+      }
+
+      .brand-title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 800;
+      }
+
+      .brand-sub {
+        margin: 0;
+        font-size: 12px;
+        color: var(--fg-muted);
+      }
+
+      .action-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .toolbar-sep {
+        inline-size: 1px;
+        block-size: 26px;
+        border-inline-start: 1px solid var(--border);
+        margin-inline: 2px;
+      }
+
+      .btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-inline-size: 44px;
+        min-block-size: 40px;
+        padding: 7px 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--bg-subtle);
+        color: var(--fg);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      @media (pointer: coarse) {
+        .btn {
+          min-block-size: 46px;
+        }
+      }
+
+      @media (hover: hover) {
+        .btn:hover {
+          border-color: var(--accent);
+        }
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--on-accent);
+      }
+
+      @media (hover: hover) {
+        .btn-primary:hover {
+          background: var(--accent-hover);
+        }
+      }
+
+      .btn-ok {
+        background: var(--ok-soft);
+        border-color: var(--ok);
+        color: var(--ok);
+      }
+
+      .btn-danger {
+        background: var(--danger-soft);
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+
+      .btn-sm {
+        min-inline-size: 32px;
+        min-block-size: 32px;
+        padding: 4px 9px;
+        font-size: 12px;
+      }
+
+      .status-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px 16px;
+        background: var(--bg-subtle);
+        border-bottom: 1px solid var(--border-light);
+        font-size: 12.5px;
+      }
+
+      .status-pills {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        font-weight: 600;
+      }
+
+      .pill.ok {
+        border-color: var(--ok);
+        background: var(--ok-soft);
+        color: var(--ok);
+      }
+
+      .pill.err {
+        border-color: var(--danger);
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+
+      .pill.warn {
+        border-color: var(--warn);
+        background: var(--warn-soft);
+        color: var(--warn);
+      }
+
+      /* 3-Column Workspace */
+      .workspace {
+        display: grid;
+        grid-template-columns: 245px minmax(0, 1fr) 430px;
+        align-items: start;
+        min-block-size: calc(100dvh - 110px);
+      }
+
+      .workspace.hide-preview {
+        grid-template-columns: 245px minmax(0, 1fr);
+      }
+
+      .workspace.hide-preview .preview-pane {
+        display: none;
+      }
+
+      @media (max-width: 1220px) {
+        .workspace {
+          grid-template-columns: 220px minmax(0, 1fr);
+        }
+        .preview-pane {
+          grid-column: 1 / -1;
+          border-inline-start: none;
+          border-top: 1px solid var(--border);
+        }
+      }
+
+      @media (max-width: 820px) {
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+        .nav-pane {
+          position: static;
+          border-inline-end: none;
+          border-bottom: 1px solid var(--border);
+        }
+      }
+
+      .nav-pane {
+        position: sticky;
+        inset-block-start: 62px;
+        max-block-size: calc(100dvh - 64px);
+        overflow-y: auto;
+        padding: 12px;
+        background: var(--bg-card);
+        border-inline-end: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .nav-search {
+        width: 100%;
+        min-block-size: 40px;
+        padding: 7px 10px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--bg);
+        color: var(--fg);
+        font: inherit;
+        font-size: max(1rem, 1em);
+      }
+
+      .nav-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .nav-btn {
+        width: 100%;
+        min-block-size: 40px;
+        padding: 7px 10px;
+        border-radius: var(--radius-sm);
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--fg-muted);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        text-align: start;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        cursor: pointer;
+      }
+
+      .nav-btn[aria-current='step'] {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      @media (hover: hover) {
+        .nav-btn:hover {
+          background: var(--bg-subtle);
+          color: var(--fg);
+        }
+      }
+
+      .nav-count {
+        font-size: 11px;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: var(--bg-subtle);
+        color: var(--fg-muted);
+      }
+
+      .editor-pane {
+        padding: 16px 20px 48px;
+        min-width: 0;
+      }
+
+      .drop-zone {
+        border: 2px dashed var(--border);
+        border-radius: var(--radius);
+        padding: 12px 16px;
+        margin-block-end: 16px;
+        background: var(--bg-card);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .drop-zone.is-dragover {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .section-heading-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-block-end: 14px;
+        padding-block-end: 10px;
+        border-bottom: 2px solid var(--border);
+      }
+
+      .section-heading-bar h2 {
+        margin: 0;
+        font-size: 19px;
+      }
+
+      .section-desc {
+        margin: 2px 0 0;
+        font-size: 12.5px;
+        color: var(--fg-muted);
+      }
+
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 14px 16px;
+        margin-block-end: 14px;
+      }
+
+      .card-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-block-end: 10px;
+        margin-block-end: 12px;
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      .card-title {
+        margin: 0;
+        font-size: 14.5px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .tag-id {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11.5px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      fieldset.group {
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-sm);
+        padding: 10px 12px;
+        margin: 0 0 12px;
+        min-width: 0;
+      }
+
+      fieldset.group legend {
+        padding: 0 6px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: var(--fg-muted);
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      @media (max-width: 720px) {
+        .grid-2,
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        margin-block-end: 10px;
+        min-width: 0;
+      }
+
+      .field label {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--fg);
+      }
+
+      .hint {
+        font-size: 11.5px;
+        color: var(--fg-muted);
+      }
+
+      .error-msg {
+        font-size: 11.5px;
+        color: var(--danger);
+        font-weight: 600;
+      }
+
+      .field input[type='text'],
+      .field input[type='url'],
+      .field input[type='date'],
+      .field input[type='number'],
+      .field select,
+      .field textarea {
+        width: 100%;
+        min-block-size: 40px;
+        padding: 7px 10px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--bg);
+        color: var(--fg);
+        font: inherit;
+        font-size: max(1rem, 1em);
+      }
+
+      .field textarea {
+        min-block-size: 72px;
+        resize: vertical;
+        line-height: 1.45;
+      }
+
+      .field :is(input, select, textarea):user-invalid,
+      .field :is(input, select, textarea).user-invalid-fallback,
+      .field :is(input, select, textarea)[aria-invalid='true'] {
+        border-color: var(--danger);
+        background: var(--danger-soft);
+      }
+
+      .check-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+        margin-block: 6px 10px;
+      }
+
+      .check-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-block-size: 36px;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .check-item input[type='checkbox'] {
+        inline-size: 18px;
+        block-size: 18px;
+        accent-color: var(--accent);
+      }
+
+      .overrides-box {
+        margin-block-start: 10px;
+        padding: 10px 12px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-light);
+      }
+
+      .overrides-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-block-end: 8px;
+      }
+
+      .override-card {
+        margin-block-start: 8px;
+        padding: 10px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+      }
+
+      .subitem-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .subitem-row {
+        padding: 10px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-light);
+      }
+
+      /* Right JSONC & Projection Preview Pane */
+      .preview-pane {
+        position: sticky;
+        inset-block-start: 62px;
+        block-size: calc(100dvh - 64px);
+        background: var(--bg-card);
+        border-inline-start: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .preview-tabs {
+        display: flex;
+        gap: 6px;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg-subtle);
+      }
+
+      .preview-controls {
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--border-light);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        font-size: 12px;
+      }
+
+      .preview-output {
+        flex: 1 1 auto;
+        margin: 0;
+        padding: 12px;
+        overflow: auto;
+        background: var(--bg-code);
+        color: var(--fg-code);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.48;
+        white-space: pre;
+        tab-size: 2;
+      }
+
+      .validation-list {
+        list-style: none;
+        padding: 0;
+        margin: 8px 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .validation-list li {
+        padding: 8px 10px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--danger);
+        background: var(--danger-soft);
+        font-size: 12.5px;
+      }
+
+      dialog {
+        max-width: min(760px, 94vw);
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--bg-card);
+        color: var(--fg);
+        padding: 18px;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+      }
+
+      dialog::backdrop {
+        background: rgba(15, 23, 42, 0.55);
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#editor-main" class="skip-link visually-hidden">Saltar al editor SSOT</a>
+
+    <header class="app-header">
+      <div class="brand-block">
+        <span class="brand-badge" aria-hidden="true">SSOT</span>
+        <div>
+          <h1 class="brand-title">Gestor Curricular 2D (`cv.jsonc`)</h1>
+          <p class="brand-sub">
+            Editor independiente sin dependencias · Regiones + Comentarios + Overrides por Perfil
+          </p>
+        </div>
+      </div>
+
+      <div role="toolbar" aria-label="Acciones del editor JSONC" class="action-toolbar">
+        <div role="group" aria-label="Carga y archivo" class="toolbar-group">
+          <button type="button" id="btn-open-file" class="btn">Abrir .jsonc</button>
+          <button type="button" id="btn-paste-modal" class="btn">Pegar JSONC</button>
+          <button
+            type="button"
+            id="btn-fetch-local"
+            class="btn"
+            title="Recargar ./data/cv.jsonc (requiere HTTP local)"
+          >
+            Recargar local
+          </button>
+        </div>
+        <span role="separator" aria-orientation="vertical" class="toolbar-sep"></span>
+        <div role="group" aria-label="Validación y salida" class="toolbar-group">
+          <button type="button" id="btn-validate" class="btn">Validar SSOT</button>
+          <button type="button" id="btn-copy-jsonc" class="btn btn-primary">Copiar JSONC</button>
+          <button type="button" id="btn-save-file" class="btn btn-ok">
+            Guardar / Descargar .jsonc
+          </button>
+        </div>
+        <span role="separator" aria-orientation="vertical" class="toolbar-sep"></span>
+        <div role="group" aria-label="Vista" class="toolbar-group">
+          <button type="button" id="btn-toggle-preview" class="btn" aria-pressed="true">
+            Vista previa
+          </button>
+          <button type="button" id="btn-toggle-theme" class="btn" aria-pressed="false">
+            Tema oscuro
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="status-banner">
+      <div class="status-pills">
+        <span id="status-source" class="pill">Fuente: plantilla inicial</span>
+        <span id="status-validation" class="pill ok">Esquema: pendiente</span>
+        <span id="status-stats" class="pill">0 perfiles · 0 experiencias</span>
+      </div>
+      <div>
+        <span id="live-status" role="status" class="pill" aria-live="polite">Listo</span>
+      </div>
+    </div>
+
+    <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+    <input
+      type="file"
+      id="file-input-hidden"
+      accept=".jsonc,.json,text/plain"
+      class="visually-hidden"
+    />
+
+    <div id="workspace" class="workspace">
+      <aside class="nav-pane" aria-label="Secciones del SSOT">
+        <search>
+          <label for="nav-filter" class="visually-hidden">Filtrar sección</label>
+          <input
+            id="nav-filter"
+            type="search"
+            class="nav-search"
+            placeholder="Filtrar sección o campo..."
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+          />
+        </search>
+        <nav aria-label="Secciones del currículum">
+          <ul id="section-nav-list" class="nav-list"></ul>
+        </nav>
+        <div class="card" style="padding: 10px; margin: 0">
+          <strong style="font-size: 12px">Opciones JSONC</strong>
+          <div class="check-row" style="margin-block: 6px 0; gap: 6px">
+            <label class="check-item" style="font-size: 12px">
+              <input type="checkbox" id="opt-include-regions" checked />
+              <span>Incluir `#region`</span>
+            </label>
+            <label class="check-item" style="font-size: 12px">
+              <input type="checkbox" id="opt-include-comments" checked />
+              <span>Incluir comentarios</span>
+            </label>
+          </div>
+          <button
+            type="button"
+            id="btn-reset-draft"
+            class="btn btn-sm btn-danger"
+            style="width: 100%; margin-top: 8px"
+          >
+            Limpiar borrador local
+          </button>
+        </div>
+      </aside>
+
+      <main id="editor-main" class="editor-pane" tabindex="-1">
+        <div id="drop-zone" class="drop-zone">
+          <div>
+            <strong>Arrastra y suelta aquí tu archivo <code>data/cv.jsonc</code></strong>
+            <div class="hint">
+              Todo el procesamiento es 100% local en el navegador (`file:///` compatible) con
+              autoguardado de borrador.
+            </div>
+          </div>
+          <button type="button" id="btn-drop-open" class="btn btn-sm">Seleccionar archivo</button>
+        </div>
+
+        <form id="ssot-form" novalidate>
+          <div id="section-container"></div>
+        </form>
+      </main>
+
+      <aside class="preview-pane" aria-label="Salida JSONC y proyección 2D">
+        <div class="preview-tabs">
+          <button type="button" id="tab-jsonc" class="btn btn-sm btn-primary" aria-pressed="true">
+            JSONC (.jsonc)
+          </button>
+          <button type="button" id="tab-projection" class="btn btn-sm" aria-pressed="false">
+            Proyección 2D
+          </button>
+          <button type="button" id="tab-errors" class="btn btn-sm" aria-pressed="false">
+            Validación (<span id="err-count">0</span>)
+          </button>
+        </div>
+        <div id="preview-proj-controls" class="preview-controls" hidden>
+          <label for="prev-profile">Perfil:</label>
+          <select id="prev-profile"></select>
+          <label for="prev-lang">Idioma:</label>
+          <select id="prev-lang">
+            <option value="es">ES</option>
+            <option value="en">EN</option>
+          </select>
+        </div>
+        <pre id="preview-code" class="preview-output" tabindex="0"></pre>
+        <div id="preview-errors-panel" style="padding: 12px; overflow: auto; display: none"></div>
+      </aside>
+    </div>
+
+    <dialog id="paste-dialog" aria-labelledby="paste-dialog-title">
+      <h2 id="paste-dialog-title" style="margin-top: 0">Importar / Pegar contenido JSONC o JSON</h2>
+      <p class="hint">
+        Se admiten comentarios <code>//</code>, bloques <code>/* ... */</code>, regiones
+        <code>#region</code> y comas finales.
+      </p>
+      <div class="field">
+        <label for="paste-textarea">Contenido JSONC</label>
+        <textarea
+          id="paste-textarea"
+          style="min-block-size: 260px; font-family: ui-monospace, monospace; font-size: 12px"
+          spellcheck="false"
+        ></textarea>
+      </div>
+      <div id="paste-error" class="error-msg" hidden></div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px">
+        <button type="button" id="btn-paste-cancel" class="btn">Cancelar</button>
+        <button type="button" id="btn-paste-apply" class="btn btn-primary">
+          Importar al editor
+        </button>
+      </div>
+    </dialog>
+
+    <script>
+      (function initCvEditor() {
+        'use strict';
+
+        const STORAGE_DRAFT_KEY = 'dbc_resume_ssot_editor_draft_v2';
+        const STORAGE_THEME_KEY = 'dbc_resume_ssot_editor_theme_v1';
+
+        // #region [ SECCIÓN ] 1. Motor JSONC, Regiones y Proyección 2D
+        const SECTION_DEFS = [
+          {
+            id: 'meta',
+            nav: '1. Metadatos y SEO',
+            desc: 'Versión, fecha, idioma/perfil por defecto, URLs y seoKnowsAbout.',
+            comment: 'Metadatos del proyecto, idioma/perfil por defecto, URLs canónicas y SEO.',
+          },
+          {
+            id: 'contact',
+            nav: '2. Contacto y Enlaces',
+            desc: 'Teléfono en partes, email en partes, ubicación y canales.',
+            comment: 'Datos de contacto, teléfono en partes, email y enlaces profesionales.',
+          },
+          {
+            id: 'profilesCatalog',
+            nav: '3. Catálogo de Perfiles',
+            desc: 'Perfiles 2D, orden de secciones, pdfTargetPages y metadata por perfil.',
+            comment: 'Definición de perfiles y pdfTargetPages.',
+          },
+          {
+            id: 'sections',
+            nav: '4. Secciones y Avatar',
+            desc: 'Orden maestro de bloques, clases CSS y textos del Journey Avatar.',
+            comment:
+              'Orden maestro, clases CSS, etiquetas ScrollSpy y discursos de Journey Avatar.',
+          },
+          {
+            id: 'profile',
+            nav: '5. Perfil Profesional',
+            desc: 'Párrafos introductorios (Markdown inline) y overrides por perfil.',
+            comment: 'Párrafos introductorios con soporte Markdown inline y overrides por perfil.',
+          },
+          {
+            id: 'highlights',
+            nav: '6. Logros Clave',
+            desc: 'Impacto cuantitativo destacado con tags y overrides por perfil.',
+            comment: 'Impacto cuantitativo destacado con tags y overrides por perfil.',
+          },
+          {
+            id: 'experience',
+            nav: '7. Experiencia',
+            desc: 'Puestos, citas, bullets con ID estable y reescritura por perfil.',
+            comment:
+              'Trayectoria cronológica con base canónica, bullets por ID y reframing por perfil.',
+          },
+          {
+            id: 'stack',
+            nav: '8. Stack Tecnológico',
+            desc: 'Dominios técnicos, badges interactivos y adaptación por perfil.',
+            comment: 'Dominios técnicos, badges interactivos y adaptación por perfil.',
+          },
+          {
+            id: 'projects',
+            nav: '9. Proyectos',
+            desc: 'Proyectos e iniciativas con visibilidad y texto adaptado por perfil.',
+            comment:
+              'Iniciativas open-source y producto con visibilidad y texto adaptado por perfil.',
+          },
+          {
+            id: 'education',
+            nav: '10. Formación y Tutoría',
+            desc: 'Titulaciones oficiales, certificaciones, gestión y tutoría.',
+            comment: 'Titulaciones oficiales, certificaciones técnicas, gestión y tutoría.',
+          },
+          {
+            id: 'languages',
+            nav: '11. Idiomas',
+            desc: 'Idiomas y niveles MCER/CEFR.',
+            comment: 'Idiomas y nivel MCER/CEFR.',
+          },
+          {
+            id: 'closing',
+            nav: '12. Cierre y Comentarios',
+            desc: 'Nota final impresa, enlaces web y cabecera/notas de regiones JSONC.',
+            comment: 'Disponibilidad, referencias y enlace de versión web imprimible.',
+          },
+        ];
+
+        const JSONC_SECTION_LABELS = {
+          meta: '1. Metadatos y Configuración Global',
+          contact: '2. Contacto y Enlaces',
+          profilesCatalog: '3. Catálogo de Perfiles',
+          sections: '4. Secciones y Navegación',
+          profile: '5. Perfil Profesional',
+          highlights: '6. Logros Clave',
+          experience: '7. Experiencia Profesional',
+          stack: '8. Stack Tecnológico',
+          projects: '9. Proyectos Destacados',
+          education: '10. Formación, Certificaciones y Tutoría',
+          languages: '11. Idiomas',
+          closing: '12. Nota de Cierre',
+        };
+
+        function f_strip_jsonc_comments(rawText) {
+          if (!rawText) return '';
+          let out = '';
+          const n = rawText.length;
+          let i = 0;
+          let inString = false;
+          while (i < n) {
+            const ch = rawText[i];
+            if (inString) {
+              out += ch;
+              if (ch === '\\' && i + 1 < n) {
+                out += rawText[i + 1];
+                i += 2;
+                continue;
+              }
+              if (ch === '"') inString = false;
+              i += 1;
+              continue;
+            }
+            if (ch === '"') {
+              inString = true;
+              out += ch;
+              i += 1;
+              continue;
+            }
+            if (ch === '/' && i + 1 < n) {
+              const nxt = rawText[i + 1];
+              if (nxt === '/') {
+                i += 2;
+                while (i < n && rawText[i] !== '\n' && rawText[i] !== '\r') i += 1;
+                continue;
+              }
+              if (nxt === '*') {
+                i += 2;
+                while (i + 1 < n && !(rawText[i] === '*' && rawText[i + 1] === '/')) {
+                  if (rawText[i] === '\n') out += '\n';
+                  i += 1;
+                }
+                i += 2;
+                continue;
+              }
+            }
+            out += ch;
+            i += 1;
+          }
+
+          let cleaned = '';
+          const m = out.length;
+          let j = 0;
+          let inStr2 = false;
+          while (j < m) {
+            const c = out[j];
+            if (inStr2) {
+              cleaned += c;
+              if (c === '\\' && j + 1 < m) {
+                cleaned += out[j + 1];
+                j += 2;
+                continue;
+              }
+              if (c === '"') inStr2 = false;
+              j += 1;
+              continue;
+            }
+            if (c === '"') {
+              inStr2 = true;
+              cleaned += c;
+              j += 1;
+              continue;
+            }
+            if (c === ',') {
+              let k = j + 1;
+              while (k < m && ' \t\r\n'.includes(out[k])) k += 1;
+              if (k < m && (out[k] === '}' || out[k] === ']')) {
+                j += 1;
+                continue;
+              }
+            }
+            cleaned += c;
+            j += 1;
+          }
+          return cleaned;
+        }
+
+        function f_extraer_comentarios_jsonc(rawText) {
+          const lines = String(rawText || '').split(/\r?\n/);
+          const headerLines = [];
+          const sectionNotes = {};
+          let pastRoot = false;
+          let currentSection = null;
+          let pendingNotes = [];
+
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!pastRoot) {
+              if (trimmed === '{') {
+                pastRoot = true;
+              } else if (trimmed.startsWith('//')) {
+                headerLines.push(line.replace(/^\s*/, ''));
+              }
+              continue;
+            }
+            const regionMatch = trimmed.match(/^\/\/\s*#region\s+\[[^\]]+\]\s+(.+)$/);
+            if (regionMatch) {
+              const foundEntry = Object.entries(JSONC_SECTION_LABELS).find(([, lbl]) =>
+                regionMatch[1].startsWith(lbl),
+              );
+              currentSection = foundEntry ? foundEntry[0] : null;
+              pendingNotes = [];
+              continue;
+            }
+            if (/^\/\/\s*#endregion\b/.test(trimmed)) {
+              currentSection = null;
+              pendingNotes = [];
+              continue;
+            }
+            if (currentSection && trimmed.startsWith('//')) {
+              pendingNotes.push(trimmed.replace(/^\/\/\s?/, ''));
+              continue;
+            }
+            const propMatch = trimmed.match(/^"([a-zA-Z0-9_$]+)"\s*:/);
+            if (propMatch && pendingNotes.length) {
+              sectionNotes[propMatch[1]] = pendingNotes.join('\n');
+              pendingNotes = [];
+              currentSection = null;
+            }
+          }
+          return {
+            customHeader: headerLines.join('\n'),
+            sectionNotes,
+          };
+        }
+
+        function f_serializar_a_jsonc(cvData, options) {
+          const includeRegions = options.includeRegions !== false;
+          const includeComments = options.includeComments !== false;
+          const sectionNotes = options.sectionNotes || {};
+          const meta = cvData.meta || {};
+          const lines = [];
+
+          if (includeComments) {
+            const headerTxt =
+              (options.customHeader && options.customHeader.trim()) ||
+              `// @file cv.jsonc | @project ${meta.project || 'DBC - Resume'} | @version ${meta.version || 'v2.0.0'} | @date ${meta.date || ''}\n` +
+                '// SSOT Curricular Bidimensional (Perfil × Idioma) — Base Canónica + Overrides Dispersos + Hojas { es, en }';
+            headerTxt.split(/\r?\n/).forEach(line => {
+              lines.push(line.trimStart().startsWith('//') ? line : `// ${line}`);
+            });
+          }
+
+          lines.push('{');
+          const rootEntries = [];
+          if ('$schema' in cvData) rootEntries.push(['$schema', cvData.$schema]);
+          const orderedKeys = SECTION_DEFS.map(s => s.id);
+          const knownKeys = new Set(['$schema', ...orderedKeys]);
+          orderedKeys.forEach(key => {
+            if (key in cvData) rootEntries.push([key, cvData[key]]);
+          });
+          Object.keys(cvData).forEach(key => {
+            if (!knownKeys.has(key)) rootEntries.push([key, cvData[key]]);
+          });
+
+          const descMap = Object.fromEntries(SECTION_DEFS.map(s => [s.id, s.comment]));
+          rootEntries.forEach(([key, val], idx) => {
+            const isLast = idx === rootEntries.length - 1;
+            const comma = isLast ? '' : ',';
+            if (key === '$schema') {
+              lines.push(`  "$schema": ${JSON.stringify(val)}${comma}`);
+              return;
+            }
+            const label = JSONC_SECTION_LABELS[key] || key;
+            if (includeRegions) lines.push(`  // #region [ SECCIÓN ] ${label}`);
+            if (includeComments) {
+              const note = sectionNotes[key] || descMap[key] || '';
+              if (note) {
+                String(note)
+                  .split(/\r?\n/)
+                  .forEach(nl => lines.push(`  // ${nl}`));
+              }
+            }
+            const dumpedLines = JSON.stringify(val, null, 2).split('\n');
+            dumpedLines.forEach((dl, dIdx) => {
+              if (dIdx === 0) {
+                const suffix = dumpedLines.length === 1 ? comma : '';
+                lines.push(`  ${JSON.stringify(key)}: ${dl}${suffix}`);
+              } else {
+                const suffix = dIdx === dumpedLines.length - 1 ? comma : '';
+                lines.push(`  ${dl}${suffix}`);
+              }
+            });
+            if (includeRegions) lines.push(`  // #endregion [ SECCIÓN ] ${label}: FIN`);
+            if (!isLast) lines.push('');
+          });
+          lines.push('}');
+          return `${lines.join('\n')}\n`;
+        }
+
+        function resolveLeaf(obj, lang) {
+          if (obj && typeof obj === 'object' && 'es' in obj && 'en' in obj) {
+            return obj[lang] || obj.en || '';
+          }
+          return obj;
+        }
+
+        function mergeEntity(entity, profileId, showAll) {
+          if (showAll && entity.excludeFromAll) return null;
+          const base = Object.assign({}, entity.default || {});
+          const override = (entity.profiles && entity.profiles[profileId]) || {};
+          const merged = Object.assign({}, base);
+          Object.keys(override).forEach(k => {
+            if (k !== 'bullets') merged[k] = override[k];
+          });
+          if (showAll) merged.visible = true;
+          else if (merged.visible === false) return null;
+
+          if (Array.isArray(base.bullets)) {
+            const bulletOverrides = override.bullets || {};
+            const resolvedBullets = [];
+            base.bullets.forEach(b => {
+              const ov = bulletOverrides[b.id] || {};
+              const bm = Object.assign({}, b.default || {}, ov);
+              if (showAll) {
+                if (b.excludeFromAll) return;
+                bm.visible = true;
+              } else if (bm.visible === false) {
+                return;
+              }
+              resolvedBullets.push({
+                id: b.id,
+                compact: bm.compact !== undefined ? bm.compact : true,
+                weight: bm.weight !== undefined ? bm.weight : 100,
+                text: bm.text,
+              });
+            });
+            resolvedBullets.sort((a, b) => a.weight - b.weight);
+            merged.bullets = resolvedBullets;
+          }
+          return merged;
+        }
+
+        function f_proyectar_cv_por_perfil(cvData, profileId, lang) {
+          const catalog = cvData.profilesCatalog || [];
+          const defaultVar =
+            (cvData.meta && cvData.meta.defaultVariant) ||
+            (catalog[0] && catalog[0].id) ||
+            'implantacion';
+          const profCfg = catalog.find(p => p.id === profileId) ||
+            catalog.find(p => p.id === defaultVar) ||
+            catalog[0] || { id: 'all', showAll: true };
+          const activeId = profCfg.id;
+          const showAll = Boolean(profCfg.showAll);
+
+          const secOrder = Array.isArray(profCfg.sectionOrder) ? profCfg.sectionOrder : [];
+          const secRank = Object.fromEntries(secOrder.map((sid, idx) => [sid, idx]));
+          const sections = [...(cvData.sections || [])]
+            .map(sec => ({
+              id: sec.id,
+              order: sec.id in secRank ? secRank[sec.id] + 1 : 900 + (sec.order || 99),
+              title: resolveLeaf(sec.title, lang),
+            }))
+            .sort((a, b) => a.order - b.order);
+
+          const projectList = items =>
+            (items || [])
+              .map(it => {
+                const m = mergeEntity(it, activeId, showAll);
+                return m
+                  ? {
+                      id: it.id,
+                      weight: m.weight ?? 100,
+                      compact: m.compact ?? true,
+                      text: resolveLeaf(m.text, lang),
+                    }
+                  : null;
+              })
+              .filter(Boolean)
+              .sort((a, b) => a.weight - b.weight);
+
+          const experience = (cvData.experience || [])
+            .map(exp => {
+              const m = mergeEntity(exp, activeId, showAll);
+              if (!m) return null;
+              return {
+                id: exp.id,
+                weight: m.weight ?? 100,
+                compact: m.compact ?? true,
+                role: resolveLeaf(m.role, lang),
+                company: resolveLeaf(m.company, lang),
+                date: resolveLeaf(m.date, lang),
+                bullets: (m.bullets || []).map(b => ({
+                  id: b.id,
+                  compact: b.compact,
+                  text: resolveLeaf(b.text, lang),
+                })),
+              };
+            })
+            .filter(Boolean)
+            .sort((a, b) => a.weight - b.weight);
+
+          return {
+            profile: {
+              id: activeId,
+              roleTitle: resolveLeaf(profCfg.roleTitle, lang),
+              pdfTargetPages: profCfg.pdfTargetPages || 2,
+            },
+            lang,
+            sectionsOrder: sections.map(s => s.id),
+            profileParagraphs: projectList((cvData.profile && cvData.profile.paragraphs) || []),
+            highlights: projectList((cvData.highlights && cvData.highlights.items) || []),
+            experience,
+            projects: projectList(cvData.projects || []),
+          };
+        }
+        // #endregion [ SECCIÓN ] 1. Motor JSONC, Regiones y Proyección 2D: FIN
+
+        // #region [ SECCIÓN ] 2. Validador SSOT y Plantilla Base
+        const FORBIDDEN_LEAF_KEYS = new Set([
+          'id',
+          'visible',
+          'compact',
+          'weight',
+          'tags',
+          'stack',
+          'startDate',
+          'endDate',
+          'variants',
+        ]);
+
+        function f_validar_ssot(cv) {
+          const errs = [];
+          const pushErr = (section, msg) => errs.push({ section, msg });
+          if (!cv || typeof cv !== 'object') {
+            pushErr('meta', 'La raíz debe ser un objeto JSON.');
+            return errs;
+          }
+          const m = cv.meta || {};
+          if (!/^v\d+\.\d+\.\d+$/.test(m.version || ''))
+            pushErr('meta', 'meta.version debe cumplir vX.Y.Z');
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(m.date || ''))
+            pushErr('meta', 'meta.date debe cumplir YYYY-MM-DD');
+          if (!/^https?:\/\//.test(m.canonicalUrl || ''))
+            pushErr('meta', 'meta.canonicalUrl debe empezar por http:// o https://');
+          if (!/^https?:\/\//.test(m.ogImage || ''))
+            pushErr('meta', 'meta.ogImage debe empezar por http:// o https://');
+
+          const c = cv.contact || {};
+          if (!c.nombreCompleto) pushErr('contact', 'contact.nombreCompleto obligatorio.');
+          if (
+            !Array.isArray(c.emailPartes) ||
+            c.emailPartes.length !== 2 ||
+            !c.emailPartes[0] ||
+            !c.emailPartes[1]
+          ) {
+            pushErr('contact', 'contact.emailPartes debe tener exactamente 2 segmentos no vacíos.');
+          }
+          if (!/^[A-Z]{2}$/.test(c.paisCodigo || ''))
+            pushErr(
+              'contact',
+              'contact.paisCodigo debe ser código ISO de 2 letras mayúsculas (ej. ES).',
+            );
+
+          const catalog = cv.profilesCatalog || [];
+          if (!catalog.length)
+            pushErr('profilesCatalog', 'Debe existir al menos un perfil en profilesCatalog.');
+          const catIds = new Set(catalog.map(p => p.id));
+          if (!catIds.has(m.defaultVariant))
+            pushErr(
+              'meta',
+              `meta.defaultVariant "${m.defaultVariant}" no existe en profilesCatalog.`,
+            );
+
+          catalog.forEach(p => {
+            if (!/^[a-z0-9_-]+$/.test(p.id || ''))
+              pushErr('profilesCatalog', `ID de perfil inválido: "${p.id}"`);
+            const pages = Number(p.pdfTargetPages);
+            if (!Number.isInteger(pages) || pages < 1 || pages > 6)
+              pushErr(
+                'profilesCatalog',
+                `Perfil "${p.id}": pdfTargetPages debe estar entre 1 y 6.`,
+              );
+          });
+
+          (cv.experience || []).forEach(exp => {
+            const isoRe = /^\d{4}-\d{2}(-\d{2})?$|^$/;
+            if (!isoRe.test(exp.startDate || '') || !isoRe.test(exp.endDate || '')) {
+              pushErr(
+                'experience',
+                `Experiencia "${exp.id}": startDate/endDate deben ser YYYY-MM o YYYY-MM-DD.`,
+              );
+            }
+          });
+
+          function walkLeaves(node, path, topSec) {
+            if (Array.isArray(node)) {
+              node.forEach((item, idx) => walkLeaves(item, `${path}[${idx}]`, topSec));
+              return;
+            }
+            if (node && typeof node === 'object') {
+              const keys = Object.keys(node);
+              if (keys.includes('es') || keys.includes('en')) {
+                const extras = keys.filter(k => k !== 'es' && k !== 'en');
+                const forbidden = extras.filter(k => FORBIDDEN_LEAF_KEYS.has(k));
+                if (forbidden.length)
+                  pushErr(
+                    topSec,
+                    `${path}: claves estructurales prohibidas en hoja {es, en}: ${forbidden.join(', ')}`,
+                  );
+                if (extras.length > forbidden.length)
+                  pushErr(
+                    topSec,
+                    `${path}: claves no permitidas en hoja {es, en}: ${extras.join(', ')}`,
+                  );
+                const allowEmpty = path.endsWith('.title');
+                ['es', 'en'].forEach(l => {
+                  if (typeof node[l] !== 'string')
+                    pushErr(topSec, `${path}: falta clave '${l}' como string.`);
+                  else if (!allowEmpty && !node[l].trim())
+                    pushErr(topSec, `${path}.${l}: no puede estar vacío.`);
+                });
+                return;
+              }
+              keys.forEach(k =>
+                walkLeaves(node[k], `${path}.${k}`, topSec === 'root' ? k : topSec),
+              );
+            }
+          }
+          walkLeaves(cv, 'root', 'root');
+          return errs;
+        }
+
+        function f_crear_plantilla_base() {
+          return {
+            $schema: '../schemas/cv.schema.json',
+            meta: {
+              project: 'DBC - Resume',
+              version: 'v2.0.0',
+              date: '2026-11-25',
+              author: 'barjad',
+              defaultLang: 'es',
+              defaultVariant: 'implantacion',
+              canonicalUrl: 'https://barjad-cloud.github.io/resume/',
+              ogImage: 'https://barjad-cloud.github.io/resume/assets/img/daniel_barja_photo.png',
+              metaDescription: { es: 'Descripción ES', en: 'Description EN' },
+              seoKnowsAbout: ['SQL', 'TypeScript'],
+            },
+            contact: {
+              nombreCompleto: 'Daniel Barja Centeno',
+              nombreVcard: 'Barja Centeno;Daniel;;;',
+              telefonoPartes: ['+34', '600', '000', '000'],
+              emailPartes: ['usuario', 'ejemplo.com'],
+              linkedinUrl: 'https://www.linkedin.com/',
+              githubUrl: 'https://github.com/',
+              webUrl: 'https://barjad-cloud.github.io/resume/',
+              ciudad: 'A Coruña',
+              region: 'Galicia',
+              paisCodigo: 'ES',
+              ubicacion: { es: 'A Coruña, España', en: 'A Coruña, Spain' },
+              disponibilidad: { es: 'Remoto', en: 'Remote' },
+              recomendaciones: { es: 'Referencias disponibles', en: 'References available' },
+            },
+            profilesCatalog: [
+              {
+                id: 'all',
+                showAll: true,
+                generatePdf: true,
+                label: { es: 'Todo', en: 'All' },
+                roleTitle: { es: 'Perfil Completo', en: 'Complete Profile' },
+                metaTitle: { es: 'CV Completo', en: 'Full Resume' },
+                headline: { es: 'Resumen completo', en: 'Full headline' },
+                sectionOrder: [
+                  'profile',
+                  'highlights',
+                  'experience',
+                  'stack',
+                  'projects',
+                  'education',
+                  'languages',
+                ],
+                highlightTags: [],
+                targetKeywordsVisible: [],
+                contactSubject: { es: 'Contacto CV', en: 'Resume Inquiry' },
+                pdfTargetPages: 2,
+              },
+              {
+                id: 'implantacion',
+                showAll: false,
+                generatePdf: true,
+                label: { es: 'Analista / Implantación', en: 'Analyst / Implementation' },
+                roleTitle: { es: 'Analista Funcional', en: 'Functional Analyst' },
+                metaTitle: { es: 'CV Analista', en: 'Analyst Resume' },
+                headline: { es: 'Titular enfocado', en: 'Focused headline' },
+                sectionOrder: [
+                  'profile',
+                  'highlights',
+                  'experience',
+                  'stack',
+                  'projects',
+                  'education',
+                  'languages',
+                ],
+                highlightTags: ['sql'],
+                targetKeywordsVisible: ['SQL'],
+                contactSubject: { es: 'Contacto Analista', en: 'Analyst Inquiry' },
+                pdfTargetPages: 2,
+              },
+            ],
+            sections: [
+              {
+                id: 'profile',
+                order: 1,
+                label: { es: 'Perfil', en: 'Profile' },
+                title: { es: 'Perfil', en: 'Profile' },
+                speech: { es: 'Perfil', en: 'Profile' },
+                layout: 'prose',
+                customClass: '',
+                containerClass: '',
+                collapsible: true,
+                hasFilterBadge: false,
+                pageBreakBefore: false,
+              },
+            ],
+            profile: { paragraphs: [] },
+            highlights: { items: [] },
+            experience: [],
+            stack: {
+              noMatches: { es: 'Sin coincidencias', en: 'No matches' },
+              resetFilter: { es: 'Mostrar todo', en: 'Show all' },
+              domains: [],
+            },
+            projects: [],
+            education: {
+              degrees: [],
+              certifications: {
+                headerId: 'certifications-heading',
+                header: { es: 'Certificaciones', en: 'Certifications' },
+                items: [],
+              },
+              management: {
+                headerId: 'management-heading',
+                header: { es: 'Gestión', en: 'Management' },
+                sublistClass: 'edu-sublist',
+                items: [],
+              },
+              tutoring: {
+                id: 'tutoring',
+                tags: [],
+                excludeFromAll: false,
+                default: {
+                  visible: true,
+                  compact: true,
+                  weight: 10,
+                  text: { es: 'Tutoría', en: 'Tutoring' },
+                },
+                profiles: {},
+              },
+            },
+            languages: [
+              {
+                id: 'es',
+                name: { es: 'Español', en: 'Spanish' },
+                level: { es: 'Nativo', en: 'Native' },
+                cefr: 'Native',
+              },
+            ],
+            closing: {
+              availability: { es: 'Disponibilidad inmediata', en: 'Immediate availability' },
+              references: { es: 'Referencias bajo solicitud', en: 'References on request' },
+              webLabel: { es: 'Web:', en: 'Web:' },
+              webUrl: 'https://barjad-cloud.github.io/resume/',
+              webDisplay: 'barjad-cloud.github.io/resume',
+            },
+          };
+        }
+        // #endregion [ SECCIÓN ] 2. Validador SSOT y Plantilla Base: FIN
+
+        // #region [ SECCIÓN ] 3. Estado UI y Helpers DOM Seguros
+        const state = {
+          cv: f_crear_plantilla_base(),
+          activeSection: 'meta',
+          navQuery: '',
+          includeRegions: true,
+          includeComments: true,
+          customHeader: '',
+          sectionNotes: {},
+          previewTab: 'jsonc',
+          fileHandle: null,
+          sourceLabel: 'plantilla inicial',
+          lastCopiedMsg: '',
+        };
+
+        const elContainer = document.getElementById('section-container');
+        const elNavList = document.getElementById('section-nav-list');
+        const elPreviewCode = document.getElementById('preview-code');
+        const elPreviewErrors = document.getElementById('preview-errors-panel');
+        const elProjControls = document.getElementById('preview-proj-controls');
+        const elPrevProfile = document.getElementById('prev-profile');
+        const elPrevLang = document.getElementById('prev-lang');
+        const elLiveStatus = document.getElementById('live-status');
+        const elAnnouncer = document.getElementById('live-announcer');
+
+        let uidCounter = 1;
+        function nextId(prefix) {
+          uidCounter += 1;
+          return `${prefix}-${uidCounter}`;
+        }
+
+        function setLiveMessage(msg) {
+          let out = msg;
+          if (out === state.lastCopiedMsg) out += '\u00A0';
+          state.lastCopiedMsg = msg;
+          elLiveStatus.textContent = out;
+          elAnnouncer.textContent = '';
+          requestAnimationFrame(() => {
+            elAnnouncer.textContent = out;
+          });
+        }
+
+        function h(tag, attrs, children) {
+          const el = document.createElement(tag);
+          if (attrs) {
+            Object.entries(attrs).forEach(([k, v]) => {
+              if (v === undefined || v === null) return;
+              if (k === 'class') el.className = v;
+              else if (k === 'text') el.textContent = v;
+              else if (k === 'on') {
+                Object.entries(v).forEach(([evt, fn]) => el.addEventListener(evt, fn));
+              } else {
+                el.setAttribute(k, String(v));
+              }
+            });
+          }
+          if (children) {
+            (Array.isArray(children) ? children : [children]).forEach(ch => {
+              if (ch === null || ch === undefined) return;
+              el.appendChild(typeof ch === 'string' ? document.createTextNode(ch) : ch);
+            });
+          }
+          return el;
+        }
+
+        function saveDraft() {
+          try {
+            localStorage.setItem(
+              STORAGE_DRAFT_KEY,
+              JSON.stringify({
+                cv: state.cv,
+                customHeader: state.customHeader,
+                sectionNotes: state.sectionNotes,
+                sourceLabel: state.sourceLabel,
+              }),
+            );
+          } catch (_err) {}
+        }
+
+        function loadDraftIfAny() {
+          try {
+            const raw = localStorage.getItem(STORAGE_DRAFT_KEY);
+            if (!raw) return false;
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.cv && parsed.cv.meta) {
+              state.cv = parsed.cv;
+              state.customHeader = parsed.customHeader || '';
+              state.sectionNotes = parsed.sectionNotes || {};
+              state.sourceLabel = (parsed.sourceLabel || 'borrador local') + ' (borrador)';
+              return true;
+            }
+          } catch (_err) {}
+          return false;
+        }
+
+        function getProfileIds() {
+          return (state.cv.profilesCatalog || []).map(p => p.id);
+        }
+
+        function makeField(opts) {
+          const id = nextId('fld');
+          const errId = `${id}-err`;
+          const wrap = h('div', { class: 'field' });
+          const lbl = h('label', { for: id, text: opts.label });
+          if (opts.required) lbl.appendChild(h('span', { 'aria-hidden': 'true', text: ' *' }));
+          wrap.appendChild(lbl);
+
+          let ctrl;
+          if (opts.type === 'textarea') {
+            ctrl = h('textarea', {
+              id,
+              name: opts.name || id,
+              'aria-invalid': 'false',
+              'data-error': errId,
+            });
+            ctrl.value = opts.value ?? '';
+          } else if (opts.type === 'select') {
+            ctrl = h('select', { id, name: opts.name || id, 'aria-invalid': 'false' });
+            (opts.options || []).forEach(optVal => {
+              const o = typeof optVal === 'object' ? optVal : { value: optVal, label: optVal };
+              const opEl = h('option', { value: o.value, text: o.label });
+              if (String(o.value) === String(opts.value ?? '')) opEl.selected = true;
+              ctrl.appendChild(opEl);
+            });
+          } else {
+            ctrl = h('input', {
+              id,
+              name: opts.name || id,
+              type: opts.type || 'text',
+              'aria-invalid': 'false',
+              'data-error': errId,
+            });
+            ctrl.value = opts.value ?? '';
+          }
+
+          if (opts.required) ctrl.required = true;
+          if (opts.pattern) ctrl.setAttribute('pattern', opts.pattern);
+          if (opts.min !== undefined) ctrl.setAttribute('min', String(opts.min));
+          if (opts.max !== undefined) ctrl.setAttribute('max', String(opts.max));
+          if (opts.step !== undefined) ctrl.setAttribute('step', String(opts.step));
+          if (opts.placeholder) ctrl.placeholder = opts.placeholder;
+          if (opts.codeField) {
+            ctrl.setAttribute('autocorrect', 'off');
+            ctrl.setAttribute('autocapitalize', 'none');
+            ctrl.setAttribute('spellcheck', 'false');
+          }
+
+          const errEl = h('span', { id: errId, class: 'error-msg', hidden: '' });
+
+          const updateFromCtrl = () => {
+            let val = ctrl.value;
+            if (opts.type === 'number') val = val === '' ? 0 : Number(val);
+            else if (opts.csv)
+              val = val
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean);
+            opts.onChange(val);
+            ctrl.setCustomValidity('');
+            const ok = ctrl.validity.valid;
+            if (ok) {
+              ctrl.setAttribute('aria-invalid', 'false');
+              ctrl.classList.remove('user-invalid-fallback');
+              ctrl.removeAttribute('aria-describedby');
+              errEl.hidden = true;
+              errEl.textContent = '';
+            }
+            refreshStatusAndPreview(false);
+            saveDraft();
+          };
+
+          ctrl.addEventListener(opts.type === 'select' ? 'change' : 'input', updateFromCtrl);
+          ctrl.addEventListener('blur', () => {
+            const valid = ctrl.validity.valid;
+            ctrl.classList.toggle('user-invalid-fallback', !valid);
+            ctrl.setAttribute('aria-invalid', valid ? 'false' : 'true');
+            if (!valid) {
+              errEl.textContent = opts.errorText || ctrl.validationMessage || 'Valor inválido';
+              errEl.hidden = false;
+              ctrl.setAttribute('aria-describedby', errId);
+            } else {
+              errEl.hidden = true;
+              ctrl.removeAttribute('aria-describedby');
+            }
+          });
+
+          wrap.appendChild(ctrl);
+          if (opts.hint) wrap.appendChild(h('span', { class: 'hint', text: opts.hint }));
+          wrap.appendChild(errEl);
+          return wrap;
+        }
+
+        function makeCheckbox(labelTxt, checked, onChange) {
+          const id = nextId('chk');
+          const inp = h('input', { type: 'checkbox', id });
+          inp.checked = Boolean(checked);
+          inp.addEventListener('change', () => {
+            onChange(inp.checked);
+            refreshStatusAndPreview(false);
+            saveDraft();
+          });
+          return h('label', { class: 'check-item', for: id }, [inp, h('span', { text: labelTxt })]);
+        }
+
+        function makeBilingualRow(labelPrefix, leafObj, multiline, required) {
+          const row = h('div', { class: 'grid-2' });
+          const fieldType = multiline ? 'textarea' : 'text';
+          row.appendChild(
+            makeField({
+              label: `${labelPrefix} (ES)`,
+              type: fieldType,
+              value: leafObj.es || '',
+              required,
+              onChange: v => {
+                leafObj.es = v;
+              },
+            }),
+          );
+          row.appendChild(
+            makeField({
+              label: `${labelPrefix} (EN)`,
+              type: fieldType,
+              value: leafObj.en || '',
+              required,
+              onChange: v => {
+                leafObj.en = v;
+              },
+            }),
+          );
+          return row;
+        }
+
+        function moveItem(arr, idx, delta) {
+          const target = idx + delta;
+          if (target < 0 || target >= arr.length) return;
+          const tmp = arr[idx];
+          arr[idx] = arr[target];
+          arr[target] = tmp;
+          renderCurrentSection();
+          refreshStatusAndPreview(true);
+          saveDraft();
+        }
+        // #endregion [ SECCIÓN ] 3. Estado UI y Helpers DOM Seguros: FIN
+
+        // #region [ SECCIÓN ] 4. Editor de Overrides por Perfil
+        function renderOverridesPanel(entity, mode) {
+          if (!entity.profiles || typeof entity.profiles !== 'object') entity.profiles = {};
+          const box = h('div', { class: 'overrides-box' });
+          const header = h('div', { class: 'overrides-header' });
+          header.appendChild(h('strong', { text: 'Overrides por perfil (profiles.<id>)' }));
+
+          const availIds = getProfileIds().filter(pid => pid !== 'all');
+          const missingIds = availIds.filter(pid => !(pid in entity.profiles));
+          if (missingIds.length) {
+            const addSel = h('select', { 'aria-label': 'Perfil para override' });
+            missingIds.forEach(pid => addSel.appendChild(h('option', { value: pid, text: pid })));
+            const addBtn = h('button', {
+              type: 'button',
+              class: 'btn btn-sm',
+              text: '+ Override perfil',
+              on: {
+                click: () => {
+                  const chosen = addSel.value;
+                  if (!chosen) return;
+                  entity.profiles[chosen] = {};
+                  renderCurrentSection();
+                  refreshStatusAndPreview(true);
+                  saveDraft();
+                },
+              },
+            });
+            const grp = h('div', { style: 'display:flex; gap:6px; align-items:center' }, [
+              addSel,
+              addBtn,
+            ]);
+            header.appendChild(grp);
+          }
+          box.appendChild(header);
+
+          const activeOvKeys = Object.keys(entity.profiles);
+          if (!activeOvKeys.length) {
+            box.appendChild(
+              h('p', {
+                class: 'hint',
+                style: 'margin:0',
+                text: 'Sin overrides específicos: hereda default para todos los perfiles.',
+              }),
+            );
+            return box;
+          }
+
+          activeOvKeys.forEach(pid => {
+            const ov = entity.profiles[pid];
+            const card = h('div', { class: 'override-card' });
+            const top = h(
+              'div',
+              {
+                style:
+                  'display:flex; justify-content:space-between; align-items:center; margin-bottom:8px',
+              },
+              [
+                h('span', { class: 'tag-id', text: `profiles.${pid}` }),
+                h('button', {
+                  type: 'button',
+                  class: 'btn btn-sm btn-danger',
+                  text: 'Quitar override',
+                  on: {
+                    click: () => {
+                      delete entity.profiles[pid];
+                      if (Object.keys(entity.profiles).length === 0 && mode === 'degree')
+                        delete entity.profiles;
+                      renderCurrentSection();
+                      refreshStatusAndPreview(true);
+                      saveDraft();
+                    },
+                  },
+                }),
+              ],
+            );
+            card.appendChild(top);
+
+            const triRow = h('div', { class: 'grid-3' });
+            triRow.appendChild(
+              makeField({
+                label: 'visible',
+                type: 'select',
+                value: ov.visible === undefined ? '__inherit__' : String(ov.visible),
+                options: [
+                  { value: '__inherit__', label: '(heredar default)' },
+                  { value: 'true', label: 'true (mostrar)' },
+                  { value: 'false', label: 'false (ocultar)' },
+                ],
+                onChange: v => {
+                  if (v === '__inherit__') delete ov.visible;
+                  else ov.visible = v === 'true';
+                },
+              }),
+            );
+            triRow.appendChild(
+              makeField({
+                label: 'compact',
+                type: 'select',
+                value: ov.compact === undefined ? '__inherit__' : String(ov.compact),
+                options: [
+                  { value: '__inherit__', label: '(heredar default)' },
+                  { value: 'true', label: 'true' },
+                  { value: 'false', label: 'false' },
+                ],
+                onChange: v => {
+                  if (v === '__inherit__') delete ov.compact;
+                  else ov.compact = v === 'true';
+                },
+              }),
+            );
+            triRow.appendChild(
+              makeField({
+                label: 'weight (opcional)',
+                type: 'text',
+                codeField: true,
+                placeholder: 'heredar',
+                value: ov.weight !== undefined ? String(ov.weight) : '',
+                onChange: v => {
+                  if (!v.trim()) delete ov.weight;
+                  else if (!Number.isNaN(Number(v))) ov.weight = Number(v);
+                },
+              }),
+            );
+            card.appendChild(triRow);
+
+            if (mode === 'text' || mode === 'degree') {
+              const hasText = Boolean(ov.text);
+              card.appendChild(
+                makeCheckbox('Sobrescribir texto { es, en }', hasText, checked => {
+                  if (checked)
+                    ov.text = {
+                      es: (entity.default && entity.default.text && entity.default.text.es) || '',
+                      en: (entity.default && entity.default.text && entity.default.text.en) || '',
+                    };
+                  else delete ov.text;
+                  renderCurrentSection();
+                }),
+              );
+              if (ov.text)
+                card.appendChild(makeBilingualRow('Texto override', ov.text, true, true));
+            } else if (mode === 'stack') {
+              card.appendChild(
+                makeCheckbox('Sobrescribir name { es, en }', Boolean(ov.name), checked => {
+                  if (checked)
+                    ov.name = {
+                      es: entity.default.name.es || '',
+                      en: entity.default.name.en || '',
+                    };
+                  else delete ov.name;
+                  renderCurrentSection();
+                }),
+              );
+              if (ov.name)
+                card.appendChild(makeBilingualRow('name override', ov.name, false, true));
+              card.appendChild(
+                makeCheckbox(
+                  'Sobrescribir plainBadge { es, en }',
+                  Boolean(ov.plainBadge),
+                  checked => {
+                    if (checked)
+                      ov.plainBadge = {
+                        es: (entity.default.plainBadge && entity.default.plainBadge.es) || '',
+                        en: (entity.default.plainBadge && entity.default.plainBadge.en) || '',
+                      };
+                    else delete ov.plainBadge;
+                    renderCurrentSection();
+                  },
+                ),
+              );
+              if (ov.plainBadge)
+                card.appendChild(
+                  makeBilingualRow('plainBadge override', ov.plainBadge, false, true),
+                );
+            } else if (mode === 'exp') {
+              const qRow = h('div', { class: 'grid-2' });
+              qRow.appendChild(
+                makeField({
+                  label: 'quoteVisible',
+                  type: 'select',
+                  value: ov.quoteVisible === undefined ? '__inherit__' : String(ov.quoteVisible),
+                  options: [
+                    { value: '__inherit__', label: '(heredar)' },
+                    { value: 'true', label: 'true' },
+                    { value: 'false', label: 'false' },
+                  ],
+                  onChange: v => {
+                    if (v === '__inherit__') delete ov.quoteVisible;
+                    else ov.quoteVisible = v === 'true';
+                  },
+                }),
+              );
+              qRow.appendChild(
+                makeField({
+                  label: 'quoteCompact',
+                  type: 'select',
+                  value: ov.quoteCompact === undefined ? '__inherit__' : String(ov.quoteCompact),
+                  options: [
+                    { value: '__inherit__', label: '(heredar)' },
+                    { value: 'true', label: 'true' },
+                    { value: 'false', label: 'false' },
+                  ],
+                  onChange: v => {
+                    if (v === '__inherit__') delete ov.quoteCompact;
+                    else ov.quoteCompact = v === 'true';
+                  },
+                }),
+              );
+              card.appendChild(qRow);
+
+              ['role', 'company', 'date'].forEach(prop => {
+                card.appendChild(
+                  makeCheckbox(`Sobrescribir ${prop} { es, en }`, Boolean(ov[prop]), checked => {
+                    if (checked)
+                      ov[prop] = {
+                        es: (entity.default[prop] && entity.default[prop].es) || '',
+                        en: (entity.default[prop] && entity.default[prop].en) || '',
+                      };
+                    else delete ov[prop];
+                    renderCurrentSection();
+                  }),
+                );
+                if (ov[prop])
+                  card.appendChild(makeBilingualRow(`${prop} override`, ov[prop], false, true));
+              });
+            }
+            box.appendChild(card);
+          });
+          return box;
+        }
+
+        function renderEntidadTextoCard(
+          list,
+          idx,
+          titlePrefix,
+          allowProfileOverrides = true,
+          mode = 'text',
+        ) {
+          const item = list[idx];
+          const card = h('div', { class: 'card' });
+          const controls = h('div', { style: 'display:flex; gap:6px' }, [
+            h('button', {
+              type: 'button',
+              class: 'btn btn-sm',
+              text: '↑',
+              'aria-label': 'Subir',
+              on: { click: () => moveItem(list, idx, -1) },
+            }),
+            h('button', {
+              type: 'button',
+              class: 'btn btn-sm',
+              text: '↓',
+              'aria-label': 'Bajar',
+              on: { click: () => moveItem(list, idx, 1) },
+            }),
+            h('button', {
+              type: 'button',
+              class: 'btn btn-sm btn-danger',
+              text: 'Eliminar',
+              on: {
+                click: () => {
+                  list.splice(idx, 1);
+                  renderCurrentSection();
+                  refreshStatusAndPreview(true);
+                  saveDraft();
+                },
+              },
+            }),
+          ]);
+          card.appendChild(
+            h('div', { class: 'card-header' }, [
+              h('h3', { class: 'card-title' }, [
+                h('span', { text: `${titlePrefix} #${idx + 1}` }),
+                h('span', { class: 'tag-id', text: item.id || 'sin-id' }),
+              ]),
+              controls,
+            ]),
+          );
+
+          const metaRow = h('div', { class: 'grid-2' });
+          metaRow.appendChild(
+            makeField({
+              label: 'ID estable',
+              required: true,
+              codeField: true,
+              value: item.id || '',
+              onChange: v => {
+                item.id = v;
+              },
+            }),
+          );
+          metaRow.appendChild(
+            makeField({
+              label: 'tags (separados por coma)',
+              codeField: true,
+              csv: true,
+              value: (item.tags || []).join(', '),
+              onChange: v => {
+                item.tags = v;
+              },
+            }),
+          );
+          card.appendChild(metaRow);
+
+          const flags = h('div', { class: 'check-row' });
+          flags.appendChild(
+            makeCheckbox(
+              'default.visible',
+              item.default.visible !== false,
+              v => (item.default.visible = v),
+            ),
+          );
+          flags.appendChild(
+            makeCheckbox(
+              'default.compact',
+              item.default.compact !== false,
+              v => (item.default.compact = v),
+            ),
+          );
+          flags.appendChild(
+            makeCheckbox(
+              'excludeFromAll',
+              Boolean(item.excludeFromAll),
+              v => (item.excludeFromAll = v),
+            ),
+          );
+          card.appendChild(flags);
+
+          card.appendChild(
+            makeField({
+              label: 'default.weight (orden numérico)',
+              type: 'number',
+              value: item.default.weight ?? 10,
+              onChange: v => (item.default.weight = v),
+            }),
+          );
+          card.appendChild(
+            makeBilingualRow('Texto base (`default.text`)', item.default.text, true, true),
+          );
+          if (allowProfileOverrides) card.appendChild(renderOverridesPanel(item, mode));
+          return card;
+        }
+        // #endregion [ SECCIÓN ] 4. Editor de Overrides por Perfil: FIN
+
+        // #region [ SECCIÓN ] 5. Renderizadores de las 12 Secciones
+        function renderSectionMeta() {
+          const cv = state.cv;
+          const m = cv.meta;
+          const card = h('div', { class: 'card' });
+          const g1 = h('div', { class: 'grid-2' });
+          g1.appendChild(
+            makeField({
+              label: '$schema (ruta JSON Schema)',
+              codeField: true,
+              value: cv.$schema || '../schemas/cv.schema.json',
+              onChange: v => (cv.$schema = v),
+            }),
+          );
+          g1.appendChild(
+            makeField({
+              label: 'project',
+              required: true,
+              value: m.project || '',
+              onChange: v => (m.project = v),
+            }),
+          );
+          g1.appendChild(
+            makeField({
+              label: 'version (vX.Y.Z)',
+              required: true,
+              pattern: '^v\\d+\\.\\d+\\.\\d+$',
+              codeField: true,
+              value: m.version || '',
+              onChange: v => (m.version = v),
+            }),
+          );
+          g1.appendChild(
+            makeField({
+              label: 'date (YYYY-MM-DD)',
+              type: 'date',
+              required: true,
+              value: m.date || '',
+              onChange: v => (m.date = v),
+            }),
+          );
+          g1.appendChild(
+            makeField({
+              label: 'author',
+              required: true,
+              codeField: true,
+              value: m.author || '',
+              onChange: v => (m.author = v),
+            }),
+          );
+          g1.appendChild(
+            makeField({
+              label: 'defaultLang',
+              type: 'select',
+              value: m.defaultLang || 'es',
+              options: [
+                { value: 'es', label: 'Español (es)' },
+                { value: 'en', label: 'English (en)' },
+              ],
+              onChange: v => (m.defaultLang = v),
+            }),
+          );
+          g1.appendChild(
+            makeField({
+              label: 'defaultVariant',
+              type: 'select',
+              value: m.defaultVariant || '',
+              options: getProfileIds(),
+              onChange: v => (m.defaultVariant = v),
+            }),
+          );
+          g1.appendChild(
+            makeField({
+              label: 'canonicalUrl',
+              type: 'url',
+              required: true,
+              pattern: '^https?://.*',
+              codeField: true,
+              value: m.canonicalUrl || '',
+              onChange: v => (m.canonicalUrl = v),
+            }),
+          );
+          card.appendChild(g1);
+          card.appendChild(
+            makeField({
+              label: 'ogImage',
+              type: 'url',
+              required: true,
+              pattern: '^https?://.*',
+              codeField: true,
+              value: m.ogImage || '',
+              onChange: v => (m.ogImage = v),
+            }),
+          );
+          card.appendChild(makeBilingualRow('metaDescription', m.metaDescription, true, true));
+          card.appendChild(
+            makeField({
+              label: 'seoKnowsAbout (separados por coma)',
+              type: 'textarea',
+              csv: true,
+              value: (m.seoKnowsAbout || []).join(', '),
+              onChange: v => (m.seoKnowsAbout = v),
+            }),
+          );
+          elContainer.appendChild(card);
+        }
+
+        function renderSectionContact() {
+          const c = state.cv.contact;
+          const card = h('div', { class: 'card' });
+          const g1 = h('div', { class: 'grid-2' });
+          g1.appendChild(
+            makeField({
+              label: 'nombreCompleto',
+              required: true,
+              value: c.nombreCompleto || '',
+              onChange: v => (c.nombreCompleto = v),
+            }),
+          );
+          g1.appendChild(
+            makeField({
+              label: 'nombreVcard (RFC 6350)',
+              required: true,
+              codeField: true,
+              value: c.nombreVcard || '',
+              onChange: v => (c.nombreVcard = v),
+            }),
+          );
+          g1.appendChild(
+            makeField({
+              label: 'telefonoPartes (separadas por coma)',
+              required: true,
+              codeField: true,
+              csv: true,
+              value: (c.telefonoPartes || []).join(', '),
+              hint: `Vista previa: ${(c.telefonoPartes || []).join(' ')}`,
+              onChange: v => (c.telefonoPartes = v),
+            }),
+          );
+          const mailRow = h('div', { class: 'grid-2' });
+          mailRow.appendChild(
+            makeField({
+              label: 'Email usuario (parte 1)',
+              required: true,
+              codeField: true,
+              value: (c.emailPartes && c.emailPartes[0]) || '',
+              onChange: v => {
+                if (!c.emailPartes) c.emailPartes = ['', ''];
+                c.emailPartes[0] = v;
+              },
+            }),
+          );
+          mailRow.appendChild(
+            makeField({
+              label: 'Email dominio (parte 2)',
+              required: true,
+              codeField: true,
+              value: (c.emailPartes && c.emailPartes[1]) || '',
+              onChange: v => {
+                if (!c.emailPartes) c.emailPartes = ['', ''];
+                c.emailPartes[1] = v;
+              },
+            }),
+          );
+          g1.appendChild(mailRow);
+          g1.appendChild(
+            makeField({
+              label: 'linkedinUrl',
+              type: 'url',
+              required: true,
+              pattern: '^https?://.*',
+              codeField: true,
+              value: c.linkedinUrl || '',
+              onChange: v => (c.linkedinUrl = v),
+            }),
+          );
+          g1.appendChild(
+            makeField({
+              label: 'githubUrl',
+              type: 'url',
+              required: true,
+              pattern: '^https?://.*',
+              codeField: true,
+              value: c.githubUrl || '',
+              onChange: v => (c.githubUrl = v),
+            }),
+          );
+          g1.appendChild(
+            makeField({
+              label: 'webUrl',
+              type: 'url',
+              required: true,
+              pattern: '^https?://.*',
+              codeField: true,
+              value: c.webUrl || '',
+              onChange: v => (c.webUrl = v),
+            }),
+          );
+          g1.appendChild(
+            makeField({
+              label: 'ciudad',
+              required: true,
+              value: c.ciudad || '',
+              onChange: v => (c.ciudad = v),
+            }),
+          );
+          g1.appendChild(
+            makeField({
+              label: 'region',
+              required: true,
+              value: c.region || '',
+              onChange: v => (c.region = v),
+            }),
+          );
+          g1.appendChild(
+            makeField({
+              label: 'paisCodigo (ISO-2)',
+              required: true,
+              pattern: '^[A-Z]{2}$',
+              codeField: true,
+              value: c.paisCodigo || '',
+              onChange: v => (c.paisCodigo = v),
+            }),
+          );
+          card.appendChild(g1);
+          card.appendChild(makeBilingualRow('ubicacion', c.ubicacion, false, true));
+          card.appendChild(makeBilingualRow('disponibilidad', c.disponibilidad, false, true));
+          card.appendChild(makeBilingualRow('recomendaciones', c.recomendaciones, false, true));
+          elContainer.appendChild(card);
+        }
+
+        function renderSectionProfiles() {
+          const list = state.cv.profilesCatalog;
+          list.forEach((p, idx) => {
+            const card = h('div', { class: 'card' });
+            card.appendChild(
+              h('div', { class: 'card-header' }, [
+                h('h3', { class: 'card-title' }, [
+                  h('span', { text: (p.label && p.label.es) || p.id }),
+                  h('span', { class: 'tag-id', text: p.id }),
+                ]),
+                h('div', { style: 'display:flex; gap:6px' }, [
+                  h('button', {
+                    type: 'button',
+                    class: 'btn btn-sm',
+                    text: '↑',
+                    on: { click: () => moveItem(list, idx, -1) },
+                  }),
+                  h('button', {
+                    type: 'button',
+                    class: 'btn btn-sm',
+                    text: '↓',
+                    on: { click: () => moveItem(list, idx, 1) },
+                  }),
+                  h('button', {
+                    type: 'button',
+                    class: 'btn btn-sm btn-danger',
+                    text: 'Eliminar',
+                    on: {
+                      click: () => {
+                        list.splice(idx, 1);
+                        renderCurrentSection();
+                        refreshStatusAndPreview(true);
+                        saveDraft();
+                      },
+                    },
+                  }),
+                ]),
+              ]),
+            );
+
+            const g = h('div', { class: 'grid-3' });
+            g.appendChild(
+              makeField({
+                label: 'id',
+                required: true,
+                pattern: '^[a-z0-9_-]+$',
+                codeField: true,
+                value: p.id,
+                onChange: v => (p.id = v),
+              }),
+            );
+            g.appendChild(
+              makeField({
+                label: 'pdfTargetPages (1-6)',
+                type: 'number',
+                min: 1,
+                max: 6,
+                required: true,
+                value: p.pdfTargetPages ?? 2,
+                onChange: v => (p.pdfTargetPages = v),
+              }),
+            );
+            const chk = h('div', { class: 'check-row', style: 'margin-top: 22px' });
+            chk.appendChild(makeCheckbox('showAll', Boolean(p.showAll), v => (p.showAll = v)));
+            chk.appendChild(
+              makeCheckbox('generatePdf', p.generatePdf !== false, v => (p.generatePdf = v)),
+            );
+            g.appendChild(chk);
+            card.appendChild(g);
+
+            card.appendChild(
+              makeBilingualRow(
+                'label (selector)',
+                p.label || (p.label = { es: '', en: '' }),
+                false,
+                true,
+              ),
+            );
+            card.appendChild(
+              makeBilingualRow(
+                'roleTitle (titular cabecera)',
+                p.roleTitle || (p.roleTitle = { es: '', en: '' }),
+                false,
+                true,
+              ),
+            );
+            card.appendChild(
+              makeBilingualRow(
+                'metaTitle (<title> HTML)',
+                p.metaTitle || (p.metaTitle = { es: '', en: '' }),
+                false,
+                true,
+              ),
+            );
+            card.appendChild(
+              makeBilingualRow(
+                'headline (resumen)',
+                p.headline || (p.headline = { es: '', en: '' }),
+                true,
+                true,
+              ),
+            );
+            card.appendChild(
+              makeBilingualRow(
+                'contactSubject (asunto email)',
+                p.contactSubject || (p.contactSubject = { es: '', en: '' }),
+                false,
+                false,
+              ),
+            );
+
+            const arrGrid = h('div', { class: 'grid-3' });
+            arrGrid.appendChild(
+              makeField({
+                label: 'sectionOrder (CSV)',
+                codeField: true,
+                csv: true,
+                value: (p.sectionOrder || []).join(', '),
+                onChange: v => (p.sectionOrder = v),
+              }),
+            );
+            arrGrid.appendChild(
+              makeField({
+                label: 'highlightTags (CSV)',
+                codeField: true,
+                csv: true,
+                value: (p.highlightTags || []).join(', '),
+                onChange: v => (p.highlightTags = v),
+              }),
+            );
+            arrGrid.appendChild(
+              makeField({
+                label: 'targetKeywordsVisible (CSV)',
+                csv: true,
+                value: (p.targetKeywordsVisible || []).join(', '),
+                onChange: v => (p.targetKeywordsVisible = v),
+              }),
+            );
+            card.appendChild(arrGrid);
+            elContainer.appendChild(card);
+          });
+
+          elContainer.appendChild(
+            h('button', {
+              type: 'button',
+              class: 'btn btn-primary',
+              text: '+ Añadir nuevo perfil al catálogo',
+              on: {
+                click: () => {
+                  list.push({
+                    id: `nuevo_${list.length + 1}`,
+                    showAll: false,
+                    generatePdf: true,
+                    label: { es: 'Nuevo Perfil', en: 'New Profile' },
+                    roleTitle: { es: 'Rol Objetivo', en: 'Target Role' },
+                    metaTitle: {
+                      es: 'Daniel Barja - Nuevo Perfil',
+                      en: 'Daniel Barja - New Profile',
+                    },
+                    headline: { es: 'Resumen adaptado.', en: 'Tailored headline.' },
+                    sectionOrder: [
+                      'profile',
+                      'highlights',
+                      'experience',
+                      'stack',
+                      'projects',
+                      'education',
+                      'languages',
+                    ],
+                    highlightTags: [],
+                    targetKeywordsVisible: [],
+                    contactSubject: { es: 'Contacto sobre CV', en: 'Resume Inquiry' },
+                    pdfTargetPages: 2,
+                  });
+                  renderCurrentSection();
+                  refreshStatusAndPreview(true);
+                  saveDraft();
+                },
+              },
+            }),
+          );
+        }
+
+        function renderSectionSections() {
+          const list = state.cv.sections;
+          list.forEach((sec, idx) => {
+            const card = h('div', { class: 'card' });
+            card.appendChild(
+              h('div', { class: 'card-header' }, [
+                h('h3', { class: 'card-title' }, [
+                  h('span', { text: `Sección #${idx + 1}` }),
+                  h('span', { class: 'tag-id', text: sec.id }),
+                ]),
+                h('div', { style: 'display:flex; gap:6px' }, [
+                  h('button', {
+                    type: 'button',
+                    class: 'btn btn-sm',
+                    text: '↑',
+                    on: { click: () => moveItem(list, idx, -1) },
+                  }),
+                  h('button', {
+                    type: 'button',
+                    class: 'btn btn-sm',
+                    text: '↓',
+                    on: { click: () => moveItem(list, idx, 1) },
+                  }),
+                  h('button', {
+                    type: 'button',
+                    class: 'btn btn-sm btn-danger',
+                    text: 'Eliminar',
+                    on: {
+                      click: () => {
+                        list.splice(idx, 1);
+                        renderCurrentSection();
+                        refreshStatusAndPreview(true);
+                        saveDraft();
+                      },
+                    },
+                  }),
+                ]),
+              ]),
+            );
+            const g = h('div', { class: 'grid-3' });
+            g.appendChild(
+              makeField({
+                label: 'id',
+                required: true,
+                pattern: '^[a-z0-9_-]+$',
+                codeField: true,
+                value: sec.id,
+                onChange: v => (sec.id = v),
+              }),
+            );
+            g.appendChild(
+              makeField({
+                label: 'order',
+                type: 'number',
+                min: 1,
+                required: true,
+                value: sec.order ?? idx + 1,
+                onChange: v => (sec.order = v),
+              }),
+            );
+            g.appendChild(
+              makeField({
+                label: 'layout',
+                codeField: true,
+                value: sec.layout || '',
+                onChange: v => (sec.layout = v),
+              }),
+            );
+            g.appendChild(
+              makeField({
+                label: 'customClass',
+                codeField: true,
+                value: sec.customClass || '',
+                onChange: v => (sec.customClass = v),
+              }),
+            );
+            g.appendChild(
+              makeField({
+                label: 'containerClass',
+                codeField: true,
+                value: sec.containerClass || '',
+                onChange: v => (sec.containerClass = v),
+              }),
+            );
+            card.appendChild(g);
+
+            const flags = h('div', { class: 'check-row' });
+            flags.appendChild(
+              makeCheckbox('collapsible', Boolean(sec.collapsible), v => (sec.collapsible = v)),
+            );
+            flags.appendChild(
+              makeCheckbox(
+                'hasFilterBadge',
+                Boolean(sec.hasFilterBadge),
+                v => (sec.hasFilterBadge = v),
+              ),
+            );
+            flags.appendChild(
+              makeCheckbox(
+                'pageBreakBefore',
+                Boolean(sec.pageBreakBefore),
+                v => (sec.pageBreakBefore = v),
+              ),
+            );
+            card.appendChild(flags);
+
+            card.appendChild(
+              makeBilingualRow(
+                'label (menú)',
+                sec.label || (sec.label = { es: '', en: '' }),
+                false,
+                true,
+              ),
+            );
+            card.appendChild(
+              makeBilingualRow(
+                'title (encabezado)',
+                sec.title || (sec.title = { es: '', en: '' }),
+                false,
+                false,
+              ),
+            );
+            card.appendChild(
+              makeBilingualRow(
+                'speech (Journey Avatar)',
+                sec.speech || (sec.speech = { es: '', en: '' }),
+                false,
+                false,
+              ),
+            );
+            elContainer.appendChild(card);
+          });
+
+          elContainer.appendChild(
+            h('button', {
+              type: 'button',
+              class: 'btn btn-primary',
+              text: '+ Añadir sección',
+              on: {
+                click: () => {
+                  list.push({
+                    id: `sec_${list.length + 1}`,
+                    order: list.length + 1,
+                    label: { es: 'Nueva', en: 'New' },
+                    title: { es: 'Nueva Sección', en: 'New Section' },
+                    speech: { es: 'Nueva sección', en: 'New section' },
+                    layout: 'prose',
+                    customClass: '',
+                    containerClass: '',
+                    collapsible: true,
+                    hasFilterBadge: false,
+                    pageBreakBefore: false,
+                  });
+                  renderCurrentSection();
+                  refreshStatusAndPreview(true);
+                  saveDraft();
+                },
+              },
+            }),
+          );
+        }
+
+        function renderSectionTextCollection(arr, itemName) {
+          arr.forEach((_, idx) =>
+            elContainer.appendChild(renderEntidadTextoCard(arr, idx, itemName, true, 'text')),
+          );
+          elContainer.appendChild(
+            h('button', {
+              type: 'button',
+              class: 'btn btn-primary',
+              text: `+ Añadir ${itemName}`,
+              on: {
+                click: () => {
+                  arr.push({
+                    id: `${itemName.toLowerCase().replace(/\s+/g, '_')}_${arr.length + 1}`,
+                    tags: [],
+                    excludeFromAll: false,
+                    default: {
+                      visible: true,
+                      compact: true,
+                      weight: (arr.length + 1) * 10,
+                      text: { es: 'Texto en español', en: 'Text in English' },
+                    },
+                    profiles: {},
+                  });
+                  renderCurrentSection();
+                  refreshStatusAndPreview(true);
+                  saveDraft();
+                },
+              },
+            }),
+          );
+        }
+
+        function renderSectionExperience() {
+          const list = state.cv.experience;
+          list.forEach((exp, idx) => {
+            const card = h('div', { class: 'card' });
+            card.appendChild(
+              h('div', { class: 'card-header' }, [
+                h('h3', { class: 'card-title' }, [
+                  h('span', {
+                    text: (exp.default && exp.default.role && exp.default.role.es) || exp.id,
+                  }),
+                  h('span', { class: 'tag-id', text: exp.id }),
+                ]),
+                h('div', { style: 'display:flex; gap:6px' }, [
+                  h('button', {
+                    type: 'button',
+                    class: 'btn btn-sm',
+                    text: '↑',
+                    on: { click: () => moveItem(list, idx, -1) },
+                  }),
+                  h('button', {
+                    type: 'button',
+                    class: 'btn btn-sm',
+                    text: '↓',
+                    on: { click: () => moveItem(list, idx, 1) },
+                  }),
+                  h('button', {
+                    type: 'button',
+                    class: 'btn btn-sm btn-danger',
+                    text: 'Eliminar',
+                    on: {
+                      click: () => {
+                        list.splice(idx, 1);
+                        renderCurrentSection();
+                        refreshStatusAndPreview(true);
+                        saveDraft();
+                      },
+                    },
+                  }),
+                ]),
+              ]),
+            );
+
+            const g = h('div', { class: 'grid-3' });
+            g.appendChild(
+              makeField({
+                label: 'id',
+                required: true,
+                codeField: true,
+                value: exp.id,
+                onChange: v => (exp.id = v),
+              }),
+            );
+            g.appendChild(
+              makeField({
+                label: 'category',
+                codeField: true,
+                value: exp.category || 'tech',
+                onChange: v => (exp.category = v),
+              }),
+            );
+            g.appendChild(
+              makeField({
+                label: 'default.weight',
+                type: 'number',
+                value: exp.default.weight ?? 10,
+                onChange: v => (exp.default.weight = v),
+              }),
+            );
+            g.appendChild(
+              makeField({
+                label: 'startDate (YYYY-MM)',
+                pattern: '^\\d{4}-\\d{2}(-\\d{2})?$|^$',
+                codeField: true,
+                value: exp.startDate || '',
+                onChange: v => (exp.startDate = v),
+              }),
+            );
+            g.appendChild(
+              makeField({
+                label: 'endDate (YYYY-MM o vacío)',
+                pattern: '^\\d{4}-\\d{2}(-\\d{2})?$|^$',
+                codeField: true,
+                value: exp.endDate || '',
+                onChange: v => (exp.endDate = v),
+              }),
+            );
+            g.appendChild(
+              makeField({
+                label: 'tags (CSV)',
+                codeField: true,
+                csv: true,
+                value: (exp.tags || []).join(', '),
+                onChange: v => (exp.tags = v),
+              }),
+            );
+            card.appendChild(g);
+
+            card.appendChild(
+              makeField({
+                label: 'stack (CSV)',
+                codeField: true,
+                csv: true,
+                value: (exp.stack || []).join(', '),
+                onChange: v => (exp.stack = v),
+              }),
+            );
+
+            const flags = h('div', { class: 'check-row' });
+            flags.appendChild(
+              makeCheckbox(
+                'default.visible',
+                exp.default.visible !== false,
+                v => (exp.default.visible = v),
+              ),
+            );
+            flags.appendChild(
+              makeCheckbox(
+                'default.compact',
+                exp.default.compact !== false,
+                v => (exp.default.compact = v),
+              ),
+            );
+            flags.appendChild(
+              makeCheckbox(
+                'excludeFromAll',
+                Boolean(exp.excludeFromAll),
+                v => (exp.excludeFromAll = v),
+              ),
+            );
+            flags.appendChild(
+              makeCheckbox('Incluir cita (quote)', Boolean(exp.default.quote), checked => {
+                if (checked)
+                  exp.default.quote = {
+                    visible: true,
+                    compact: false,
+                    text: { es: 'Cita ES', en: 'Quote EN' },
+                    cite: { es: 'Autor', en: 'Author' },
+                  };
+                else delete exp.default.quote;
+                renderCurrentSection();
+              }),
+            );
+            card.appendChild(flags);
+
+            card.appendChild(
+              makeBilingualRow('default.role (Cargo)', exp.default.role, false, true),
+            );
+            card.appendChild(
+              makeBilingualRow('default.company (Empresa)', exp.default.company, false, true),
+            );
+            card.appendChild(
+              makeBilingualRow('default.date (Periodo visible)', exp.default.date, false, true),
+            );
+
+            if (exp.default.quote) {
+              const qfs = h('fieldset', { class: 'group' }, [
+                h('legend', { text: 'Cita / Recomendación (default.quote)' }),
+              ]);
+              const qFlags = h('div', { class: 'check-row' });
+              qFlags.appendChild(
+                makeCheckbox(
+                  'quote.visible',
+                  exp.default.quote.visible !== false,
+                  v => (exp.default.quote.visible = v),
+                ),
+              );
+              qFlags.appendChild(
+                makeCheckbox(
+                  'quote.compact',
+                  Boolean(exp.default.quote.compact),
+                  v => (exp.default.quote.compact = v),
+                ),
+              );
+              qfs.appendChild(qFlags);
+              qfs.appendChild(makeBilingualRow('quote.text', exp.default.quote.text, true, true));
+              qfs.appendChild(makeBilingualRow('quote.cite', exp.default.quote.cite, false, true));
+              card.appendChild(qfs);
+            }
+
+            // Bullets por ID estable + overrides en exp.profiles.<pid>.bullets.<bulletId>
+            const bfs = h('fieldset', { class: 'group' }, [
+              h('legend', { text: `Bullets (${(exp.default.bullets || []).length})` }),
+            ]);
+            const blWrap = h('div', { class: 'subitem-list' });
+            (exp.default.bullets || []).forEach((b, bIdx) => {
+              const brow = h('div', { class: 'subitem-row' });
+              brow.appendChild(
+                h(
+                  'div',
+                  {
+                    style:
+                      'display:flex; justify-content:space-between; align-items:center; margin-bottom:8px',
+                  },
+                  [
+                    h('span', { class: 'tag-id', text: `bullet: ${b.id}` }),
+                    h('div', { style: 'display:flex; gap:6px' }, [
+                      h('button', {
+                        type: 'button',
+                        class: 'btn btn-sm',
+                        text: '↑',
+                        on: { click: () => moveItem(exp.default.bullets, bIdx, -1) },
+                      }),
+                      h('button', {
+                        type: 'button',
+                        class: 'btn btn-sm',
+                        text: '↓',
+                        on: { click: () => moveItem(exp.default.bullets, bIdx, 1) },
+                      }),
+                      h('button', {
+                        type: 'button',
+                        class: 'btn btn-sm btn-danger',
+                        text: 'Eliminar',
+                        on: {
+                          click: () => {
+                            exp.default.bullets.splice(bIdx, 1);
+                            renderCurrentSection();
+                            refreshStatusAndPreview(true);
+                            saveDraft();
+                          },
+                        },
+                      }),
+                    ]),
+                  ],
+                ),
+              );
+              const bg = h('div', { class: 'grid-3' });
+              bg.appendChild(
+                makeField({
+                  label: 'bullet.id',
+                  required: true,
+                  codeField: true,
+                  value: b.id,
+                  onChange: v => (b.id = v),
+                }),
+              );
+              bg.appendChild(
+                makeField({
+                  label: 'default.weight',
+                  type: 'number',
+                  value: b.default.weight ?? 10,
+                  onChange: v => (b.default.weight = v),
+                }),
+              );
+              const bChk = h('div', { class: 'check-row', style: 'margin-top:20px' });
+              bChk.appendChild(
+                makeCheckbox('visible', b.default.visible !== false, v => (b.default.visible = v)),
+              );
+              bChk.appendChild(
+                makeCheckbox('compact', b.default.compact !== false, v => (b.default.compact = v)),
+              );
+              bChk.appendChild(
+                makeCheckbox(
+                  'excludeFromAll',
+                  Boolean(b.excludeFromAll),
+                  v => (b.excludeFromAll = v),
+                ),
+              );
+              bg.appendChild(bChk);
+              brow.appendChild(bg);
+              brow.appendChild(makeBilingualRow('Texto del bullet', b.default.text, true, true));
+
+              // Bullet-level overrides stored on exp.profiles[pid].bullets[b.id] OR b.profiles
+              if (!exp.profiles) exp.profiles = {};
+              const bulletOvBridge = {
+                default: b.default,
+                get profiles() {
+                  const res = {};
+                  Object.keys(exp.profiles).forEach(pid => {
+                    if (exp.profiles[pid].bullets && exp.profiles[pid].bullets[b.id]) {
+                      res[pid] = exp.profiles[pid].bullets[b.id];
+                    }
+                  });
+                  return new Proxy(res, {
+                    set: (_t, prop, val) => {
+                      if (!exp.profiles[prop]) exp.profiles[prop] = {};
+                      if (!exp.profiles[prop].bullets) exp.profiles[prop].bullets = {};
+                      exp.profiles[prop].bullets[b.id] = val;
+                      return true;
+                    },
+                    deleteProperty: (_t, prop) => {
+                      if (exp.profiles[prop] && exp.profiles[prop].bullets) {
+                        delete exp.profiles[prop].bullets[b.id];
+                        if (Object.keys(exp.profiles[prop].bullets).length === 0)
+                          delete exp.profiles[prop].bullets;
+                      }
+                      return true;
+                    },
+                  });
+                },
+              };
+              brow.appendChild(renderOverridesPanel(bulletOvBridge, 'text'));
+              blWrap.appendChild(brow);
+            });
+            bfs.appendChild(blWrap);
+            bfs.appendChild(
+              h('button', {
+                type: 'button',
+                class: 'btn btn-sm',
+                style: 'margin-top:8px',
+                text: '+ Añadir bullet',
+                on: {
+                  click: () => {
+                    if (!exp.default.bullets) exp.default.bullets = [];
+                    exp.default.bullets.push({
+                      id: `${exp.id}_b${exp.default.bullets.length + 1}`,
+                      default: {
+                        visible: true,
+                        compact: true,
+                        weight: (exp.default.bullets.length + 1) * 10,
+                        text: { es: 'Nuevo logro ES', en: 'New bullet EN' },
+                      },
+                    });
+                    renderCurrentSection();
+                    refreshStatusAndPreview(true);
+                    saveDraft();
+                  },
+                },
+              }),
+            );
+            card.appendChild(bfs);
+            card.appendChild(renderOverridesPanel(exp, 'exp'));
+            elContainer.appendChild(card);
+          });
+
+          elContainer.appendChild(
+            h('button', {
+              type: 'button',
+              class: 'btn btn-primary',
+              text: '+ Añadir experiencia profesional',
+              on: {
+                click: () => {
+                  list.push({
+                    id: `exp_${list.length + 1}`,
+                    category: 'tech',
+                    startDate: '2026-01',
+                    endDate: '',
+                    tags: [],
+                    stack: [],
+                    excludeFromAll: false,
+                    default: {
+                      visible: true,
+                      compact: true,
+                      weight: (list.length + 1) * 10,
+                      role: { es: 'Puesto ES', en: 'Role EN' },
+                      company: { es: 'Empresa', en: 'Company' },
+                      date: { es: '2026 — Actualidad', en: '2026 — Present' },
+                      bullets: [],
+                    },
+                    profiles: {},
+                  });
+                  renderCurrentSection();
+                  refreshStatusAndPreview(true);
+                  saveDraft();
+                },
+              },
+            }),
+          );
+        }
+
+        function renderSectionStack() {
+          const st = state.cv.stack;
+          const topCard = h('div', { class: 'card' });
+          topCard.appendChild(h('h3', { class: 'card-title', text: 'Etiquetas de filtro global' }));
+          topCard.appendChild(makeBilingualRow('noMatches', st.noMatches, false, true));
+          topCard.appendChild(makeBilingualRow('resetFilter', st.resetFilter, false, true));
+          elContainer.appendChild(topCard);
+
+          st.domains.forEach((dom, idx) => {
+            const card = h('div', { class: 'card' });
+            card.appendChild(
+              h('div', { class: 'card-header' }, [
+                h('h3', { class: 'card-title' }, [
+                  h('span', { text: (dom.default.name && dom.default.name.es) || dom.id }),
+                  h('span', { class: 'tag-id', text: dom.id }),
+                ]),
+                h('div', { style: 'display:flex; gap:6px' }, [
+                  h('button', {
+                    type: 'button',
+                    class: 'btn btn-sm',
+                    text: '↑',
+                    on: { click: () => moveItem(st.domains, idx, -1) },
+                  }),
+                  h('button', {
+                    type: 'button',
+                    class: 'btn btn-sm',
+                    text: '↓',
+                    on: { click: () => moveItem(st.domains, idx, 1) },
+                  }),
+                  h('button', {
+                    type: 'button',
+                    class: 'btn btn-sm btn-danger',
+                    text: 'Eliminar',
+                    on: {
+                      click: () => {
+                        st.domains.splice(idx, 1);
+                        renderCurrentSection();
+                        refreshStatusAndPreview(true);
+                        saveDraft();
+                      },
+                    },
+                  }),
+                ]),
+              ]),
+            );
+
+            const g = h('div', { class: 'grid-3' });
+            g.appendChild(
+              makeField({
+                label: 'id',
+                required: true,
+                codeField: true,
+                value: dom.id,
+                onChange: v => (dom.id = v),
+              }),
+            );
+            g.appendChild(
+              makeField({
+                label: 'tags (CSV)',
+                codeField: true,
+                csv: true,
+                value: (dom.tags || []).join(', '),
+                onChange: v => (dom.tags = v),
+              }),
+            );
+            g.appendChild(
+              makeField({
+                label: 'default.weight',
+                type: 'number',
+                value: dom.default.weight ?? 10,
+                onChange: v => (dom.default.weight = v),
+              }),
+            );
+            card.appendChild(g);
+
+            const chk = h('div', { class: 'check-row' });
+            chk.appendChild(
+              makeCheckbox(
+                'default.visible',
+                dom.default.visible !== false,
+                v => (dom.default.visible = v),
+              ),
+            );
+            chk.appendChild(
+              makeCheckbox(
+                'default.compact',
+                dom.default.compact !== false,
+                v => (dom.default.compact = v),
+              ),
+            );
+            chk.appendChild(
+              makeCheckbox('Incluir plainBadge', Boolean(dom.default.plainBadge), checked => {
+                if (checked) dom.default.plainBadge = { es: '', en: '' };
+                else delete dom.default.plainBadge;
+                renderCurrentSection();
+              }),
+            );
+            card.appendChild(chk);
+
+            card.appendChild(
+              makeBilingualRow('default.name (Dominio)', dom.default.name, false, true),
+            );
+            if (dom.default.plainBadge)
+              card.appendChild(
+                makeBilingualRow('default.plainBadge', dom.default.plainBadge, false, false),
+              );
+
+            const bfs = h('fieldset', { class: 'group' }, [
+              h('legend', { text: `Badges (${(dom.badges || []).length})` }),
+            ]);
+            const blWrap = h('div', { class: 'subitem-list' });
+            (dom.badges || []).forEach((bg, bIdx) => {
+              const row = h('div', { class: 'subitem-row grid-3' });
+              row.appendChild(
+                makeField({
+                  label: 'name',
+                  required: true,
+                  value: bg.name,
+                  onChange: v => (bg.name = v),
+                }),
+              );
+              row.appendChild(
+                makeField({
+                  label: 'target (filtro stack)',
+                  codeField: true,
+                  value: bg.target || '',
+                  onChange: v => {
+                    if (v) bg.target = v;
+                    else delete bg.target;
+                  },
+                }),
+              );
+              const rightCell = h('div');
+              rightCell.appendChild(
+                makeField({
+                  label: 'title (tooltip)',
+                  value: bg.title || '',
+                  onChange: v => {
+                    if (v) bg.title = v;
+                    else delete bg.title;
+                  },
+                }),
+              );
+              rightCell.appendChild(
+                h('button', {
+                  type: 'button',
+                  class: 'btn btn-sm btn-danger',
+                  text: 'Quitar badge',
+                  on: {
+                    click: () => {
+                      dom.badges.splice(bIdx, 1);
+                      renderCurrentSection();
+                      refreshStatusAndPreview(true);
+                      saveDraft();
+                    },
+                  },
+                }),
+              );
+              row.appendChild(rightCell);
+              blWrap.appendChild(row);
+            });
+            bfs.appendChild(blWrap);
+            bfs.appendChild(
+              h('button', {
+                type: 'button',
+                class: 'btn btn-sm',
+                style: 'margin-top:8px',
+                text: '+ Añadir badge',
+                on: {
+                  click: () => {
+                    if (!dom.badges) dom.badges = [];
+                    dom.badges.push({ name: 'Nueva tecnología' });
+                    renderCurrentSection();
+                    refreshStatusAndPreview(true);
+                    saveDraft();
+                  },
+                },
+              }),
+            );
+            card.appendChild(bfs);
+            card.appendChild(renderOverridesPanel(dom, 'stack'));
+            elContainer.appendChild(card);
+          });
+
+          elContainer.appendChild(
+            h('button', {
+              type: 'button',
+              class: 'btn btn-primary',
+              text: '+ Añadir dominio de stack',
+              on: {
+                click: () => {
+                  st.domains.push({
+                    id: `domain_${st.domains.length + 1}`,
+                    tags: [],
+                    badges: [],
+                    default: {
+                      visible: true,
+                      compact: true,
+                      weight: (st.domains.length + 1) * 10,
+                      name: { es: 'Dominio', en: 'Domain' },
+                    },
+                    profiles: {},
+                  });
+                  renderCurrentSection();
+                  refreshStatusAndPreview(true);
+                  saveDraft();
+                },
+              },
+            }),
+          );
+        }
+
+        function renderSectionEducation() {
+          const edu = state.cv.education;
+          elContainer.appendChild(
+            h('h3', { text: 'Titulaciones Oficiales (`education.degrees`)' }),
+          );
+          edu.degrees.forEach((deg, idx) => {
+            const card = h('div', { class: 'card' });
+            card.appendChild(
+              h('div', { class: 'card-header' }, [
+                h('h4', { class: 'card-title' }, [
+                  h('span', { text: deg.institution || deg.id }),
+                  h('span', { class: 'tag-id', text: deg.id }),
+                ]),
+                h('button', {
+                  type: 'button',
+                  class: 'btn btn-sm btn-danger',
+                  text: 'Eliminar',
+                  on: {
+                    click: () => {
+                      edu.degrees.splice(idx, 1);
+                      renderCurrentSection();
+                      refreshStatusAndPreview(true);
+                      saveDraft();
+                    },
+                  },
+                }),
+              ]),
+            );
+            const g = h('div', { class: 'grid-3' });
+            g.appendChild(
+              makeField({
+                label: 'id',
+                required: true,
+                codeField: true,
+                value: deg.id,
+                onChange: v => (deg.id = v),
+              }),
+            );
+            g.appendChild(
+              makeField({
+                label: 'institution',
+                required: true,
+                value: deg.institution || '',
+                onChange: v => (deg.institution = v),
+              }),
+            );
+            g.appendChild(
+              makeField({ label: 'score', value: deg.score || '', onChange: v => (deg.score = v) }),
+            );
+            g.appendChild(
+              makeField({
+                label: 'startDate (YYYY-MM)',
+                pattern: '^\\d{4}-\\d{2}(-\\d{2})?$|^$',
+                codeField: true,
+                value: deg.startDate || '',
+                onChange: v => (deg.startDate = v),
+              }),
+            );
+            g.appendChild(
+              makeField({
+                label: 'endDate (YYYY-MM)',
+                pattern: '^\\d{4}-\\d{2}(-\\d{2})?$|^$',
+                codeField: true,
+                value: deg.endDate || '',
+                onChange: v => (deg.endDate = v),
+              }),
+            );
+            g.appendChild(
+              makeField({
+                label: 'default.weight',
+                type: 'number',
+                value: deg.default.weight ?? 10,
+                onChange: v => (deg.default.weight = v),
+              }),
+            );
+            card.appendChild(g);
+
+            const flags = h('div', { class: 'check-row' });
+            flags.appendChild(
+              makeCheckbox(
+                'default.visible',
+                deg.default.visible !== false,
+                v => (deg.default.visible = v),
+              ),
+            );
+            flags.appendChild(
+              makeCheckbox(
+                'default.compact',
+                deg.default.compact !== false,
+                v => (deg.default.compact = v),
+              ),
+            );
+            card.appendChild(flags);
+
+            card.appendChild(makeBilingualRow('area (Especialidad)', deg.area, false, true));
+            card.appendChild(
+              makeBilingualRow('studyType (Tipo titulación)', deg.studyType, false, true),
+            );
+            card.appendChild(
+              makeBilingualRow('default.text (Markdown)', deg.default.text, true, true),
+            );
+            card.appendChild(renderOverridesPanel(deg, 'degree'));
+            elContainer.appendChild(card);
+          });
+
+          elContainer.appendChild(
+            h('button', {
+              type: 'button',
+              class: 'btn btn-sm btn-primary',
+              style: 'margin-bottom:18px',
+              text: '+ Añadir titulación',
+              on: {
+                click: () => {
+                  edu.degrees.push({
+                    id: `deg_${edu.degrees.length + 1}`,
+                    institution: 'Institución',
+                    area: { es: 'Área ES', en: 'Area EN' },
+                    studyType: { es: 'Titulación', en: 'Degree' },
+                    startDate: '2020-09',
+                    endDate: '2022-06',
+                    score: '',
+                    default: {
+                      visible: true,
+                      compact: true,
+                      weight: (edu.degrees.length + 1) * 10,
+                      text: { es: 'Descripción ES', en: 'Description EN' },
+                    },
+                  });
+                  renderCurrentSection();
+                  refreshStatusAndPreview(true);
+                  saveDraft();
+                },
+              },
+            }),
+          );
+
+          elContainer.appendChild(
+            h('h3', { text: 'Certificaciones Técnicas (`education.certifications`)' }),
+          );
+          const certCard = h('div', { class: 'card' });
+          certCard.appendChild(
+            makeField({
+              label: 'headerId',
+              codeField: true,
+              value: edu.certifications.headerId || '',
+              onChange: v => (edu.certifications.headerId = v),
+            }),
+          );
+          certCard.appendChild(makeBilingualRow('header', edu.certifications.header, false, true));
+          elContainer.appendChild(certCard);
+          renderSectionTextCollection(edu.certifications.items, 'Certificación');
+
+          elContainer.appendChild(
+            h('h3', {
+              style: 'margin-top:18px',
+              text: 'Formación en Gestión (`education.management`)',
+            }),
+          );
+          const mgmtCard = h('div', { class: 'card' });
+          const mgGrid = h('div', { class: 'grid-2' });
+          mgGrid.appendChild(
+            makeField({
+              label: 'headerId',
+              codeField: true,
+              value: edu.management.headerId || '',
+              onChange: v => (edu.management.headerId = v),
+            }),
+          );
+          mgGrid.appendChild(
+            makeField({
+              label: 'sublistClass',
+              codeField: true,
+              value: edu.management.sublistClass || 'edu-sublist',
+              onChange: v => (edu.management.sublistClass = v),
+            }),
+          );
+          mgmtCard.appendChild(mgGrid);
+          mgmtCard.appendChild(makeBilingualRow('header', edu.management.header, false, true));
+          elContainer.appendChild(mgmtCard);
+          renderSectionTextCollection(edu.management.items, 'Curso gestión');
+
+          elContainer.appendChild(
+            h('h3', {
+              style: 'margin-top:18px',
+              text: 'Tutoría / Mentoría (`education.tutoring`)',
+            }),
+          );
+          elContainer.appendChild(
+            renderEntidadTextoCard([edu.tutoring], 0, 'Tutoría', true, 'text'),
+          );
+        }
+
+        function renderSectionLanguages() {
+          const list = state.cv.languages;
+          list.forEach((lang, idx) => {
+            const card = h('div', { class: 'card' });
+            card.appendChild(
+              h('div', { class: 'card-header' }, [
+                h('h3', { class: 'card-title' }, [
+                  h('span', { text: (lang.name && lang.name.es) || lang.id }),
+                  h('span', { class: 'tag-id', text: lang.cefr }),
+                ]),
+                h('button', {
+                  type: 'button',
+                  class: 'btn btn-sm btn-danger',
+                  text: 'Eliminar',
+                  on: {
+                    click: () => {
+                      list.splice(idx, 1);
+                      renderCurrentSection();
+                      refreshStatusAndPreview(true);
+                      saveDraft();
+                    },
+                  },
+                }),
+              ]),
+            );
+            const g = h('div', { class: 'grid-2' });
+            g.appendChild(
+              makeField({
+                label: 'id',
+                required: true,
+                codeField: true,
+                value: lang.id,
+                onChange: v => (lang.id = v),
+              }),
+            );
+            g.appendChild(
+              makeField({
+                label: 'cefr',
+                required: true,
+                value: lang.cefr,
+                onChange: v => (lang.cefr = v),
+              }),
+            );
+            card.appendChild(g);
+            card.appendChild(makeBilingualRow('name', lang.name, false, true));
+            card.appendChild(makeBilingualRow('level', lang.level, false, true));
+            elContainer.appendChild(card);
+          });
+          elContainer.appendChild(
+            h('button', {
+              type: 'button',
+              class: 'btn btn-primary',
+              text: '+ Añadir idioma',
+              on: {
+                click: () => {
+                  list.push({
+                    id: `lang_${list.length + 1}`,
+                    name: { es: 'Idioma', en: 'Language' },
+                    level: { es: 'Nivel', en: 'Level' },
+                    cefr: 'B2',
+                  });
+                  renderCurrentSection();
+                  refreshStatusAndPreview(true);
+                  saveDraft();
+                },
+              },
+            }),
+          );
+        }
+
+        function renderSectionClosingAndComments() {
+          const cl = state.cv.closing;
+          const card = h('div', { class: 'card' });
+          card.appendChild(h('h3', { class: 'card-title', text: 'Nota de Cierre (`closing`)' }));
+          card.appendChild(makeBilingualRow('availability', cl.availability, false, true));
+          card.appendChild(makeBilingualRow('references', cl.references, false, true));
+          card.appendChild(makeBilingualRow('webLabel', cl.webLabel, false, true));
+          const g = h('div', { class: 'grid-2' });
+          g.appendChild(
+            makeField({
+              label: 'webUrl',
+              type: 'url',
+              required: true,
+              pattern: '^https?://.*',
+              codeField: true,
+              value: cl.webUrl || '',
+              onChange: v => (cl.webUrl = v),
+            }),
+          );
+          g.appendChild(
+            makeField({
+              label: 'webDisplay',
+              required: true,
+              codeField: true,
+              value: cl.webDisplay || '',
+              onChange: v => (cl.webDisplay = v),
+            }),
+          );
+          card.appendChild(g);
+          elContainer.appendChild(card);
+
+          const notesCard = h('div', { class: 'card' });
+          notesCard.appendChild(
+            h('h3', { class: 'card-title', text: 'Cabecera y Comentarios por #region del JSONC' }),
+          );
+          notesCard.appendChild(
+            makeField({
+              label: 'Cabecera del archivo (`// @file ...`)',
+              type: 'textarea',
+              codeField: true,
+              value: state.customHeader,
+              placeholder: '// @file cv.jsonc ... (dejar vacío para autogenerar)',
+              onChange: v => (state.customHeader = v),
+            }),
+          );
+          const nGrid = h('div', { class: 'grid-2' });
+          SECTION_DEFS.forEach(s => {
+            nGrid.appendChild(
+              makeField({
+                label: `Comentario // #region ${s.id}`,
+                value: state.sectionNotes[s.id] || s.comment,
+                onChange: v => {
+                  state.sectionNotes[s.id] = v;
+                },
+              }),
+            );
+          });
+          notesCard.appendChild(nGrid);
+          elContainer.appendChild(notesCard);
+        }
+        // #endregion [ SECCIÓN ] 5. Renderizadores de las 12 Secciones: FIN
+
+        // #region [ SECCIÓN ] 6. Navegación, Renderizado y Exportación JSONC
+        function renderNav() {
+          const frag = document.createDocumentFragment();
+          const q = state.navQuery.trim().toLowerCase();
+          const counts = {
+            meta: (state.cv.meta.seoKnowsAbout || []).length,
+            contact: 1,
+            profilesCatalog: (state.cv.profilesCatalog || []).length,
+            sections: (state.cv.sections || []).length,
+            profile: (state.cv.profile.paragraphs || []).length,
+            highlights: (state.cv.highlights.items || []).length,
+            experience: (state.cv.experience || []).length,
+            stack: (state.cv.stack.domains || []).length,
+            projects: (state.cv.projects || []).length,
+            education: (state.cv.education.degrees || []).length,
+            languages: (state.cv.languages || []).length,
+            closing: 1,
+          };
+
+          SECTION_DEFS.forEach(s => {
+            if (q && !`${s.nav} ${s.desc} ${s.id}`.toLowerCase().includes(q)) return;
+            const btn = h(
+              'button',
+              {
+                type: 'button',
+                class: 'nav-btn',
+                'aria-current': state.activeSection === s.id ? 'step' : null,
+                on: {
+                  click: () => {
+                    state.activeSection = s.id;
+                    renderNav();
+                    renderCurrentSection();
+                  },
+                },
+              },
+              [
+                h('span', { text: s.nav }),
+                h('span', { class: 'nav-count', text: String(counts[s.id] ?? 0) }),
+              ],
+            );
+            frag.appendChild(h('li', null, btn));
+          });
+          elNavList.replaceChildren(frag);
+        }
+
+        function renderCurrentSection() {
+          const def = SECTION_DEFS.find(s => s.id === state.activeSection) || SECTION_DEFS[0];
+          elContainer.replaceChildren();
+          elContainer.appendChild(
+            h('div', { class: 'section-heading-bar' }, [
+              h('div', null, [
+                h('h2', { text: def.nav }),
+                h('p', { class: 'section-desc', text: def.desc }),
+              ]),
+            ]),
+          );
+
+          if (def.id === 'meta') renderSectionMeta();
+          else if (def.id === 'contact') renderSectionContact();
+          else if (def.id === 'profilesCatalog') renderSectionProfiles();
+          else if (def.id === 'sections') renderSectionSections();
+          else if (def.id === 'profile')
+            renderSectionTextCollection(state.cv.profile.paragraphs, 'Párrafo');
+          else if (def.id === 'highlights')
+            renderSectionTextCollection(state.cv.highlights.items, 'Logro');
+          else if (def.id === 'experience') renderSectionExperience();
+          else if (def.id === 'stack') renderSectionStack();
+          else if (def.id === 'projects')
+            renderSectionTextCollection(state.cv.projects, 'Proyecto');
+          else if (def.id === 'education') renderSectionEducation();
+          else if (def.id === 'languages') renderSectionLanguages();
+          else if (def.id === 'closing') renderSectionClosingAndComments();
+        }
+
+        function refreshProfileSelector() {
+          const cur = elPrevProfile.value;
+          elPrevProfile.replaceChildren();
+          getProfileIds().forEach(pid => {
+            elPrevProfile.appendChild(h('option', { value: pid, text: pid }));
+          });
+          if (getProfileIds().includes(cur)) elPrevProfile.value = cur;
+        }
+
+        function refreshStatusAndPreview(updateProfileSelect) {
+          if (updateProfileSelect) {
+            refreshProfileSelector();
+            renderNav();
+          }
+          const errs = f_validar_ssot(state.cv);
+          document.getElementById('err-count').textContent = String(errs.length);
+          const pillVal = document.getElementById('status-validation');
+          pillVal.textContent = errs.length ? `Errores: ${errs.length}` : 'Esquema y paridad: OK';
+          pillVal.className = `pill ${errs.length ? 'err' : 'ok'}`;
+          document.getElementById('status-source').textContent = `Fuente: ${state.sourceLabel}`;
+          document.getElementById('status-stats').textContent =
+            `${(state.cv.profilesCatalog || []).length} perfiles · ${(state.cv.experience || []).length} experiencias`;
+
+          elPreviewErrors.replaceChildren();
+          if (errs.length) {
+            const ul = h('ul', { class: 'validation-list' });
+            errs.forEach(er => {
+              const li = h('li', null, [
+                h('strong', { text: `[${er.section}] ` }),
+                h('span', { text: er.msg + ' ' }),
+                h('button', {
+                  type: 'button',
+                  class: 'btn btn-sm',
+                  text: 'Ir',
+                  on: {
+                    click: () => {
+                      if (SECTION_DEFS.some(s => s.id === er.section)) {
+                        state.activeSection = er.section;
+                        renderNav();
+                        renderCurrentSection();
+                      }
+                    },
+                  },
+                }),
+              ]);
+              ul.appendChild(li);
+            });
+            elPreviewErrors.appendChild(ul);
+          } else {
+            elPreviewErrors.appendChild(
+              h('p', {
+                class: 'pill ok',
+                text: '0 errores detectados en el esquema SSOT y paridad ES/EN.',
+              }),
+            );
+          }
+
+          if (state.previewTab === 'jsonc') {
+            elPreviewCode.textContent = f_serializar_a_jsonc(state.cv, {
+              includeRegions: state.includeRegions,
+              includeComments: state.includeComments,
+              customHeader: state.customHeader,
+              sectionNotes: state.sectionNotes,
+            });
+          } else if (state.previewTab === 'projection') {
+            const pid = elPrevProfile.value || state.cv.meta.defaultVariant;
+            const lang = elPrevLang.value || state.cv.meta.defaultLang || 'es';
+            elPreviewCode.textContent = JSON.stringify(
+              f_proyectar_cv_por_perfil(state.cv, pid, lang),
+              null,
+              2,
+            );
+          }
+        }
+
+        function setPreviewTab(tab) {
+          state.previewTab = tab;
+          document
+            .getElementById('tab-jsonc')
+            .setAttribute('aria-pressed', String(tab === 'jsonc'));
+          document
+            .getElementById('tab-projection')
+            .setAttribute('aria-pressed', String(tab === 'projection'));
+          document
+            .getElementById('tab-errors')
+            .setAttribute('aria-pressed', String(tab === 'errors'));
+          document.getElementById('tab-jsonc').classList.toggle('btn-primary', tab === 'jsonc');
+          document
+            .getElementById('tab-projection')
+            .classList.toggle('btn-primary', tab === 'projection');
+          document.getElementById('tab-errors').classList.toggle('btn-primary', tab === 'errors');
+          elProjControls.hidden = tab !== 'projection';
+          elPreviewCode.style.display = tab === 'errors' ? 'none' : 'block';
+          elPreviewErrors.style.display = tab === 'errors' ? 'block' : 'none';
+          refreshStatusAndPreview(false);
+        }
+
+        function loadJsoncText(rawText, label) {
+          const parsed = JSON.parse(f_strip_jsonc_comments(rawText));
+          const notes = f_extraer_comentarios_jsonc(rawText);
+          state.cv = parsed;
+          state.customHeader = notes.customHeader || '';
+          state.sectionNotes = notes.sectionNotes || {};
+          state.sourceLabel = label;
+          refreshProfileSelector();
+          renderNav();
+          renderCurrentSection();
+          refreshStatusAndPreview(true);
+          saveDraft();
+          setLiveMessage(`Cargado: ${label}`);
+        }
+
+        function legacyCopy(text) {
+          const previousFocus = document.activeElement;
+          const field = Object.assign(document.createElement('textarea'), { value: text });
+          field.setAttribute('readonly', '');
+          field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+          document.body.append(field);
+          field.select();
+          try {
+            return document.execCommand('copy');
+          } finally {
+            field.remove();
+            if (previousFocus && previousFocus.focus) previousFocus.focus({ preventScroll: true });
+          }
+        }
+
+        async function copyJsonc() {
+          const out = f_serializar_a_jsonc(state.cv, {
+            includeRegions: state.includeRegions,
+            includeComments: state.includeComments,
+            customHeader: state.customHeader,
+            sectionNotes: state.sectionNotes,
+          });
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(out);
+            } else if (!legacyCopy(out)) {
+              throw new Error('Clipboard denied');
+            }
+            setLiveMessage('JSONC copiado al portapapeles');
+          } catch (_err) {
+            if (legacyCopy(out)) setLiveMessage('JSONC copiado al portapapeles');
+            else setLiveMessage('Error al copiar');
+          }
+        }
+
+        async function saveOrDownloadJsonc() {
+          const out = f_serializar_a_jsonc(state.cv, {
+            includeRegions: state.includeRegions,
+            includeComments: state.includeComments,
+            customHeader: state.customHeader,
+            sectionNotes: state.sectionNotes,
+          });
+          if (state.fileHandle && typeof state.fileHandle.createWritable === 'function') {
+            try {
+              const writable = await state.fileHandle.createWritable();
+              await writable.write(out);
+              await writable.close();
+              setLiveMessage('Guardado directo en cv.jsonc');
+              return;
+            } catch (_err) {}
+          }
+          if (typeof window.showSaveFilePicker === 'function') {
+            try {
+              const handle = await window.showSaveFilePicker({
+                suggestedName: 'cv.jsonc',
+                types: [
+                  {
+                    description: 'JSONC SSOT',
+                    accept: { 'application/json': ['.jsonc', '.json'] },
+                  },
+                ],
+              });
+              state.fileHandle = handle;
+              const writable = await handle.createWritable();
+              await writable.write(out);
+              await writable.close();
+              state.sourceLabel = handle.name || 'cv.jsonc';
+              refreshStatusAndPreview(false);
+              setLiveMessage(`Guardado en ${state.sourceLabel}`);
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+          const blob = new Blob([out], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = h('a', { href: url, download: 'cv.jsonc' });
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          setLiveMessage('Descargado cv.jsonc');
+        }
+
+        async function openFile() {
+          if (typeof window.showOpenFilePicker === 'function') {
+            try {
+              const [handle] = await window.showOpenFilePicker({
+                types: [
+                  {
+                    description: 'JSONC / JSON',
+                    accept: { 'application/json': ['.jsonc', '.json'] },
+                  },
+                ],
+              });
+              state.fileHandle = handle;
+              const file = await handle.getFile();
+              const text = await file.text();
+              loadJsoncText(text, file.name);
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+          document.getElementById('file-input-hidden').click();
+        }
+
+        async function tryFetchLocal() {
+          if (!window.location.protocol.startsWith('http')) {
+            setLiveMessage('En modo file:/// usa "Abrir .jsonc" o arrastra data/cv.jsonc');
+            return false;
+          }
+          try {
+            const resp = await fetch('./data/cv.jsonc', { cache: 'no-store' });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const text = await resp.text();
+            loadJsoncText(text, './data/cv.jsonc');
+            return true;
+          } catch (_err) {
+            setLiveMessage('No se pudo cargar ./data/cv.jsonc automáticamente');
+            return false;
+          }
+        }
+        // #endregion [ SECCIÓN ] 6. Navegación, Renderizado y Exportación JSONC: FIN
+
+        // #region [ SECCIÓN ] 7. Inicialización y Listeners
+        const savedTheme = localStorage.getItem(STORAGE_THEME_KEY) || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document
+          .getElementById('btn-toggle-theme')
+          .setAttribute('aria-pressed', String(savedTheme === 'dark'));
+
+        document.getElementById('btn-open-file').addEventListener('click', openFile);
+        document.getElementById('btn-drop-open').addEventListener('click', openFile);
+        document.getElementById('file-input-hidden').addEventListener('change', async e => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          state.fileHandle = null;
+          loadJsoncText(await f.text(), f.name);
+          e.target.value = '';
+        });
+
+        const dropZone = document.getElementById('drop-zone');
+        ['dragenter', 'dragover'].forEach(evt => {
+          dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.add('is-dragover');
+          });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+          dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.remove('is-dragover');
+          });
+        });
+        dropZone.addEventListener('drop', async e => {
+          const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (!f) return;
+          state.fileHandle = null;
+          try {
+            loadJsoncText(await f.text(), f.name);
+          } catch (err) {
+            setLiveMessage(`Error JSONC: ${err.message}`);
+          }
+        });
+
+        const pasteDialog = document.getElementById('paste-dialog');
+        const pasteText = document.getElementById('paste-textarea');
+        const pasteErr = document.getElementById('paste-error');
+        document.getElementById('btn-paste-modal').addEventListener('click', () => {
+          pasteErr.hidden = true;
+          pasteText.value = f_serializar_a_jsonc(state.cv, {
+            includeRegions: state.includeRegions,
+            includeComments: state.includeComments,
+            customHeader: state.customHeader,
+            sectionNotes: state.sectionNotes,
+          });
+          pasteDialog.showModal();
+        });
+        document
+          .getElementById('btn-paste-cancel')
+          .addEventListener('click', () => pasteDialog.close());
+        document.getElementById('btn-paste-apply').addEventListener('click', () => {
+          try {
+            state.fileHandle = null;
+            loadJsoncText(pasteText.value, 'texto pegado');
+            pasteDialog.close();
+          } catch (err) {
+            pasteErr.textContent = `JSONC inválido: ${err.message}`;
+            pasteErr.hidden = false;
+          }
+        });
+
+        document.getElementById('btn-fetch-local').addEventListener('click', tryFetchLocal);
+        document.getElementById('btn-copy-jsonc').addEventListener('click', copyJsonc);
+        document.getElementById('btn-save-file').addEventListener('click', saveOrDownloadJsonc);
+        document.getElementById('btn-validate').addEventListener('click', () => {
+          setPreviewTab('errors');
+          const errs = f_validar_ssot(state.cv);
+          setLiveMessage(
+            errs.length
+              ? `${errs.length} errores encontrados`
+              : 'Validación SSOT superada (0 errores)',
+          );
+        });
+
+        document.getElementById('btn-toggle-preview').addEventListener('click', e => {
+          const ws = document.getElementById('workspace');
+          const hiddenNow = ws.classList.toggle('hide-preview');
+          e.currentTarget.setAttribute('aria-pressed', String(!hiddenNow));
+        });
+
+        document.getElementById('btn-toggle-theme').addEventListener('click', e => {
+          const next =
+            document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          e.currentTarget.setAttribute('aria-pressed', String(next === 'dark'));
+          localStorage.setItem(STORAGE_THEME_KEY, next);
+        });
+
+        document.getElementById('nav-filter').addEventListener('input', e => {
+          state.navQuery = e.target.value;
+          renderNav();
+        });
+
+        document.getElementById('opt-include-regions').addEventListener('change', e => {
+          state.includeRegions = e.target.checked;
+          refreshStatusAndPreview(false);
+        });
+        document.getElementById('opt-include-comments').addEventListener('change', e => {
+          state.includeComments = e.target.checked;
+          refreshStatusAndPreview(false);
+        });
+
+        document.getElementById('btn-reset-draft').addEventListener('click', () => {
+          localStorage.removeItem(STORAGE_DRAFT_KEY);
+          state.fileHandle = null;
+          state.cv = f_crear_plantilla_base();
+          state.customHeader = '';
+          state.sectionNotes = {};
+          state.sourceLabel = 'plantilla inicial';
+          refreshProfileSelector();
+          renderNav();
+          renderCurrentSection();
+          refreshStatusAndPreview(true);
+          setLiveMessage('Borrador reiniciado');
+        });
+
+        document
+          .getElementById('tab-jsonc')
+          .addEventListener('click', () => setPreviewTab('jsonc'));
+        document
+          .getElementById('tab-projection')
+          .addEventListener('click', () => setPreviewTab('projection'));
+        document
+          .getElementById('tab-errors')
+          .addEventListener('click', () => setPreviewTab('errors'));
+        elPrevProfile.addEventListener('change', () => refreshStatusAndPreview(false));
+        elPrevLang.addEventListener('change', () => refreshStatusAndPreview(false));
+
+        if (!loadDraftIfAny()) {
+          refreshProfileSelector();
+          renderNav();
+          renderCurrentSection();
+          refreshStatusAndPreview(true);
+          if (window.location.protocol.startsWith('http')) {
+            tryFetchLocal();
+          }
+        } else {
+          refreshProfileSelector();
+          renderNav();
+          renderCurrentSection();
+          refreshStatusAndPreview(true);
+        }
+        // #endregion [ SECCIÓN ] 7. Inicialización y Listeners: FIN
+      })();
+    </script>
+  </body>
+</html>
